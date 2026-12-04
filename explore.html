@@ -12,7 +12,18 @@
   <header class="site-header">
     <div class="nav-container">
       <a class="brand-logo" href="index.html">ALCHEConnect</a>
-      <nav aria-label="Primary Navigation">
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-controls="primary-navigation"
+        aria-expanded="false"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Primary Navigation">
         <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
           <li><a href="explore.html" aria-current="page">Explore</a></li>
@@ -46,7 +57,376 @@
         </figcaption>
       </figure>
     </section>
+
+    <section class="activities-section" aria-labelledby="activities-title">
+      <div class="activities-heading">
+        <p class="activities-eyebrow">Find your next experience</p>
+        <h2 id="activities-title">Explore what moves you.</h2>
+        <p>
+          Discover ways to build, explore, and connect through the opportunities ALCHE offers.
+        </p>
+      </div>
+
+      <div class="activity-toolbar">
+        <label class="activity-search">
+          <span>Search opportunities</span>
+          <input
+            id="activity-search"
+            type="search"
+            placeholder="Try ventures, global experiences, or projects"
+            aria-controls="activity-grid"
+          />
+        </label>
+
+        <div class="activity-filters" role="group" aria-label="Filter opportunities">
+          <button class="activity-filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="activity-filter" type="button" data-filter="build" aria-pressed="false">Build &amp; create</button>
+          <button class="activity-filter" type="button" data-filter="global" aria-pressed="false">Global experiences</button>
+          <button class="activity-filter" type="button" data-filter="hands-on" aria-pressed="false">Hands-on learning</button>
+          <button class="activity-filter" type="button" data-filter="events" aria-pressed="false">Events</button>
+          <button class="activity-filter" type="button" data-filter="outdoors" aria-pressed="false">Outdoors</button>
+        </div>
+      </div>
+
+      <p class="activity-count" id="activity-count" role="status" aria-live="polite">
+        Showing 12 activities
+      </p>
+
+      <div class="activity-grid" id="activity-grid">
+        <article class="activity-card" data-category="build" data-search="student venture program entrepreneurship build create ideas">
+          <div class="activity-card-image">
+            <img
+              src="https://alcheducation.com/wp-content/uploads/2025/04/Untitled-8.png"
+              alt="ALCHE alumni and founders of the Rwazi platform"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="activity-card-content">
+            <p class="activity-card-category">Build &amp; create</p>
+            <h3>Student Venture Program</h3>
+            <p>Get support to develop an idea and make a positive mark in your community.</p>
+            <a href="https://alcheducation.com/">
+              Discover the program <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="activity-card" data-category="global" data-search="study abroad exchange global experiences">
+          <div class="activity-card-image">
+            <img
+              src="https://alcheducation.com/wp-content/uploads/2024/07/Yuri.jpeg"
+              alt="ALCHE alumnus Yuri Coret, a study abroad participant"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="activity-card-content">
+            <p class="activity-card-category">Global experiences</p>
+            <h3>Study abroad &amp; exchange</h3>
+            <p>Broaden your worldview through immersive study abroad and exchange experiences.</p>
+            <a href="https://alcheducation.com/the-alche-advantage/">
+              Explore experiences <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="activity-card" data-category="hands-on" data-search="internships work experience real world learning">
+          <div class="activity-card-image">
+            <img
+              src="https://alcheducation.com/wp-content/uploads/2024/07/Arinze.jpeg"
+              alt="ALCHE alumnus Arinze Obiezue, who completed internships during his studies"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="activity-card-content">
+            <p class="activity-card-category">Hands-on learning</p>
+            <h3>Internships &amp; work experience</h3>
+            <p>Take learning into the workplace through real-world internship experience.</p>
+            <a href="https://alcheducation.com/about-alche/">
+              See how learning works <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="activity-card" data-category="events" data-search="events conferences talks tedx">
+          <div class="activity-card-image">
+            <img
+              src="https://alcheducation.com/wp-content/uploads/2026/10/TED-ALCHE-1024x678.jpg"
+              alt="ALCHE's TEDx event"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="activity-card-content">
+            <p class="activity-card-category">Events &amp; community</p>
+            <h3>Conferences &amp; talks</h3>
+            <p>Explore event announcements and recaps, including conferences and community talks.</p>
+            <a href="https://alcheducation.com/events/">
+              Browse ALCHE events <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="activity-card" data-category="global" data-search="masterclasses visiting faculty experts">
+          <div class="activity-card-image">
+            <img
+              src="https://alcheducation.com/wp-content/uploads/2024/07/Diana.jpeg"
+              alt="ALCHE alumna Diana Nyaama Asilga"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="activity-card-content">
+            <p class="activity-card-category">Global experiences</p>
+            <h3>Masterclasses</h3>
+            <p>Learn from visiting experts and take part in focused masterclass experiences.</p>
+            <a href="https://alcheducation.com/">
+              Discover ALCHE <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="activity-card" data-category="global" data-search="volunteering volunteer activities community">
+          <div class="activity-card-image">
+            <img
+              src="https://alcheducation.com/wp-content/uploads/2026/11/MG_1753-1024x683.jpg"
+              alt="Students joining the ALCHE community"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="activity-card-content">
+            <p class="activity-card-category">Global experiences</p>
+            <h3>Volunteer activities</h3>
+            <p>Take part in volunteer activities and contribute to meaningful work in the community.</p>
+            <a href="https://alcheducation.com/">
+              Explore opportunities <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="activity-card" data-category="global" data-search="career preparation career development">
+          <div class="activity-card-image">
+            <img
+              src="https://alcheducation.com/wp-content/uploads/2022/05/Re-imagine-University-Freds-Speech.jpg"
+              alt="A speaker sharing ideas at an ALCHE event"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="activity-card-content">
+            <p class="activity-card-category">Global experiences</p>
+            <h3>Career preparation</h3>
+            <p>Build confidence for your next steps through career preparation experiences.</p>
+            <a href="https://alcheducation.com/the-alche-advantage/">
+              Explore career development <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="activity-card" data-category="hands-on" data-search="interview experts industry professionals">
+          <div class="activity-card-image">
+            <img
+              src="https://alcheducation.com/wp-content/uploads/2026/10/devfest-alche-117-scaled.jpg"
+              alt="A community event at ALCHE"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="activity-card-content">
+            <p class="activity-card-category">Hands-on learning</p>
+            <h3>Interview experts</h3>
+            <p>Hear directly from experts and industry professionals as you explore your interests.</p>
+            <a href="https://alcheducation.com/the-alche-advantage/">
+              See the ALCHE approach <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="activity-card" data-category="hands-on" data-search="field studies research environment">
+          <div class="activity-card-image">
+            <img
+              src="https://alcheducation.com/wp-content/uploads/2026/07/Campus-3-1024x684.jpg"
+              alt="Buildings and grounds at the ALCHE campus"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="activity-card-content">
+            <p class="activity-card-category">Hands-on learning</p>
+            <h3>Field studies</h3>
+            <p>Explore questions in context through field studies shaped around your learning goals.</p>
+            <a href="https://alcheducation.com/the-alche-advantage/">
+              Learn about experiential learning <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="activity-card" data-category="hands-on" data-search="shadow professionals career work">
+          <div class="activity-card-image">
+            <img
+              src="https://alcheducation.com/wp-content/uploads/2022/05/shutterstock_729348985-1.jpeg"
+              alt="Professionals collaborating in a work setting"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="activity-card-content">
+            <p class="activity-card-category">Hands-on learning</p>
+            <h3>Shadow professionals</h3>
+            <p>See how professionals work and connect your studies with real-world practice.</p>
+            <a href="https://alcheducation.com/the-alche-advantage/">
+              Explore experiences <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="activity-card" data-category="hands-on" data-search="off-campus projects internships real world">
+          <div class="activity-card-image">
+            <img
+              src="https://alcheducation.com/wp-content/uploads/2026/10/SmarVe.jpg"
+              alt="A project featured by ALCHE"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="activity-card-content">
+            <p class="activity-card-category">Hands-on learning</p>
+            <h3>Off-campus projects</h3>
+            <p>Apply your learning beyond campus through practical, real-world projects.</p>
+            <a href="https://alcheducation.com/about-alche/">
+              Learn about ALCHE <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="activity-card" data-category="outdoors" data-search="outdoors outdoor activities Mauritius beaches forests mountains">
+          <div class="activity-card-image">
+            <img
+              src="assets/images/explore/alche%20img.jpg"
+              alt="Green outdoor spaces at the ALCHE campus"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="activity-card-content">
+            <p class="activity-card-category">Outdoors</p>
+            <h3>Explore Mauritius</h3>
+            <p>Discover outdoor activities across Mauritius, from forests and beaches to mountain peaks.</p>
+            <a href="https://alcheducation.com/">
+              Explore Mauritius <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <p class="activity-empty" id="activities-empty" hidden>
+        No opportunities match that search. Try another word or choose a different category.
+      </p>
+    </section>
+
+    <section class="spotlight-section" aria-labelledby="spotlight-title">
+      <div class="spotlight-panel">
+        <div class="spotlight-copy">
+          <p class="spotlight-eyebrow">Spotlight | Student Venture Program</p>
+          <h2 id="spotlight-title">Turn a big idea into something real.</h2>
+          <p>
+            ALCHE's Student Venture Program supports students who want to make a mark in their
+            community and bring their ideas to life.
+          </p>
+          <div class="spotlight-actions">
+            <a class="spotlight-primary-link" href="https://alcheducation.com/">
+              Discover the program <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="spotlight-secondary-link" href="#activities-title">Browse all activities</a>
+          </div>
+        </div>
+
+        <figure class="spotlight-image">
+          <img
+            src="https://alcheducation.com/wp-content/uploads/2026/10/Drifter-Innovations-Ian-Brian.jpg"
+            alt="Two people presenting an innovation project at ALCHE"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </section>
   </main>
+
+  <script>
+    const activitySearch = document.querySelector("#activity-search");
+    const activityFilters = document.querySelectorAll(".activity-filter");
+    const activityCards = document.querySelectorAll(".activity-card");
+    const activityCount = document.querySelector("#activity-count");
+    const activityEmpty = document.querySelector("#activities-empty");
+    let activeCategory = "all";
+
+    function updateActivities() {
+      const query = activitySearch.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      activityCards.forEach((card) => {
+        const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
+        const matchesSearch = card.dataset.search.includes(query);
+        const isVisible = matchesCategory && matchesSearch;
+
+        card.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      activityCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "activity" : "activities"}`;
+      activityEmpty.hidden = visibleCount > 0;
+    }
+
+    activitySearch.addEventListener("input", updateActivities);
+    activityFilters.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.filter;
+        activityFilters.forEach((filter) => {
+          const isActive = filter === button;
+          filter.classList.toggle("is-active", isActive);
+          filter.setAttribute("aria-pressed", String(isActive));
+        });
+        updateActivities();
+      });
+    });
+
+    const navToggle = document.querySelector(".nav-toggle");
+    const primaryNavigation = document.querySelector("#primary-navigation");
+
+    function closeNavigation() {
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Open navigation");
+      primaryNavigation.classList.remove("is-open");
+    }
+
+    navToggle.addEventListener("click", () => {
+      const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!isExpanded));
+      navToggle.setAttribute("aria-label", isExpanded ? "Open navigation" : "Close navigation");
+      primaryNavigation.classList.toggle("is-open", !isExpanded);
+    });
+
+    primaryNavigation.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        closeNavigation();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+        closeNavigation();
+        navToggle.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 850) closeNavigation();
+    });
+  </script>
 
   <footer class="site-footer">
     <div class="footer-container">
