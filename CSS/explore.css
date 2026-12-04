@@ -130,8 +130,164 @@ textarea:focus-visible {
 
 /* Reserve space equal to fixed header height so content is never covered */
 .page-main {
-  padding-top: calc(var(--header-height) + 1.5rem);
+  padding-top: var(--header-height);
   min-height: 70vh;
+}
+
+.explore-hero {
+  width: 100%;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  margin: 0;
+  padding: clamp(2.5rem, 8vh, 6rem) max(1.5rem, calc((100% - 1200px) / 2));
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  background: var(--bg-surface);
+}
+
+.explore-hero-copy {
+  max-width: 440px;
+}
+
+.explore-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.25rem;
+  color: var(--accent-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.explore-hero-eyebrow::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent-secondary);
+  content: "";
+}
+
+.explore-hero h1 {
+  margin: 0;
+  max-width: 10ch;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  font-weight: 750;
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+}
+
+.explore-hero-description {
+  max-width: 38ch;
+  margin: 1.35rem 0 0;
+  color: var(--text-body);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.explore-hero-note {
+  margin: 1.75rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.explore-hero-visual {
+  position: relative;
+  height: clamp(280px, 68svh, 680px);
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg-main);
+  border-radius: 24px;
+  isolation: isolate;
+}
+
+.explore-hero-visual::after {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 42%;
+  background: linear-gradient(transparent, rgb(15 30 54 / 58%));
+  content: "";
+}
+
+.explore-hero-visual img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  inset: 0;
+}
+
+.explore-hero-caption {
+  position: absolute;
+  z-index: 1;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  font-size: 0.85rem;
+  text-shadow: 0 1px 5px rgb(0 0 0 / 35%);
+}
+
+.explore-hero-caption-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .page-main {
+    padding-top: max(calc(var(--header-height) + 1.5rem), 9rem);
+    background: var(--bg-surface);
+  }
+
+  .explore-hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    min-height: calc(100vh - 9rem);
+    min-height: calc(100svh - 9rem);
+    padding: 2.5rem max(1.5rem, calc((100% - 560px) / 2));
+  }
+
+  .explore-hero-copy {
+    max-width: 560px;
+  }
+
+  .explore-hero h1 {
+    max-width: 12ch;
+  }
+
+  .explore-hero-visual {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.6;
+  }
+}
+
+@media (max-width: 520px) {
+  .explore-hero {
+    padding: 2rem 1.25rem;
+    gap: 1.5rem;
+  }
+
+  .explore-hero-eyebrow {
+    margin-bottom: 1rem;
+    font-size: 0.7rem;
+  }
+
+  .explore-hero-visual {
+    aspect-ratio: 1.15;
+  }
 }
 
 /* 3-Column Footer with Vertical Links */
