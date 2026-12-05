@@ -1,0 +1,684 @@
+/* ==========================================================
+   Base resets
+   Small global rules that apply to the whole page.
+   ========================================================== */
+@layer base {
+  html, body { margin: 0; padding: 0; }/*remove the browser's default outer spacing on the page */
+  body { overscroll-behavior: none; }/*stop the page bouncing or chaining scroll at the top and bottom */
+  main > :first-child { margin-top: 0 !important; }/*remove extra space above and below the main content */
+  main > :last-child { margin-bottom: 0 !important; }/*remove extra space above and below the main content */
+}
+::-webkit-scrollbar { display: none; }/* Hide the scrollbar (Chrome, Edge, Safari). Scrolling still works. */
+
+/* ==================================================================
+   ALCHEConnect — Register Interest
+   Plain CSS. Read top-to-bottom. Each section is numbered.
+   ================================================================== */
+
+
+/* ------------------------------------------------------------------
+   1. DESIGN TOKENS (colors, spacing, fonts — set once, reuse everywhere)
+   ------------------------------------------------------------------ */
+:root {
+  /* colors */
+  --surface:                  #f7f9fb;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low:    #f2f4f6;
+  --surface-container:        #eceef0;
+  --surface-container-high:   #e6e8ea;
+  --on-surface:               #191c1e;
+  --on-surface-variant:       #3f4852;
+  --outline-variant:          #bec7d4;
+  --primary:                  #00629d;
+  --primary-container:        #00a3ff;
+  --primary-fixed:            #cfe5ff;
+  --primary-fixed-dim:        #98cbff;
+  --on-primary:               #ffffff;
+  --on-primary-fixed:         #001d33;
+  --error:                    #ba1a1a;
+
+  /* spacing */
+  --space-xs: 0.375rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --margin:   3rem;
+
+  /* radius */
+  --radius:      1rem;
+  --radius-lg:   2rem;
+  --radius-full: 9999px;
+
+  /* fonts */
+  --font-body:     "DM Sans", "Poppins", system-ui, sans-serif;
+  --font-headline: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-mono:     ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+
+/* ------------------------------------------------------------------
+   2. BASE RESET (sane defaults so browsers behave the same)
+   ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--on-surface);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+/* Material Symbols icons */
+.material-symbols-outlined {
+  font-size: 1.25rem;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* Utility: hide any element */
+.hidden { display: none !important; }
+
+
+/* ------------------------------------------------------------------
+   3. HEADER
+   ------------------------------------------------------------------ */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  background: rgba(247, 249, 251, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 8px rgba(0, 163, 255, 0.06);
+}
+
+.header-inner {
+  height: 5rem;
+  padding: 0 var(--margin);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* 3a. Brand */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.brand-logo { height: 2rem; width: auto; object-fit: contain; }
+.brand-name {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+/* 3b. Nav (universal, styled as pill group) */
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.75rem;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 20px rgba(0, 163, 255, 0.05);
+  outline: 1px solid rgba(190, 199, 212, 0.3);
+}
+.nav-list a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  transition: background-color 0.2s, color 0.2s;
+}
+.nav-list a:hover {
+  color: var(--on-surface);
+  background: var(--surface-container);
+}
+.nav-list a[aria-current="page"] {
+  background: var(--primary-fixed);
+  color: var(--on-primary-fixed);
+  font-weight: 600;
+}
+
+/* 3c. Header actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.icon-btn {
+  width: 2.5rem; height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-container-lowest);
+  color: var(--on-surface-variant);
+  border: 1px solid rgba(190, 199, 212, 0.3);
+  border-radius: var(--radius-full);
+  transition: background-color 0.2s, color 0.2s;
+}
+.icon-btn:hover { background: var(--surface-container); color: var(--primary); }
+
+.updates-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.5rem 0.875rem;
+  background: var(--primary-fixed);
+  color: var(--on-primary-fixed);
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+.updates-btn:hover { background: var(--primary-fixed-dim); }
+
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  background: var(--surface-container-lowest);
+  border: 1px solid rgba(190, 199, 212, 0.3);
+  border-radius: var(--radius-full);
+  color: var(--on-surface-variant);
+}
+.user-avatar {
+  width: 2rem; height: 2rem;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--primary-fixed-dim);
+}
+.user-meta {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+.user-name { font-size: 0.75rem; font-weight: 600; color: var(--on-surface); }
+.user-role { font-size: 0.6875rem; color: var(--on-surface-variant); }
+
+/* Responsive header: hide nav below 1024px, hide user text below 768px */
+@media (max-width: 1023px) { .nav-list { display: none; } }
+@media (min-width: 768px)  { .user-meta { display: flex; } }
+
+
+/* ------------------------------------------------------------------
+   4. PAGE SHELL (main content offset for fixed header)
+   ------------------------------------------------------------------ */
+.page {
+  padding-top: 5rem;
+  background: var(--surface);
+  min-height: 100vh;
+}
+.content-wrap {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 5rem) 1.5rem;
+}
+
+
+/* ------------------------------------------------------------------
+   5. PAGE HEAD
+   ------------------------------------------------------------------ */
+.back-row { margin-bottom: 2rem; }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  transition: color 0.2s;
+}
+.back-link:hover { color: var(--primary); }
+
+.page-head {
+  border-bottom: 1px solid rgba(190, 199, 212, 0.2);
+  padding-bottom: 2.5rem;
+  margin-bottom: 3rem;
+}
+.eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.status-pill .dot {
+  width: 0.5rem; height: 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+}
+.page-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+}
+.page-lede {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--on-surface-variant);
+  max-width: 42rem;
+  margin: 0;
+}
+
+
+/* ------------------------------------------------------------------
+   6. ACTIVITY BAR
+   ------------------------------------------------------------------ */
+.activity-bar {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: var(--surface-container-low);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .activity-bar { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+.activity-left { display: flex; align-items: center; gap: 0.75rem; }
+.activity-icon { color: var(--primary); }
+.activity-label { font-size: 0.6875rem; color: var(--on-surface-variant); }
+.activity-title { font-weight: 600; font-size: 1rem; color: var(--on-surface); }
+
+
+/* ------------------------------------------------------------------
+   7. FORM LAYOUT
+   ------------------------------------------------------------------ */
+.form-shell { position: relative; }
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+@media (min-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+}
+.field { display: flex; flex-direction: column; gap: 0.5rem; }
+.field-label { font-size: 0.875rem; font-weight: 600; color: var(--on-surface); }
+.req { color: var(--error); }
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.field-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hint { font-size: 0.6875rem; color: var(--on-surface-variant); margin: 0; }
+.mono-hint {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--on-surface-variant);
+}
+
+
+/* ------------------------------------------------------------------
+   8. INPUTS, SELECTS, TEXTAREA
+   ------------------------------------------------------------------ */
+.input-wrap { position: relative; }
+
+.input {
+  width: 100%;
+  height: 3rem;
+  padding: 0 2.75rem 0 1rem;   /* right padding leaves room for status icon */
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  border: 1px solid rgba(190, 199, 212, 0.3);
+  border-radius: 0.5rem;
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.input::placeholder { color: var(--outline-variant); }
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0, 98, 157, 0.3);
+}
+
+/* Status icon (check / cross) sits inside the input on the right */
+.status-icon {
+  position: absolute;
+  right: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.125rem;
+  color: var(--outline-variant);
+  pointer-events: none;
+}
+.status-icon.is-valid   { color: var(--primary); }
+.status-icon.is-invalid { color: var(--error); }
+
+.input-mono  { font-family: var(--font-mono); }
+.input-upper { text-transform: uppercase; }
+
+.textarea {
+  height: auto;
+  min-height: 6rem;
+  padding: 1rem;
+  resize: none;
+}
+
+/* JS toggles these classes on the input itself */
+.input.is-valid {
+  border-color: var(--primary-container);
+  box-shadow: 0 0 0 2px rgba(0, 163, 255, 0.25);
+}
+.input.is-invalid {
+  border-color: var(--error);
+  box-shadow: 0 0 0 2px rgba(186, 26, 26, 0.25);
+}
+
+/* Error text under a field */
+.feedback {
+  font-size: 0.6875rem;
+  color: var(--error);
+  margin: 0;
+}
+.feedback:empty { display: none; }
+
+/* Selects */
+.select-wrap { position: relative; }
+.select {
+  width: 100%;
+  height: 3rem;
+  padding: 0 2.5rem 0 1rem;
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+  border: 1px solid rgba(190, 199, 212, 0.3);
+  border-radius: 0.5rem;
+  font: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0, 98, 157, 0.3);
+}
+.select-caret {
+  position: absolute;
+  right: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--on-surface-variant);
+  pointer-events: none;
+}
+.activity-select {
+  width: auto;
+  min-width: 18rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+}
+
+
+/* ------------------------------------------------------------------
+   9. INTEREST PILLS
+   ------------------------------------------------------------------ */
+.pill-group { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.pill { cursor: pointer; position: relative; }
+
+/* hide native checkbox but keep it keyboard-accessible */
+.pill input { position: absolute; opacity: 0; pointer-events: none; }
+
+.pill span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  border-radius: var(--radius-full);
+  color: var(--on-surface-variant);
+  border: 1px solid rgba(190, 199, 212, 0.3);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* when the checkbox is checked, style the visible pill */
+.pill input:checked + span {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.pill input:focus-visible + span {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+
+/* ------------------------------------------------------------------
+   10. CONSENT + ACTION BUTTONS
+   ------------------------------------------------------------------ */
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+.check-row input {
+  margin-top: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--primary);
+}
+.check-row strong { color: var(--on-surface); }
+
+.actions {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(190, 199, 212, 0.2);
+}
+@media (min-width: 640px) {
+  .actions { flex-direction: row; }
+}
+
+
+/* ------------------------------------------------------------------
+   11. BUTTONS
+   ------------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+@media (min-width: 640px) { .btn { width: auto; } }
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  padding-inline: 2rem;
+}
+.btn-primary:hover { background: var(--on-primary-fixed); }
+
+.btn-ghost { background: transparent; color: var(--on-surface-variant); }
+.btn-ghost:hover { color: var(--on-surface); background: var(--surface-container); }
+
+.btn-soft { background: var(--surface-container); color: var(--on-surface); }
+.btn-soft:hover { background: var(--surface-container-high); }
+
+.btn:disabled { opacity: 0.7; cursor: default; }
+
+
+/* ------------------------------------------------------------------
+   12. CONFIRMATION OVERLAY
+   ------------------------------------------------------------------ */
+.confirmation {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(247, 249, 251, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.confirm-icon {
+  width: 3.5rem; height: 3.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-fixed);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+  font-size: 1.875rem;
+  margin-bottom: 1rem;
+}
+.confirm-title {
+  font-family: var(--font-headline);
+  font-size: 1.875rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+.confirm-lede {
+  color: var(--on-surface-variant);
+  max-width: 28rem;
+  margin: 0 0 2rem;
+}
+.confirm-lede strong { color: var(--on-surface); }
+
+.confirm-card {
+  width: 100%;
+  max-width: 24rem;
+  background: var(--surface-container-lowest);
+  border: 1px solid rgba(190, 199, 212, 0.3);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+.confirm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.confirm-row > span:last-child { color: var(--on-surface); font-weight: 500; }
+.mono-strong {
+  font-family: var(--font-mono);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 24rem;
+}
+@media (min-width: 640px) {
+  .confirm-actions { flex-direction: row; }
+  .confirm-actions .btn { flex: 1; width: auto; }
+}
+
+
+/* ------------------------------------------------------------------
+   13. FOOTER
+   ------------------------------------------------------------------ */
+.site-footer {
+  background: var(--surface-container-lowest);
+  border-top: 1px solid rgba(190, 199, 212, 0.2);
+  padding: var(--space-lg) 0;
+}
+.footer-inner {
+  padding: 0 var(--margin);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  justify-content: space-between;
+}
+@media (min-width: 768px) {
+  .footer-inner { flex-direction: row; }
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.footer-logo { height: 1.5rem; width: auto; object-fit: contain; }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+}
+.footer-links a {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--primary); }
