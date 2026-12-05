@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="CSS/register.css">
+   <script src="SCRIPTS/Register_scripts.js" defer></script>
+   <title>ALCHEConnect - Student Life Portal</title>
+
+   <!-- Fonts and icons -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+   <!-- Needed for Material Symbols icons to render -->
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+</head>
+
+<body>
+
+   <!-- ==================================================================
+        1. HEADER  (one header only)
+           layout:  [ logo ]   [ your nav ]   [ search + avatar ]
+        ================================================================== -->
+   <header class="site-header">
+      <div class="header-inner">
+
+         <!-- 1a. Brand -->
+         <a class="brand" href="index.html">
+            <img class="brand-logo"
+                 src="https://lh3.googleusercontent.com/aida/ALJJyrDjN3387y1_wuf26gHbzHf64GypclCmObA-dEDtIXQqQBaYiVl1rUczk0Ov0G-lYJajoMclrrbUM3i9colDSURZR6bYVJSuMK_izz7vyFQRU5LfkG8C_6OlxS32iywL5OHg9e8AQIqMIrZX4vpbketPMBGymp-0Sr95a5kSwV-uEpYMu-ZUfvME_fIwjUyGmiWh8mDHAd_75Nb_NhMVVMnHVsTvFTV0dOIlZXIvvZ4"
+                 alt="ALCHEConnect Logo">
+            <span class="brand-name">ALCHEConnect</span>
+         </a>
+
+         <!-- 1b. UNIVERSAL NAV (paste verbatim on every page) -->
+         <nav aria-label="Primary Navigation">
+            <ul class="nav-list">
+               <li><a href="index.html">Home</a></li>
+               <li><a href="explore.html">Explore</a></li>
+               <li><a href="register.html" aria-current="page">Register Interest</a></li>
+               <li><a href="my-activities.html">My Activities</a></li>
+               <li><a href="about.html">About &amp; Contact</a></li>
+            </ul>
+         </nav>
+         <!-- END UNIVERSAL NAV -->
+
+         <!-- 1c. Header actions -->
+         <div class="header-actions">
+            <button class="icon-btn" type="button" aria-label="Quick Search">
+               <span class="material-symbols-outlined">search</span>
+            </button>
+
+            <button class="updates-btn" type="button" aria-label="Notifications">
+               <span class="material-symbols-outlined">notifications</span>
+               <span>3 Updates</span>
+            </button>
+
+            <button class="user-chip" type="button" aria-label="Account menu">
+               <img class="user-avatar"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQzGu4uKY0U3IxTlrBrHFza8kii1p2fKWTdnESQagia6NzpjMiDkAuHmfY8mwMuH4UJ2DDLGb6qidpFixSrwHQomG_SXIbV-lifUwacnsr_73FMzqpf8HpBj2rbcxkWb1MS2Y7F_NcWwmov9Nv0EYuYjSL8OHGJc1iuhhD1LxPZtIJjCoXk_g8v12kWA1WonVh2fpmdId78PbELdSH4v5ClQtN_RHBrW0hM8k5rD0"
+                    alt="Alex Rivera">
+               <span class="user-meta">
+                  <span class="user-name">Alex Rivera</span>
+                  <span class="user-role">Freshman</span>
+               </span>
+               <span class="material-symbols-outlined">expand_more</span>
+            </button>
+         </div>
+
+      </div>
+   </header>
+
+
+   <!-- ==================================================================
+        2. MAIN
+        ================================================================== -->
+   <main class="page">
+      <div class="content-wrap">
+
+         <!-- 2a. Back link -->
+         <div class="back-row">
+            <a href="my-activities.html" class="back-link">
+               <span class="material-symbols-outlined">arrow_back</span>
+               <span>Back to Activities</span>
+            </a>
+         </div>
+
+         <!-- 2b. Heading + activity selector -->
+         <section class="page-head">
+            <div class="eyebrow-row">
+               <span class="eyebrow">Cohort Registration</span>
+               <span class="status-pill"><span class="dot"></span>Active Enrollment</span>
+            </div>
+            <h1 class="page-title">Register Your Interest</h1>
+            <p class="page-lede">
+               Reserve your placement in upcoming guild cohorts. Enter your institutional
+               student credentials below to verify your campus standing.
+            </p>
+
+            <div class="activity-bar">
+               <div class="activity-left">
+                  <span class="material-symbols-outlined activity-icon">group</span>
+                  <div>
+                     <div class="activity-label">Selected Activity</div>
+                     <div class="activity-title" id="card-activity-title">AI &amp; Machine Learning Guild</div>
+                  </div>
+               </div>
+
+               <div class="select-wrap">
+                  <select id="activity-selector" class="select activity-select">
+                     <option value="AI &amp; Machine Learning Guild" selected>AI &amp; Machine Learning Guild</option>
+                     <option value="Aerospace &amp; Satellite Payload Club">Aerospace &amp; Satellite Payload Club</option>
+                     <option value="Solar Racing Engineering Team">Solar Racing Engineering Team</option>
+                     <option value="Bio-Robotics &amp; Bionics Lab">Bio-Robotics &amp; Bionics Lab</option>
+                     <option value="FinTech &amp; Quant Trading Society">FinTech &amp; Quant Trading Society</option>
+                     <option value="Creative Computing &amp; Generative Art">Creative Computing &amp; Generative Art</option>
+                  </select>
+                  <span class="material-symbols-outlined select-caret">expand_more</span>
+               </div>
+            </div>
+         </section>
+
+         <!-- 2c. Form shell (holds form + hidden confirmation overlay) -->
+         <div class="form-shell">
+
+            <form id="registration-form" class="form" novalidate>
+
+               <!-- Row 1: Name + Student ID -->
+               <div class="grid-2">
+                  <div class="field">
+                     <label for="student-name" class="field-label">
+                        Full Legal / Preferred Name <span class="req">*</span>
+                     </label>
+                     <div class="input-wrap">
+                        <input id="student-name" name="name" type="text" required
+                               placeholder="Alex Rivera"
+                               aria-describedby="name-hint name-feedback" class="input">
+                        <span id="name-status-icon" class="status-icon material-symbols-outlined"></span>
+                     </div>
+                     <div class="field-meta">
+                        <p id="name-hint" class="hint">Standard characters (2–50 chars)</p>
+                     </div>
+                     <p id="name-feedback" class="feedback" aria-live="polite"></p>
+                  </div>
+
+                  <div class="field">
+                     <div class="label-row">
+                        <label for="student-id" class="field-label">
+                           Student ID Number <span class="req">*</span>
+                        </label>
+                        <span class="mono-hint">ALC-######</span>
+                     </div>
+                     <div class="input-wrap">
+                        <input id="student-id" name="studentId" type="text" required
+                               maxlength="10" placeholder="ALC-849201"
+                               aria-describedby="id-hint id-feedback"
+                               class="input input-mono input-upper">
+                        <span id="id-status-icon" class="status-icon material-symbols-outlined"></span>
+                     </div>
+                     <div class="field-meta">
+                        <p id="id-hint" class="hint">Format: ALC- followed by 6 digits</p>
+                     </div>
+                     <p id="id-feedback" class="feedback" aria-live="polite"></p>
+                  </div>
+               </div>
+
+               <!-- Row 2: Email -->
+               <div class="field">
+                  <div class="label-row">
+                     <label for="student-email" class="field-label">
+                        Institutional Email Address <span class="req">*</span>
+                     </label>
+                     <span class="mono-hint">@alche.edu</span>
+                  </div>
+                  <div class="input-wrap">
+                     <input id="student-email" name="email" type="email" required
+                            placeholder="alex.rivera@alche.edu"
+                            aria-describedby="email-hint email-feedback" class="input">
+                     <span id="email-status-icon" class="status-icon material-symbols-outlined"></span>
+                  </div>
+                  <div class="field-meta">
+                     <p id="email-hint" class="hint">Use your registered @alche.edu or @student.alche.edu email</p>
+                  </div>
+                  <p id="email-feedback" class="feedback" aria-live="polite"></p>
+               </div>
+
+               <!-- Row 3: Academic Level + Faculty -->
+               <div class="grid-2">
+                  <div class="field">
+                     <label for="year-of-study" class="field-label">
+                        Academic Level <span class="req">*</span>
+                     </label>
+                     <div class="select-wrap">
+                        <select id="year-of-study" name="yearOfStudy" required class="select">
+                           <option value="" disabled selected>Select level</option>
+                           <option value="Freshman / 1st Year">Freshman / 1st Year</option>
+                           <option value="Sophomore / 2nd Year">Sophomore / 2nd Year</option>
+                           <option value="Junior / 3rd Year">Junior / 3rd Year</option>
+                           <option value="Senior / Finalist">Senior / Finalist</option>
+                           <option value="Postgraduate / Master's">Postgraduate / Master's</option>
+                           <option value="Doctoral Candidate">Doctoral Candidate</option>
+                        </select>
+                        <span class="material-symbols-outlined select-caret">expand_more</span>
+                     </div>
+                     <p id="year-feedback" class="feedback" aria-live="polite"></p>
+                  </div>
+
+                  <div class="field">
+                     <label for="faculty-program" class="field-label">
+                        Faculty / Program <span class="req">*</span>
+                     </label>
+                     <div class="select-wrap">
+                        <select id="faculty-program" name="faculty" required class="select">
+                           <option value="" disabled selected>Select faculty</option>
+                           <option value="School of Computing &amp; Data Science">School of Computing &amp; Data Science</option>
+                           <option value="Faculty of Engineering &amp; Robotics">Faculty of Engineering &amp; Robotics</option>
+                           <option value="College of Business &amp; Management">College of Business &amp; Management</option>
+                           <option value="School of Design &amp; Generative Media">School of Design &amp; Generative Media</option>
+                           <option value="Faculty of Applied Natural Sciences">Faculty of Applied Natural Sciences</option>
+                           <option value="School of Law, Governance &amp; Policy">School of Law, Governance &amp; Policy</option>
+                        </select>
+                        <span class="material-symbols-outlined select-caret">expand_more</span>
+                     </div>
+                     <p id="faculty-feedback" class="feedback" aria-live="polite"></p>
+                  </div>
+               </div>
+
+               <!-- Row 4: Interests -->
+               <div class="field">
+                  <div class="label-row">
+                     <span class="field-label">Areas of Interest</span>
+                     <span class="hint">Select at least 1</span>
+                  </div>
+                  <div id="interest-pill-container" class="pill-group">
+                     <label class="pill">
+                        <input type="checkbox" name="interests" value="Computer Vision" checked>
+                        <span>Computer Vision</span>
+                     </label>
+                     <label class="pill">
+                        <input type="checkbox" name="interests" value="Large Language Models" checked>
+                        <span>LLMs &amp; Transformers</span>
+                     </label>
+                     <label class="pill">
+                        <input type="checkbox" name="interests" value="Autonomous Systems">
+                        <span>Autonomous Systems</span>
+                     </label>
+                     <label class="pill">
+                        <input type="checkbox" name="interests" value="Neural Ethics">
+                        <span>AI Safety &amp; Ethics</span>
+                     </label>
+                     <label class="pill">
+                        <input type="checkbox" name="interests" value="Edge Computing">
+                        <span>Edge AI &amp; Hardware</span>
+                     </label>
+                  </div>
+                  <p id="interests-feedback" class="feedback" aria-live="polite"></p>
+               </div>
+
+               <!-- Row 5: Motivation -->
+               <div class="field">
+                  <div class="label-row">
+                     <label for="motivation-statement" class="field-label">Statement of Motivation</label>
+                     <span id="char-counter" class="mono-hint">0 / 300</span>
+                  </div>
+                  <textarea id="motivation-statement" name="motivation" rows="3" maxlength="300"
+                            placeholder="Briefly outline your interests or what you hope to build during the cohort..."
+                            class="input textarea"></textarea>
+               </div>
+
+               <!-- Row 6: Consent -->
+               <div class="field">
+                  <label class="check-row">
+                     <input id="conduct-consent" type="checkbox" name="conductConsent" required>
+                     <span>I agree to the <strong>ALCHE Student Code of Conduct</strong> and consent to receive cohort coordination emails.</span>
+                  </label>
+                  <p id="consent-feedback" class="feedback" aria-live="polite"></p>
+               </div>
+
+               <!-- Row 7: Actions -->
+               <div class="actions">
+                  <button type="reset" id="btn-reset" class="btn btn-ghost">Reset</button>
+                  <button type="submit" id="btn-submit" class="btn btn-primary">
+                     <span>Submit Registration</span>
+                     <span class="material-symbols-outlined">arrow_forward</span>
+                  </button>
+               </div>
+            </form>
+
+            <!-- Confirmation overlay (hidden until submit succeeds) -->
+            <div id="confirmation-view" class="confirmation hidden" role="status" aria-live="polite">
+               <div class="confirm-icon material-symbols-outlined">check</div>
+               <span class="eyebrow">Registration Received</span>
+               <h3 class="confirm-title">You're On The Roster</h3>
+               <p class="confirm-lede">
+                  Your registration for
+                  <strong id="conf-activity">AI &amp; Machine Learning Guild</strong>
+                  has been logged to your campus profile.
+               </p>
+
+               <div class="confirm-card">
+                  <div class="confirm-row">
+                     <span>Reference ID</span>
+                     <span id="conf-ref-id" class="mono-strong">ALC-REG-000000</span>
+                  </div>
+                  <div class="confirm-row">
+                     <span>Student</span>
+                     <span id="conf-applicant">Alex Rivera</span>
+                  </div>
+                  <div class="confirm-row">
+                     <span>Email</span>
+                     <span id="conf-email">alex.rivera@alche.edu</span>
+                  </div>
+               </div>
+
+               <div class="confirm-actions">
+                  <button id="btn-calendar-sync" type="button" class="btn btn-primary">
+                     <span class="material-symbols-outlined">event</span>
+                     <span>Add to Calendar</span>
+                  </button>
+                  <button id="btn-register-another" type="button" class="btn btn-soft">Register Another</button>
+               </div>
+            </div>
+
+         </div>
+      </div>
+   </main>
+
+
+   <!-- ==================================================================
+        3. FOOTER
+        ================================================================== -->
+   <footer class="site-footer">
+      <div class="footer-inner">
+         <div class="footer-brand">
+            <img class="footer-logo"
+                 src="https://lh3.googleusercontent.com/aida/ALJJyrDjN3387y1_wuf26gHbzHf64GypclCmObA-dEDtIXQqQBaYiVl1rUczk0Ov0G-lYJajoMclrrbUM3i9colDSURZR6bYVJSuMK_izz7vyFQRU5LfkG8C_6OlxS32iywL5OHg9e8AQIqMIrZX4vpbketPMBGymp-0Sr95a5kSwV-uEpYMu-ZUfvME_fIwjUyGmiWh8mDHAd_75Nb_NhMVVMnHVsTvFTV0dOIlZXIvvZ4"
+                 alt="ALCHEConnect Logo">
+            <span>© 2025 ALCHEConnect • Student Life Portal</span>
+         </div>
+         <ul class="footer-links">
+            <li><a href="#">Student Welfare</a></li>
+            <li><a href="#">Activity Guidelines</a></li>
+            <li><a href="#">Campus Directory</a></li>
+            <li><a href="#">Team Attributions</a></li>
+            <li><a href="#">Help &amp; Contact</a></li>
+         </ul>
+      </div>
+   </footer>
+
+</body>
+</html>
