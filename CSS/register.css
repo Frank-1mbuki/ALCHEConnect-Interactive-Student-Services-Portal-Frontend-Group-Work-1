@@ -748,3 +748,260 @@ select.input.is-invalid {
     transition-duration: 0.01ms !important;
   }
 }
+
+.activity-picker {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--border-subtle);
+  background: #f7fbff;
+}
+
+.activity-picker .field-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 1rem;
+}
+
+.activity-summary {
+  margin: clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: #f7fbff;
+}
+
+.activity-summary-image-wrap {
+  min-height: 230px;
+  background: #e8f2fc;
+}
+
+.activity-summary-image {
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  display: block;
+  object-fit: cover;
+}
+
+.activity-summary-copy {
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+}
+
+.activity-category {
+  margin: 0 0 0.5rem;
+  color: var(--accent-gold-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.activity-summary-copy h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.activity-description {
+  margin: 0.7rem 0 1rem;
+  color: var(--text-body);
+}
+
+.activity-meta {
+  margin: 0.25rem 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.activity-resources {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+}
+
+.activity-resource-link {
+  color: var(--accent-primary);
+  font-size: 0.87rem;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.activity-resource-link:hover {
+  color: var(--accent-primary-hover);
+}
+
+.page-message {
+  margin: 0 clamp(1.25rem, 3vw, 2rem);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.page-message:empty {
+  display: none;
+}
+
+.page-message.is-error,
+.submission-feedback {
+  color: var(--danger);
+}
+
+.register-form {
+  gap: 1.5rem;
+}
+
+.form-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.form-section-heading h2 {
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+.form-section-heading p {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.type-specific-fields {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: #f7fbff;
+}
+
+.type-specific-fields:empty {
+  display: none;
+}
+
+.textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.input.is-invalid {
+  border-color: var(--danger);
+  background: #fffafa;
+}
+
+.input.is-valid {
+  border-color: #65a478;
+}
+
+.activity-picker .field-feedback:empty {
+  display: none;
+}
+
+.submission-feedback {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.submission-feedback:empty {
+  display: none;
+}
+
+.prototype-note {
+  max-width: 62ch;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  color: var(--accent-gold-dark);
+  background: #fef3c7;
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+@media (max-width: 639px) {
+  .activity-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-summary-image-wrap,
+  .activity-summary-image {
+    min-height: 190px;
+    max-height: 250px;
+  }
+}
+
+.page-main {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg-main);
+}
+
+.page-main::before,
+.page-main::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 600px;
+  content: "";
+  pointer-events: none;
+}
+
+.page-main::before {
+  z-index: -2;
+  background-image: url("../assets/images/explore/alche%20img.jpg");
+  background-position: center 45%;
+  background-size: cover;
+  animation: campus-photo-drift 32s ease-in-out infinite alternate;
+}
+
+.page-main::after {
+  z-index: -1;
+  background:
+    linear-gradient(180deg, transparent 56%, var(--bg-main) 100%),
+    linear-gradient(90deg, rgb(8 24 42 / 78%) 0%, rgb(8 24 42 / 57%) 54%, rgb(8 24 42 / 25%) 100%);
+}
+
+.register-hero,
+.register-section {
+  position: relative;
+  z-index: 0;
+}
+
+.register-hero {
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.register-eyebrow {
+  color: #ffe4a8;
+}
+
+.register-hero h1 {
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.register-lede {
+  color: rgb(255 255 255 / 92%);
+}
+
+@keyframes campus-photo-drift {
+  from {
+    background-position: center 43%;
+  }
+  to {
+    background-position: center 57%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-main::before {
+    animation: none;
+    background-position: center 50%;
+  }
+}
