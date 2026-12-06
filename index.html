@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALCHEConnect | Student Services Portal</title>
+  <title>Home | ALCHEConnect</title>
   <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/home.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -25,7 +26,279 @@
   </header>
 
   <main id="main-content" class="page-main">
-    <!-- Homepage sections will be added here next -->
+    <div class="page-wrapper">
+      <!-- Full-Width Background Hero with Automatic 4-Second Image Rotation -->
+      <section class="hero-bg-banner" aria-labelledby="home-hero-heading">
+        <div class="hero-bg-layers" aria-hidden="true">
+          <div class="hero-bg-slide is-active" style="background-image: url('images/hero-1.jpg');"></div>
+          <div class="hero-bg-slide" style="background-image: url('images/hero-2.jpg');"></div>
+          <div class="hero-bg-slide" style="background-image: url('images/hero-3.jpg');"></div>
+          <div class="hero-bg-slide" style="background-image: url('images/hero-4.jpg');"></div>
+        </div>
+        <div class="hero-bg-overlay" aria-hidden="true"></div>
+
+        <div class="hero-bg-content">
+          <p class="hero-eyebrow">ALCHE STUDENT SERVICES &amp; CAMPUS LIFE</p>
+          <h1 id="home-hero-heading">
+            Connect With <span>Campus Life</span>, Clubs &amp; Student Support.
+          </h1>
+          <p class="hero-bg-lead">
+            Discover student-led societies, peer academic support, wellness resources, and campus events in one clear, accessible portal.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="explore.html" class="btn-primary">Explore Opportunities &rarr;</a>
+            <a href="register.html" class="btn-hero-outline">Register Interest</a>
+          </div>
+
+          <div class="hero-bg-footer">
+            <p id="hero-slide-caption" class="hero-slide-note" aria-live="polite">
+              Highlight: Student Societies &amp; Campus Community
+            </p>
+            <div class="hero-metrics" aria-label="Portal highlights">
+              <div class="metric-item">
+                <strong>15+</strong>
+                <span>Clubs &amp; Services</span>
+              </div>
+              <div class="metric-item">
+                <strong>5</strong>
+                <span>Student Builders</span>
+              </div>
+              <div class="metric-item">
+                <strong>100%</strong>
+                <span>Browser-Based</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Search & Category Filter Bar -->
+      <section class="search-section" aria-labelledby="search-heading">
+        <div class="search-card">
+          <div class="search-header">
+            <h2 id="search-heading">Quick Search &amp; Filter</h2>
+            <p>Search featured clubs, support services, or campus events by keyword or category.</p>
+          </div>
+
+          <form id="home-search-form" class="search-bar-row" role="search">
+            <label for="home-search-input" class="visually-hidden">Search clubs, services, or events</label>
+            <input
+              type="search"
+              id="home-search-input"
+              placeholder="Try 'Tech', 'Peer Tutoring', 'Sustainability', or 'Wellness'..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary">Search</button>
+            <button type="button" id="clear-search-btn" class="btn-ghost" hidden>Clear</button>
+          </form>
+
+          <div class="filter-pills" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-pill is-active" data-category="all">All</button>
+            <button type="button" class="filter-pill" data-category="Clubs">Clubs</button>
+            <button type="button" class="filter-pill" data-category="Services">Student Services</button>
+            <button type="button" class="filter-pill" data-category="Events">Events</button>
+          </div>
+
+          <p id="search-result-count" class="search-status" aria-live="polite">
+            Showing all 6 featured opportunities
+          </p>
+        </div>
+      </section>
+
+      <!-- Featured Opportunities Grid with Dedicated Image Slots -->
+      <section class="featured-section" aria-labelledby="featured-heading">
+        <div class="section-top-bar">
+          <div>
+            <p class="eyebrow-line">CURATED HIGHLIGHTS</p>
+            <h2 id="featured-heading">Featured Campus Opportunities</h2>
+          </div>
+          <a href="explore.html" class="text-link">View full directory on Explore &rarr;</a>
+        </div>
+
+        <div id="featured-grid" class="featured-grid">
+          <article class="opportunity-card" data-category="Clubs" data-keywords="tech coding software engineering hackathon innovation">
+            <div class="opportunity-img-box">
+              <img
+                src="images/activity-1.jpg"
+                alt="ALCHE Tech and Builders Collective session"
+                class="opportunity-img"
+              />
+            </div>
+            <div class="opportunity-body">
+              <div class="card-badge-row">
+                <span class="cat-badge">Clubs</span>
+                <span class="schedule-tag">Wednesdays &bull; 4:00 PM</span>
+              </div>
+              <h3>ALCHE Tech &amp; Builders Collective</h3>
+              <p>
+                Hands-on coding sprints, open-source peer reviews, and collaborative student software projects across all experience levels.
+              </p>
+              <div class="card-actions">
+                <a href="explore.html" class="card-link">View Details</a>
+                <a href="register.html" class="card-action-gold">Register Interest &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="opportunity-card" data-category="Services" data-keywords="peer tutoring academic study writing advising">
+            <div class="opportunity-img-box">
+              <img
+                src="images/activity-2.jpg"
+                alt="Peer Academic and Study Support group session"
+                class="opportunity-img"
+              />
+            </div>
+            <div class="opportunity-body">
+              <div class="card-badge-row">
+                <span class="cat-badge">Services</span>
+                <span class="schedule-tag">Mon&ndash;Fri &bull; Learning Commons</span>
+              </div>
+              <h3>Peer Academic &amp; Study Support</h3>
+              <p>
+                Book one-on-one peer mentoring, group study rooms, and structured exam preparation sessions with upper-year student mentors.
+              </p>
+              <div class="card-actions">
+                <a href="explore.html" class="card-link">View Details</a>
+                <a href="register.html" class="card-action-gold">Register Interest &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="opportunity-card" data-category="Clubs" data-keywords="sustainability green environment climate ocean conservation">
+            <div class="opportunity-img-box">
+              <img
+                src="images/activity-3.jpg"
+                alt="Green Campus and Coastal Stewardship activity"
+                class="opportunity-img"
+              />
+            </div>
+            <div class="opportunity-body">
+              <div class="card-badge-row">
+                <span class="cat-badge">Clubs</span>
+                <span class="schedule-tag">Saturdays &bull; Campus &amp; Coast</span>
+              </div>
+              <h3>Green Campus &amp; Coastal Stewardship</h3>
+              <p>
+                Lead campus recycling initiatives, eco-literacy workshops, and coastal clean-up partnerships across Mauritius.
+              </p>
+              <div class="card-actions">
+                <a href="explore.html" class="card-link">View Details</a>
+                <a href="register.html" class="card-action-gold">Register Interest &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="opportunity-card" data-category="Services" data-keywords="wellness counseling health mindfulness support">
+            <div class="opportunity-img-box">
+              <img
+                src="images/activity-4.jpg"
+                alt="Student Wellbeing and Transition Desk space"
+                class="opportunity-img"
+              />
+            </div>
+            <div class="opportunity-body">
+              <div class="card-badge-row">
+                <span class="cat-badge">Services</span>
+                <span class="schedule-tag">Daily &bull; Student Life Desk</span>
+              </div>
+              <h3>Student Wellbeing &amp; Transition Desk</h3>
+              <p>
+                Confidential guidance, settling-in support for international students, and weekly stress-recovery check-ins.
+              </p>
+              <div class="card-actions">
+                <a href="explore.html" class="card-link">View Details</a>
+                <a href="register.html" class="card-action-gold">Register Interest &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="opportunity-card" data-category="Events" data-keywords="career leadership networking showcase pitch">
+            <div class="opportunity-img-box">
+              <img
+                src="images/activity-5.jpg"
+                alt="Student Venture and Leadership Showcase presentation"
+                class="opportunity-img"
+              />
+            </div>
+            <div class="opportunity-body">
+              <div class="card-badge-row">
+                <span class="cat-badge">Events</span>
+                <span class="schedule-tag">Monthly &bull; Main Auditorium</span>
+              </div>
+              <h3>Student Venture &amp; Leadership Showcase</h3>
+              <p>
+                Present prototypes, community initiatives, and startup concepts to peers, faculty mentors, and visiting alumni.
+              </p>
+              <div class="card-actions">
+                <a href="explore.html" class="card-link">View Details</a>
+                <a href="register.html" class="card-action-gold">Register Interest &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="opportunity-card" data-category="Events" data-keywords="culture dance music sports arts community">
+            <div class="opportunity-img-box">
+              <img
+                src="images/activity-6.jpg"
+                alt="Pan-African Arts and Culture Night performance"
+                class="opportunity-img"
+              />
+            </div>
+            <div class="opportunity-body">
+              <div class="card-badge-row">
+                <span class="cat-badge">Events</span>
+                <span class="schedule-tag">Fridays &bull; Courtyard</span>
+              </div>
+              <h3>Pan-African Arts &amp; Culture Night</h3>
+              <p>
+                Celebrate music, traditional and contemporary dance, spoken word, and student crafts from across the continent.
+              </p>
+              <div class="card-actions">
+                <a href="explore.html" class="card-link">View Details</a>
+                <a href="register.html" class="card-action-gold">Register Interest &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="no-search-results" class="empty-search-box" hidden>
+          <h3>No matching opportunities found</h3>
+          <p>Try a broader keyword or reset your category filter to view all campus highlights.</p>
+          <button type="button" id="reset-empty-btn" class="btn-secondary">Reset Search</button>
+        </div>
+      </section>
+
+      <!-- How ALCHEConnect Works -->
+      <section class="steps-section" aria-labelledby="steps-heading">
+        <div class="section-top-bar">
+          <div>
+            <p class="eyebrow-line">HOW IT WORKS</p>
+            <h2 id="steps-heading">From Discovery to Participation in Three Steps</h2>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Explore &amp; Inspect</h3>
+            <p>Browse clubs, campus services, and events on <strong>Explore</strong> and open full schedules and requirements on <strong>Details</strong>.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Register Interest</h3>
+            <p>Complete a quick sign-up on <strong>Register Interest</strong> to express your availability and goals for the activities you like.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Track in My Activities</h3>
+            <p>Review your saved and joined programs anytime on <strong>My Activities</strong> so nothing slips through the cracks.</p>
+          </article>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -33,7 +306,7 @@
       <div class="footer-col">
         <p class="footer-title">ALCHEConnect</p>
         <p class="footer-note">
-          Your guide to discovering student clubs, campus services, and activities across ALCHE.
+          Discover student clubs, explore opportunities, register interest, and manage activities in one place.
         </p>
       </div>
 
@@ -52,8 +325,8 @@
         <p class="footer-heading">Quick Facts</p>
         <ul class="footer-facts">
           <li>Campus: ALCHE, Beau Plan</li>
-          <li>Focus: Clubs, Services &amp; Events</li>
-          <li>Mode: Browser-Based Student Portal</li>
+          <li>Team: 5 Student Builders</li>
+          <li>Theme: Ice Blue &amp; Warm Gold</li>
         </ul>
       </div>
     </div>
