@@ -1,106 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="View detailed information about student activities at ALCHE." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View detailed information about student activities at ALCHE.">
   <title>Activity Details | ALCHEConnect</title>
-  <link rel="stylesheet" href="css/styles.css" />
-  <script src="JS/data.js" defer></script>
-  <script src="JS/main.js" defer></script>
+  <link rel="stylesheet" href="CSS/details.css">
   <script src="JS/details.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-
   <header class="site-header">
     <div class="nav-container">
       <a class="brand-logo" href="index.html">ALCHEConnect</a>
-
-      <nav aria-label="Primary Navigation">
+      <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation">
         <ul class="nav-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="explore.html">Explore</a></li>
-          <li><a href="register.html">Register Interest</a></li>
-          <li><a href="my-activities.html">My Activities</a></li>
+          <li><a href="index.html">Home</a></li><li><a href="explore.html">Explore</a></li>
+          <li><a href="register.html">Register Interest</a></li><li><a href="my-activities.html">My Activities</a></li>
           <li><a href="about.html">About &amp; Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
-
   <main id="main-content" class="page-main">
-
-    <section class="details-section">
+    <section class="details-section" aria-labelledby="page-title">
       <div class="details-container">
-
-        <a href="explore.html" class="back-link">
-          &larr; Back to Explore
-        </a>
-
-        <div id="activity-details">
-          <!-- Activity details will be populated by JavaScript -->
-
-          <div class="details-placeholder">
-            <h1>Activity Details</h1>
-            <p>Select an activity from the Explore page to view its details.</p>
+        <a class="back-link" href="explore.html">&larr; Back to Explore</a>
+        <p class="eyebrow">ALCHEConnect opportunity</p>
+        <div id="activity-details" class="details-card" data-state="loading" aria-live="polite" aria-busy="true">
+          <!-- Useful fallback content remains available before JavaScript runs. -->
+          <div class="details-placeholder" id="details-loading">
+            <h1 id="page-title">Activity Details</h1>
+            <p>Loading activity information…</p>
+          </div>
+          <article class="activity-content" id="details-content" hidden>
+            <div class="details-image-wrap"><img id="activity-image" class="details-image" src="" alt="" hidden></div>
+            <div class="details-copy">
+              <p class="activity-category" id="activity-category"></p>
+              <h1 id="activity-title"></h1>
+              <p class="activity-description" id="activity-description"></p>
+              <dl class="activity-facts">
+                <div><dt>Location</dt><dd id="activity-location"></dd></div>
+                <div><dt>Date</dt><dd id="activity-date"></dd></div>
+                <div><dt>Time</dt><dd id="activity-time"></dd></div>
+              </dl>
+            </div>
+          </article>
+          <div class="details-placeholder missing-state" id="details-missing" hidden>
+            <h1 id="page-title-missing">Activity not found</h1>
+            <p id="missing-message">We couldn’t find that activity. Browse Explore to choose an available opportunity.</p>
+            <a class="button button-secondary" href="explore.html">Browse activities</a>
           </div>
         </div>
-
-        <div class="details-actions">
-          <a href="register.html" class="btn btn-primary">
-            Register Interest
-          </a>
-
-          <button type="button" id="add-to-activities" class="btn btn-secondary">
-            Add to My Activities
-          </button>
+        <div class="details-actions" id="details-actions">
+          <a href="explore.html" class="button button-secondary">Back to Explore</a>
+          <a href="register.html" class="button button-primary" id="register-link">Register Interest</a>
+          <button type="button" id="add-to-activities" class="button button-add" disabled>Add to My Activities</button>
         </div>
-
+        <p class="action-feedback" id="action-feedback" role="status" aria-live="polite"></p>
       </div>
     </section>
-
   </main>
-
   <footer class="site-footer">
     <div class="footer-container">
-
-      <div class="footer-col">
-        <p class="footer-title">ALCHEConnect</p>
-        <p class="footer-note">
-          Your guide to discovering student clubs, campus services, and activities across ALCHE.
-        </p>
-      </div>
-
-      <nav class="footer-col footer-nav" aria-label="Quick Links">
-        <p class="footer-heading">Quick Links</p>
-        <ul class="footer-links-vertical">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="explore.html">Explore</a></li>
-          <li><a href="register.html">Register Interest</a></li>
-          <li><a href="my-activities.html">My Activities</a></li>
-          <li><a href="about.html">About &amp; Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="footer-col">
-        <p class="footer-heading">Quick Facts</p>
-        <ul class="footer-facts">
-          <li>Campus: ALCHE, Beau Plan</li>
-          <li>Focus: Clubs, Services &amp; Events</li>
-          <li>Mode: Browser-Based Student Portal</li>
-        </ul>
-      </div>
-
+      <section><p class="footer-title">ALCHEConnect</p><p class="footer-note">Your guide to discovering student clubs, campus services, and activities across ALCHE.</p></section>
+      <nav aria-label="Quick links"><p class="footer-heading">Quick Links</p><ul class="footer-links-vertical">
+        <li><a href="index.html">Home</a></li><li><a href="explore.html">Explore</a></li><li><a href="register.html">Register Interest</a></li><li><a href="my-activities.html">My Activities</a></li><li><a href="about.html">About &amp; Contact</a></li>
+      </ul></nav>
+      <section><p class="footer-heading">Quick Facts</p><ul class="footer-facts"><li>Campus: ALCHE, Beau Plan</li><li>Focus: Clubs, Services &amp; Events</li><li>Mode: Browser-Based Student Portal</li></ul></section>
     </div>
-
-    <div class="footer-bottom">
-      <p class="footer-copyright">
-        &copy; 2026 ALCHEConnect. All rights reserved.
-      </p>
-    </div>
+    <div class="footer-bottom"><p class="footer-copyright">&copy; 2026 ALCHEConnect. All rights reserved.</p></div>
   </footer>
-
 </body>
 </html>
