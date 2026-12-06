@@ -33,17 +33,35 @@
     <section class="activities-section" aria-labelledby="page-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Personal shortlist</p>
-          <h1 id="page-title">My Activities <span class="heading-count" id="heading-count">10</span></h1>
+          <p class="eyebrow">Your saved opportunities</p>
+          <h1 id="page-title">My Activities <span class="heading-count" id="heading-count">0</span></h1>
         </div>
         <p class="activity-count" id="activity-count" aria-live="polite">0 activities saved</p>
       </div>
 
-      <div class="filter-bar" aria-label="Filter saved activities">
-        <button class="filter-button active" type="button" data-filter="All" aria-pressed="true">All</button>
-        <button class="filter-button" type="button" data-filter="Club" aria-pressed="false">Clubs</button>
-        <button class="filter-button" type="button" data-filter="Event" aria-pressed="false">Events</button>
-        <button class="filter-button" type="button" data-filter="Service" aria-pressed="false">Services</button>
+      <div class="activities-toolbar">
+        <label class="activity-search">
+          Search saved opportunities
+          <input id="activity-search" type="search" placeholder="Search by name, category, or description" aria-controls="activities-list">
+        </label>
+
+        <label class="activity-sort">
+          Sort by
+          <select id="activity-sort">
+            <option value="title-asc">Name (A–Z)</option>
+            <option value="title-desc">Name (Z–A)</option>
+            <option value="category">Category</option>
+          </select>
+        </label>
+
+        <div class="filter-bar" role="group" aria-label="Filter saved opportunities by category">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="build" aria-pressed="false">Build &amp; create</button>
+          <button class="filter-button" type="button" data-filter="global" aria-pressed="false">Global experiences</button>
+          <button class="filter-button" type="button" data-filter="hands-on" aria-pressed="false">Hands-on learning</button>
+          <button class="filter-button" type="button" data-filter="events" aria-pressed="false">Events</button>
+          <button class="filter-button" type="button" data-filter="outdoors" aria-pressed="false">Outdoors</button>
+        </div>
       </div>
 
       <div id="activities-list" class="activities-list"></div>
@@ -54,8 +72,8 @@
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09A6.01 6.01 0 0 1 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
         </div>
-        <h2>Your shortlist is empty</h2>
-        <p>Explore student activities and save the ones you are interested in.</p>
+        <h2>Your list is empty</h2>
+        <p>Explore opportunities and add the ones you are interested in to My Activities.</p>
         <a class="primary-button" href="explore.html">Explore activities</a>
       </div>
 
@@ -96,6 +114,8 @@
     </div>
   </footer>
 
+  <script src="JS/data.js"></script>
+  <script src="JS/shortlist.js"></script>
   <script src="JS/my-activities.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 (() => {
   const activities = window.ALCHE_ACTIVITIES;
+  const shortlist = window.ALCHE_SHORTLIST;
   const grid = document.querySelector("#activity-grid");
   const searchInput = document.querySelector("#activity-search");
   const searchError = document.querySelector("#activity-search-error");
@@ -56,9 +57,23 @@
     arrow.textContent = "→";
     detailsLink.append(arrow);
 
-    content.append(category, title, description, detailsLink);
+    const saveButton = document.createElement("button");
+    saveButton.className = "activity-save-button";
+    saveButton.type = "button";
+    saveButton.dataset.savedActivityId = activity.id;
+
+    content.append(category, title, description, detailsLink, saveButton);
     card.append(imageContainer, content);
     return card;
+  }
+
+  function updateSaveButtons() {
+    const savedIds = new Set(shortlist.getSavedIds());
+    grid.querySelectorAll("[data-saved-activity-id]").forEach((button) => {
+      const isSaved = savedIds.has(button.dataset.savedActivityId);
+      button.textContent = isSaved ? "Remove from My Activities" : "Add to My Activities";
+      button.setAttribute("aria-pressed", String(isSaved));
+    });
   }
 
   function getSortedActivities() {
@@ -155,6 +170,24 @@
     });
   });
 
+  grid.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-saved-activity-id]");
+    if (!button) return;
+
+    const activityId = button.dataset.savedActivityId;
+    const savedIds = shortlist.getSavedIds();
+    shortlist.setSavedIds(
+      savedIds.includes(activityId)
+        ? savedIds.filter((id) => id !== activityId)
+        : [...savedIds, activityId]
+    );
+    updateSaveButtons();
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === shortlist.storageKey) updateSaveButtons();
+  });
+
   if (navToggle && primaryNavigation) {
     navToggle.addEventListener("click", () => {
       const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
@@ -182,4 +215,5 @@
   }
 
   updateActivities();
+  updateSaveButtons();
 })();
