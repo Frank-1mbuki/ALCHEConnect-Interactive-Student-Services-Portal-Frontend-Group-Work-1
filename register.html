@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Create or update your ALCHE student profile." />
-  <title>Student Profile | ALCHEConnect</title>
+  <meta name="description" content="Register your interest in an ALCHE club, event, or opportunity." />
+  <title>Register Interest | ALCHEConnect</title>
   <link rel="stylesheet" href="CSS/register.css" />
 </head>
 <body>
@@ -23,7 +23,7 @@
         <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
           <li><a href="explore.html">Explore</a></li>
-          <li><a href="register.html" aria-current="page">Student Profile</a></li>
+          <li><a href="register.html" aria-current="page">Register Interest</a></li>
           <li><a href="my-activities.html">My Activities</a></li>
           <li><a href="about.html">About &amp; Contact</a></li>
         </ul>
@@ -33,203 +33,169 @@
 
   <main id="main-content" class="page-main">
     <section class="register-hero" aria-labelledby="page-title">
-      <p class="register-eyebrow">Student profile</p>
-      <h1 id="page-title">Your details, ready for campus life.</h1>
+      <p class="register-eyebrow">Take the next step</p>
+      <h1 id="page-title">Register your interest.</h1>
       <p class="register-lede">
-        Keep your ALCHE information up to date. All fields marked
-        <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span>
-        are required.
+        Tell us what caught your attention. Your form will be matched to the activity you choose.
       </p>
     </section>
 
-    <section class="register-section" aria-label="Student information form">
+    <section class="register-section" aria-label="Register interest">
       <div class="form-shell">
-        <form id="registration-form" class="register-form" novalidate>
-          <fieldset class="form-group">
-            <legend>
-              <span class="group-number">01</span>
-              <span>Personal details</span>
-            </legend>
+        <div class="activity-picker">
+          <label for="activity-select" class="field-label">What would you like to take part in?</label>
+          <div class="select-wrap">
+            <select id="activity-select" class="input select" required aria-describedby="activity-feedback">
+              <option value="">Choose an activity</option>
+            </select>
+            <span class="select-caret" aria-hidden="true">▾</span>
+          </div>
+          <p id="activity-feedback" class="field-feedback" role="status" aria-live="polite"></p>
+        </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="student-name" class="field-label">Full name <span class="req">*</span></label>
-                <div class="input-wrap">
-                  <input id="student-name" name="name" class="input" type="text"
-                         autocomplete="name" minlength="2" maxlength="50" required
-                         placeholder="e.g. Amina Patel"
-                         aria-describedby="name-hint name-feedback" />
-                  <span id="name-status-icon" class="status-icon" aria-hidden="true"></span>
-                </div>
-                <p id="name-hint" class="field-hint">Use your full name as it appears on official records.</p>
-                <p id="name-feedback" class="field-feedback" aria-live="polite"></p>
+        <article id="activity-card" class="activity-summary hidden" aria-live="polite">
+          <div class="activity-summary-image-wrap hidden" id="activity-image-wrap">
+            <img id="activity-image" class="activity-summary-image" alt="" />
+          </div>
+          <div class="activity-summary-copy">
+            <p id="activity-category" class="activity-category"></p>
+            <h2 id="activity-title"></h2>
+            <p id="activity-description" class="activity-description"></p>
+            <p id="activity-schedule" class="activity-meta"></p>
+            <p id="activity-location" class="activity-meta"></p>
+            <div id="activity-resources" class="activity-resources"></div>
+          </div>
+        </article>
+
+        <p id="page-message" class="page-message" role="status" aria-live="polite"></p>
+
+        <form id="registration-form" class="register-form hidden" novalidate>
+          <div class="form-section-heading">
+            <span class="group-number" aria-hidden="true">01</span>
+            <div>
+              <h2 id="form-heading">Your details</h2>
+              <p id="form-intro">We’ll use these details to follow up about your interest.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="student-name" class="field-label">Full name <span class="req">*</span></label>
+              <input id="student-name" name="name" class="input" type="text"
+                     autocomplete="name" minlength="2" maxlength="60" required
+                     placeholder="e.g. Amina Patel"
+                     aria-describedby="name-feedback" />
+              <p id="name-feedback" class="field-feedback" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="student-id" class="field-label">Student ID <span class="req">*</span></label>
+              <input id="student-id" name="studentId" class="input input-mono" type="text"
+                     minlength="10" maxlength="10" required
+                     placeholder="ALC-849201"
+                     aria-describedby="id-feedback" />
+              <p id="id-feedback" class="field-feedback" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="student-email" class="field-label">Institutional email <span class="req">*</span></label>
+              <input id="student-email" name="email" class="input" type="email"
+                     autocomplete="email" maxlength="100" required
+                     placeholder="name@alche.edu"
+                     aria-describedby="email-hint email-feedback" />
+              <p id="email-hint" class="field-hint">Use your @alche.edu or @student.alche.edu address.</p>
+              <p id="email-feedback" class="field-feedback" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="academic-programme" class="field-label">Academic programme <span class="req">*</span></label>
+              <div class="select-wrap">
+                <select id="academic-programme" name="programme" class="input select" required
+                        aria-describedby="programme-feedback">
+                  <option value="">Select your programme</option>
+                  <option value="Bachelor of Software Engineering">Bachelor of Software Engineering</option>
+                  <option value="BSc. (Hons) Computer Science">BSc. (Hons) Computer Science</option>
+                  <option value="BSc. (Hons) Entrepreneurial Leadership">BSc. (Hons) Entrepreneurial Leadership</option>
+                  <option value="BSc. (Hons) International Business and Trade">BSc. (Hons) International Business and Trade</option>
+                </select>
+                <span class="select-caret" aria-hidden="true">▾</span>
               </div>
+              <p id="programme-feedback" class="field-feedback" aria-live="polite"></p>
+            </div>
+          </div>
 
-              <div class="field">
-                <label for="student-id" class="field-label">Student ID <span class="req">*</span></label>
-                <div class="input-wrap">
-                  <input id="student-id" name="studentId" class="input input-mono" type="text"
-                         minlength="10" maxlength="10" required
-                         placeholder="ALC-849201"
-                         aria-describedby="id-hint id-feedback" />
-                  <span id="id-status-icon" class="status-icon" aria-hidden="true"></span>
-                </div>
-                <p id="id-hint" class="field-hint">Format: ALC- followed by 6 digits.</p>
-                <p id="id-feedback" class="field-feedback" aria-live="polite"></p>
+          <div class="field-row">
+            <div class="field">
+              <label for="year-of-study" class="field-label">Year of study <span class="req">*</span></label>
+              <div class="select-wrap">
+                <select id="year-of-study" name="yearOfStudy" class="input select" required
+                        aria-describedby="year-feedback">
+                  <option value="">Select your year</option>
+                  <option value="Year 1">Year 1</option>
+                  <option value="Year 2">Year 2</option>
+                  <option value="Year 3">Year 3</option>
+                  <option value="Year 4">Year 4</option>
+                  <option value="Postgraduate">Postgraduate</option>
+                </select>
+                <span class="select-caret" aria-hidden="true">▾</span>
+              </div>
+              <p id="year-feedback" class="field-feedback" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="availability" class="field-label">Availability</label>
+              <div class="select-wrap">
+                <select id="availability" name="availability" class="input select">
+                  <option value="">Not specified</option>
+                  <option value="Weekday mornings">Weekday mornings</option>
+                  <option value="Weekday afternoons">Weekday afternoons</option>
+                  <option value="Weekday evenings">Weekday evenings</option>
+                  <option value="Weekends">Weekends</option>
+                  <option value="Flexible">Flexible</option>
+                </select>
+                <span class="select-caret" aria-hidden="true">▾</span>
               </div>
             </div>
+          </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="student-email" class="field-label">Institutional email <span class="req">*</span></label>
-                <div class="input-wrap">
-                  <input id="student-email" name="email" class="input" type="email"
-                         autocomplete="email" maxlength="100" required
-                         placeholder="name@alche.edu"
-                         aria-describedby="email-hint email-feedback" />
-                  <span id="email-status-icon" class="status-icon" aria-hidden="true"></span>
-                </div>
-                <p id="email-hint" class="field-hint">Use @alche.edu or @student.alche.edu.</p>
-                <p id="email-feedback" class="field-feedback" aria-live="polite"></p>
-              </div>
-
-              <div class="field">
-                <label for="phone-number" class="field-label">Mobile number <span class="req">*</span></label>
-                <div class="input-wrap">
-                  <input id="phone-number" name="phone" class="input input-mono" type="tel"
-                         autocomplete="tel" maxlength="19" required
-                         placeholder="+230 5XXX XXXX"
-                         aria-describedby="phone-hint phone-feedback" />
-                  <span id="phone-status-icon" class="status-icon" aria-hidden="true"></span>
-                </div>
-                <p id="phone-hint" class="field-hint">Include the country code, for example +230.</p>
-                <p id="phone-feedback" class="field-feedback" aria-live="polite"></p>
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="date-of-birth" class="field-label">Date of birth <span class="req">*</span></label>
-                <input id="date-of-birth" name="dateOfBirth" class="input" type="date"
-                       autocomplete="bday" required aria-describedby="dob-hint dob-feedback" />
-                <p id="dob-hint" class="field-hint">You must be at least 16 years old.</p>
-                <p id="dob-feedback" class="field-feedback" aria-live="polite"></p>
-              </div>
-
-              <div class="field">
-                <label for="preferred-name" class="field-label">Preferred name</label>
-                <input id="preferred-name" name="preferredName" class="input" type="text"
-                       maxlength="30" placeholder="Optional"
-                       aria-describedby="preferred-hint" />
-                <p id="preferred-hint" class="field-hint">The name you would like used on campus.</p>
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset class="form-group">
-            <legend>
-              <span class="group-number">02</span>
-              <span>Academic details</span>
-            </legend>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="academic-programme" class="field-label">Academic programme <span class="req">*</span></label>
-                <div class="select-wrap">
-                  <select id="academic-programme" name="programme" class="input select" required
-                          aria-describedby="programme-feedback">
-                    <option value="" disabled selected>Select your programme</option>
-                    <option value="Bachelor of Software Engineering">Bachelor of Software Engineering</option>
-                    <option value="BSc. (Hons) Computer Science">BSc. (Hons) Computer Science</option>
-                    <option value="BSc. (Hons) Entrepreneurial Leadership">BSc. (Hons) Entrepreneurial Leadership</option>
-                    <option value="BSc. (Hons) International Business and Trade">BSc. (Hons) International Business and Trade</option>
-                  </select>
-                  <span class="select-caret" aria-hidden="true">▾</span>
-                </div>
-                <p id="programme-feedback" class="field-feedback" aria-live="polite"></p>
-              </div>
-
-              <div class="field">
-                <label for="year-of-study" class="field-label">Year of study <span class="req">*</span></label>
-                <div class="select-wrap">
-                  <select id="year-of-study" name="yearOfStudy" class="input select" required
-                          aria-describedby="year-feedback">
-                    <option value="" disabled selected>Select your year</option>
-                    <option value="Year 1">Year 1</option>
-                    <option value="Year 2">Year 2</option>
-                    <option value="Year 3">Year 3</option>
-                    <option value="Year 4">Year 4</option>
-                    <option value="Postgraduate">Postgraduate</option>
-                  </select>
-                  <span class="select-caret" aria-hidden="true">▾</span>
-                </div>
-                <p id="year-feedback" class="field-feedback" aria-live="polite"></p>
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="campus" class="field-label">Campus <span class="req">*</span></label>
-                <div class="select-wrap">
-                  <select id="campus" name="campus" class="input select" required
-                          aria-describedby="campus-feedback">
-                    <option value="" disabled selected>Select campus</option>
-                    <option value="Beau Plan">Beau Plan, Mauritius</option>
-                    <option value="Other accredited campus">Other accredited campus</option>
-                  </select>
-                  <span class="select-caret" aria-hidden="true">▾</span>
-                </div>
-                <p id="campus-feedback" class="field-feedback" aria-live="polite"></p>
-              </div>
-
-              <div class="field">
-                <label for="expected-graduation" class="field-label">Expected graduation <span class="req">*</span></label>
-                <input id="expected-graduation" name="expectedGraduation" class="input"
-                       type="month" required aria-describedby="graduation-feedback" />
-                <p id="graduation-feedback" class="field-feedback" aria-live="polite"></p>
-              </div>
-            </div>
-          </fieldset>
+          <section id="type-specific-fields" class="type-specific-fields" aria-live="polite"></section>
 
           <div class="consent-row">
-            <label class="check-row">
-              <input id="conduct-consent" type="checkbox" name="conductConsent" required />
-              <span>I confirm that these details are accurate and agree to the
-                <strong>ALCHE Student Code of Conduct</strong>.</span>
+            <label class="check-row" for="interest-consent">
+              <input id="interest-consent" type="checkbox" name="consent" required />
+              <span>I confirm that the information above is accurate and agree to be contacted about this activity.</span>
             </label>
             <p id="consent-feedback" class="field-feedback" aria-live="polite"></p>
           </div>
 
+          <p id="submission-feedback" class="submission-feedback" role="alert" aria-live="assertive"></p>
+
           <div class="form-actions">
-            <button type="reset" id="btn-reset" class="btn btn-ghost">Clear form</button>
-            <button type="submit" id="btn-submit" class="btn btn-primary">
-              Save student profile <span aria-hidden="true">→</span>
+            <button type="reset" class="btn btn-ghost">Clear form</button>
+            <button type="submit" class="btn btn-primary">
+              Send interest <span aria-hidden="true">→</span>
             </button>
           </div>
         </form>
 
-        <div id="confirmation-view" class="confirmation hidden" role="status" aria-live="polite">
+        <section id="confirmation-view" class="confirmation hidden" role="status" aria-live="polite">
           <div class="confirm-badge" aria-hidden="true">✓</div>
-          <p class="register-eyebrow">Profile saved</p>
-          <h2 class="confirm-title">Your student details are ready.</h2>
-          <p class="confirm-lede">
-            The profile has been saved in this browser. You can update it whenever your information changes.
-          </p>
-
+          <p class="register-eyebrow">Interest saved</p>
+          <h2 class="confirm-title">You’re on your way.</h2>
+          <p class="confirm-lede" id="confirmation-message"></p>
           <div class="confirm-card">
-            <div class="confirm-row"><span>Student</span><span id="conf-applicant">—</span></div>
-            <div class="confirm-row"><span>Student ID</span><span id="conf-id">—</span></div>
-            <div class="confirm-row"><span>Institutional email</span><span id="conf-email">—</span></div>
-            <div class="confirm-row"><span>Programme</span><span id="conf-programme">—</span></div>
-            <div class="confirm-row"><span>Year</span><span id="conf-year">—</span></div>
-            <div class="confirm-row"><span>Profile reference</span><span id="conf-ref-id" class="mono-strong">—</span></div>
+            <div class="confirm-row"><span>Activity</span><span id="confirmation-activity"></span></div>
+            <div class="confirm-row"><span>Student</span><span id="confirmation-student"></span></div>
+            <div class="confirm-row"><span>Student ID</span><span id="confirmation-id"></span></div>
+            <div class="confirm-row"><span>Status</span><span id="confirmation-status"></span></div>
           </div>
-
+          <p class="prototype-note">
+            This prototype saves your interest in this browser only. It does not notify the activity organizer.
+          </p>
           <div class="confirm-actions">
-            <button type="button" id="edit-profile" class="btn btn-soft">Edit details</button>
-            <a href="explore.html" class="btn btn-primary">Explore opportunities</a>
+            <a href="my-activities.html" class="btn btn-soft">Go to My Activities</a>
+            <a href="explore.html" class="btn btn-primary">Explore more</a>
           </div>
-        </div>
+        </section>
       </div>
     </section>
   </main>
@@ -245,7 +211,7 @@
         <ul class="footer-links-vertical">
           <li><a href="index.html">Home</a></li>
           <li><a href="explore.html">Explore</a></li>
-          <li><a href="register.html">Student Profile</a></li>
+          <li><a href="register.html" aria-current="page">Register Interest</a></li>
           <li><a href="my-activities.html">My Activities</a></li>
           <li><a href="about.html">About &amp; Contact</a></li>
         </ul>
@@ -264,6 +230,7 @@
     </div>
   </footer>
 
-  <script src="SCRIPTS/register.js" defer></script>
+  <script src="JS/data.js" defer></script>
+  <script src="JS/register.js" defer></script>
 </body>
 </html>
