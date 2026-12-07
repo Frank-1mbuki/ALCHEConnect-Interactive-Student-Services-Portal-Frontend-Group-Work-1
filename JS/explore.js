@@ -1,5 +1,6 @@
 (() => {
   const activities = window.ALCHE_ACTIVITIES;
+  const shortlist = window.ALCHE_SHORTLIST;
   const grid = document.querySelector("#activity-grid");
   const searchInput = document.querySelector("#activity-search");
   const searchError = document.querySelector("#activity-search-error");
@@ -49,6 +50,8 @@
 
     const detailsLink = document.createElement("a");
     detailsLink.href = `details.html?id=${encodeURIComponent(activity.id)}`;
+    detailsLink.className = "activity-details-link";
+    detailsLink.setAttribute("aria-label", `View details for ${activity.title}`);
     detailsLink.append(document.createTextNode("View activity details "));
 
     const arrow = document.createElement("span");
@@ -56,9 +59,31 @@
     arrow.textContent = "→";
     detailsLink.append(arrow);
 
-    content.append(category, title, description, detailsLink);
+    const saveButton = document.createElement("button");
+    saveButton.className = "activity-save-button";
+    saveButton.type = "button";
+    saveButton.dataset.savedActivityId = activity.id;
+    saveButton.setAttribute("aria-label", `Add ${activity.title} to My Activities`);
+
+    content.append(category, title, description, detailsLink, saveButton);
     card.append(imageContainer, content);
     return card;
+  }
+
+  function updateSaveButtons() {
+    const savedIds = new Set(shortlist.getSavedIds());
+    grid.querySelectorAll("[data-saved-activity-id]").forEach((button) => {
+      const activity = activities.find((item) => item.id === button.dataset.savedActivityId);
+      const isSaved = savedIds.has(button.dataset.savedActivityId);
+      button.textContent = isSaved ? "Remove from My Activities" : "Add to My Activities";
+      button.setAttribute("aria-pressed", String(isSaved));
+      if (activity) {
+        button.setAttribute(
+          "aria-label",
+          `${isSaved ? "Remove" : "Add"} ${activity.title} ${isSaved ? "from" : "to"} My Activities`
+        );
+      }
+    });
   }
 
   function getSortedActivities() {
@@ -155,6 +180,32 @@
     });
   });
 
+  grid.addEventListener("click", (event) => {
+    const saveButton = event.target.closest("[data-saved-activity-id]");
+    if (saveButton) {
+      const activityId = saveButton.dataset.savedActivityId;
+      const savedIds = shortlist.getSavedIds();
+      shortlist.setSavedIds(
+        savedIds.includes(activityId)
+          ? savedIds.filter((id) => id !== activityId)
+          : [...savedIds, activityId]
+      );
+      updateSaveButtons();
+      return;
+    }
+
+    // Allow clicking any non-control part of a card to open its details.
+    if (event.target.closest("a, button")) return;
+    const card = event.target.closest(".activity-card[data-activity-id]");
+    if (!card || card.hidden) return;
+
+    window.location.href = `details.html?id=${encodeURIComponent(card.dataset.activityId)}`;
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === shortlist.storageKey) updateSaveButtons();
+  });
+
   if (navToggle && primaryNavigation) {
     navToggle.addEventListener("click", () => {
       const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
@@ -182,4 +233,5 @@
   }
 
   updateActivities();
+  updateSaveButtons();
 })();

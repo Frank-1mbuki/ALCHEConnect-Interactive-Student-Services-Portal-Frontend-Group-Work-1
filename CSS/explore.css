@@ -607,6 +607,35 @@ textarea:focus-visible {
   text-decoration: underline;
 }
 
+.activity-save-button {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  min-height: 42px;
+  margin-top: auto;
+  padding: 0.6rem 0.9rem;
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.activity-save-button:hover,
+.activity-save-button[aria-pressed="true"] {
+  color: var(--text-main);
+  border-color: var(--accent-secondary);
+  background: var(--bg-gold-soft);
+}
+
+.activity-save-button:focus-visible {
+  outline: 3px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
 .activity-card a::after {
   position: absolute;
   z-index: 1;
