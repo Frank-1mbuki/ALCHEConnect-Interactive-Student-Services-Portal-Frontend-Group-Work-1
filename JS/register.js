@@ -21,6 +21,8 @@
   const formHeading = document.querySelector("#form-heading");
   const formIntro = document.querySelector("#form-intro");
   const typeSpecificFields = document.querySelector("#type-specific-fields");
+  const availabilityFeedback = document.querySelector("#availability-feedback");
+  const availabilityInputs = [...document.querySelectorAll('input[name="availability"]')];
   const submissionFeedback = document.querySelector("#submission-feedback");
   const confirmation = document.querySelector("#confirmation-view");
   const confirmationMessage = document.querySelector("#confirmation-message");
@@ -30,6 +32,7 @@
     studentId: document.querySelector("#student-id"),
     email: document.querySelector("#student-email"),
     programme: document.querySelector("#academic-programme"),
+    cohort: document.querySelector("#student-cohort"),
     year: document.querySelector("#year-of-study"),
     consent: document.querySelector("#interest-consent")
   };
@@ -39,6 +42,7 @@
     studentId: document.querySelector("#id-feedback"),
     email: document.querySelector("#email-feedback"),
     programme: document.querySelector("#programme-feedback"),
+    cohort: document.querySelector("#cohort-feedback"),
     year: document.querySelector("#year-feedback"),
     consent: document.querySelector("#consent-feedback")
   };
@@ -46,11 +50,25 @@
   const patterns = {
     name: /^[\p{L}][\p{L}\p{M}'’ .-]{1,59}$/u,
     studentId: /^ALC-\d{6}$/,
-    email: /^[A-Z0-9](?:[A-Z0-9._%+-]*[A-Z0-9])?@(?:student\.)?alche\.edu$/i
+    email: /^[A-Z0-9](?:[A-Z0-9._%+-]*[A-Z0-9])?@(?:alueducation|alustudent|alustaff)\.com$/i
   };
+
+  const programmeDurations = new Map([
+    ["Bachelor of Software Engineering", 3],
+    ["BSc. (Hons) Entrepreneurial Leadership", 3],
+    ["BSc. (Hons) Computer Science", 4],
+    ["BSc. (Hons) International Business and Trade", 4]
+  ]);
+  const cohortStartDates = new Map([
+    ["2025-02", { year: 2025, month: 2 }],
+    ["2025-10", { year: 2025, month: 10 }],
+    ["2026-02", { year: 2026, month: 2 }],
+    ["2026-10", { year: 2026, month: 10 }]
+  ]);
 
   let selectedActivity = null;
   let selectedKind = "opportunity";
+  let recoveredBrowserData = false;
 
   function setFeedback(element, message) {
     if (element) element.textContent = message || "";
@@ -63,6 +81,51 @@
     else field.removeAttribute("aria-invalid");
     setFeedback(feedbackElement, message);
     return !message;
+  }
+
+  function updateStudyYear() {
+    const duration = programmeDurations.get(fields.programme.value);
+    const cohortStart = cohortStartDates.get(fields.cohort.value);
+    if (!duration || !cohortStart) {
+      fields.year.value = "";
+      return;
+    }
+
+    const today = new Date();
+    const completedYears =
+      today.getFullYear() -
+      cohortStart.year -
+      (today.getMonth() + 1 < cohortStart.month ? 1 : 0);
+
+    if (completedYears < 0) {
+      fields.year.value = "";
+    } else if (completedYears >= duration) {
+      fields.year.value = "Completed";
+    } else {
+      fields.year.value = `Year ${completedYears + 1}`;
+    }
+  }
+
+  function updateAvailability(changedInput) {
+    const flexibleInput = availabilityInputs.find((input) => input.value === "Flexible");
+
+    if (changedInput.value === "Flexible" && changedInput.checked) {
+      availabilityInputs.forEach((input) => {
+        if (input !== changedInput) input.checked = false;
+      });
+    } else if (changedInput.checked) {
+      if (flexibleInput) flexibleInput.checked = false;
+      const selectedSpecificOptions = availabilityInputs.filter(
+        (input) => input.checked && input.value !== "Flexible"
+      );
+      if (selectedSpecificOptions.length > 2) {
+        changedInput.checked = false;
+        setFeedback(availabilityFeedback, "Choose no more than two specific availability options.");
+        return;
+      }
+    }
+
+    setFeedback(availabilityFeedback, "");
   }
 
   function getKind(activity) {
@@ -324,19 +387,24 @@
     const messageElement = document.getElementById(
       field.id === "student-id" ? "id-feedback" :
       field.id === "academic-programme" ? "programme-feedback" :
+      field.id === "student-cohort" ? "cohort-feedback" :
       field.id === "year-of-study" ? "year-feedback" :
       field.id === "interest-consent" ? "consent-feedback" :
       field.id + "-feedback"
     );
     let message = "";
 
-    if (field.required && !value) {
+    if (field.id === "year-of-study" && !value) {
+      message = "Select your programme and cohort to calculate your year of study.";
+    } else if (field.required && !value) {
       message = field.type === "checkbox" ? "Please confirm before sending your interest." : "This field is required.";
     } else if (field.id === "student-name" && !patterns.name.test(value)) {
       message = "Enter a name between 2 and 60 characters using letters, spaces, apostrophes, dots or hyphens.";
     } else if (field.id === "student-id") {
       field.value = field.value.trim().toUpperCase();
       if (!patterns.studentId.test(field.value)) message = "Use ALC- followed by exactly 6 digits.";
+    } else if (field.id === "year-of-study" && value === "Completed") {
+      message = "This cohort has completed the selected programme duration.";
     } else if (field.id === "student-email") {
       const email = field.value.trim();
       const [localPart] = email.split("@");
@@ -348,7 +416,7 @@
         localPart.endsWith(".") ||
         localPart.includes("..")
       ) {
-        message = "Enter a valid institutional address ending in @alche.edu or @student.alche.edu.";
+        message = "Enter a valid address ending in @alueducation.com, @alustudent.com, or @alustaff.com.";
       }
     } else if (field.tagName === "TEXTAREA" && field.required && value.length < field.minLength) {
       message = "Please add a little more detail (at least 10 characters).";
@@ -359,10 +427,12 @@
 
   function validateForm() {
     let isValid = true;
+    updateStudyYear();
     const requiredFields = [...form.querySelectorAll("[required]")];
     requiredFields.forEach((field) => {
       if (!validateField(field)) isValid = false;
     });
+    if (!validateField(fields.year)) isValid = false;
 
     if (!activitySelect.value || !selectedActivity) {
       activitySelect.setAttribute("aria-invalid", "true");
@@ -376,15 +446,28 @@
   function readStoredArray(key) {
     const stored = window.localStorage.getItem(key);
     if (stored === null) return [];
-    const value = JSON.parse(stored);
-    if (!Array.isArray(value)) throw new Error("Saved browser data has an unexpected format.");
-    return value;
+
+    let value;
+    try {
+      value = JSON.parse(stored);
+    } catch {
+      recoveredBrowserData = true;
+      console.warn(`Replacing unreadable saved browser data in "${key}" with an empty list.`);
+      return [];
+    }
+
+    if (Array.isArray(value)) return value;
+    recoveredBrowserData = true;
+    console.warn(`Replacing invalid saved browser data in "${key}" with an empty list.`);
+    return [];
   }
 
   function saveRegistration() {
     const registrations = readStoredArray(REGISTRATIONS_KEY);
     const shortlist = readStoredArray(SHORTLIST_KEY);
-    const formData = Object.fromEntries(new FormData(form).entries());
+    const submittedFormData = new FormData(form);
+    const formData = Object.fromEntries(submittedFormData.entries());
+    formData.availability = submittedFormData.getAll("availability");
     const studentId = fields.studentId.value.trim().toUpperCase();
     const record = {
       activityId: selectedActivity.id,
@@ -422,10 +505,16 @@
           ? "Your club interest has been saved and is awaiting organizer confirmation."
           : "Your interest in this opportunity has been saved.";
 
+    if (recoveredBrowserData) {
+      confirmationMessage.textContent +=
+        " Some previous saved browser data was unreadable and could not be restored.";
+    }
+
     confirmation.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   const activityMap = populateActivityOptions();
+  updateStudyYear();
   const requestedId = new URLSearchParams(window.location.search).get("id");
   if (activities.length === 0) {
     setPageMessage("Activity information is unavailable right now. Please try again later.", true);
@@ -449,12 +538,21 @@
 
   form.addEventListener("input", (event) => {
     if (event.target.matches("input, textarea, select")) {
+      if (event.target.id === "academic-programme" || event.target.id === "student-cohort") {
+        updateStudyYear();
+        validateField(fields.year);
+      }
       validateField(event.target);
       setFeedback(submissionFeedback, "");
     }
   });
   form.addEventListener("change", (event) => {
     if (event.target.matches("input, textarea, select")) {
+      if (event.target.name === "availability") updateAvailability(event.target);
+      if (event.target.id === "academic-programme" || event.target.id === "student-cohort") {
+        updateStudyYear();
+        validateField(fields.year);
+      }
       validateField(event.target);
       setFeedback(submissionFeedback, "");
     }
