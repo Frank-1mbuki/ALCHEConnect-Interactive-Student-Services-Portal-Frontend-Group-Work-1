@@ -1,0 +1,185 @@
+(() => {
+  const activities = window.ALCHE_ACTIVITIES;
+  const grid = document.querySelector("#activity-grid");
+  const searchInput = document.querySelector("#activity-search");
+  const searchError = document.querySelector("#activity-search-error");
+  const count = document.querySelector("#activity-count");
+  const emptyState = document.querySelector("#activities-empty");
+  const sortSelect = document.querySelector("#activity-sort");
+  const filterButtons = document.querySelectorAll(".activity-filter");
+  const navToggle = document.querySelector(".nav-toggle");
+  const primaryNavigation = document.querySelector("#primary-navigation");
+  const activeFilters = new Set(["all"]);
+  const cardsById = new Map();
+
+  function createActivityCard(activity) {
+    const card = document.createElement("article");
+    card.className = "activity-card";
+    card.dataset.activityId = activity.id;
+    card.dataset.category = activity.category;
+    card.dataset.search = [
+      activity.title,
+      activity.categoryLabel,
+      activity.description,
+      ...(activity.tags || [])
+    ].join(" ").toLowerCase();
+
+    const imageContainer = document.createElement("div");
+    imageContainer.className = "activity-card-image";
+
+    const image = document.createElement("img");
+    image.src = activity.image;
+    image.alt = activity.imageAlt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    imageContainer.append(image);
+
+    const content = document.createElement("div");
+    content.className = "activity-card-content";
+
+    const category = document.createElement("p");
+    category.className = "activity-card-category";
+    category.textContent = `${activity.categoryLabel}${activity.isSample ? " · Sample" : ""}`;
+
+    const title = document.createElement("h3");
+    title.textContent = activity.title;
+
+    const description = document.createElement("p");
+    description.textContent = activity.description;
+
+    const detailsLink = document.createElement("a");
+    detailsLink.href = `details.html?id=${encodeURIComponent(activity.id)}`;
+    detailsLink.append(document.createTextNode("View activity details "));
+
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+    detailsLink.append(arrow);
+
+    content.append(category, title, description, detailsLink);
+    card.append(imageContainer, content);
+    return card;
+  }
+
+  function getSortedActivities() {
+    const sortedActivities = [...activities];
+
+    if (sortSelect.value === "title-desc") {
+      sortedActivities.sort((a, b) => b.title.localeCompare(a.title));
+    } else if (sortSelect.value === "category") {
+      sortedActivities.sort((a, b) =>
+        a.categoryLabel.localeCompare(b.categoryLabel) || a.title.localeCompare(b.title)
+      );
+    } else if (sortSelect.value === "title-asc") {
+      sortedActivities.sort((a, b) => a.title.localeCompare(b.title));
+    }
+
+    return sortedActivities;
+  }
+
+  function getSearchPattern(query) {
+    if (!query) {
+      searchError.textContent = "";
+      return null;
+    }
+
+    try {
+      searchError.textContent = "";
+      return new RegExp(query, "i");
+    } catch {
+      searchError.textContent = "That regular expression is invalid; searching for your text literally.";
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(escapedQuery, "i");
+    }
+  }
+
+  function updateActivities() {
+    const query = searchInput.value.trim();
+    const searchPattern = getSearchPattern(query);
+    let visibleCount = 0;
+
+    getSortedActivities().forEach((activity) => {
+      const card = cardsById.get(activity.id);
+      const matchesCategory = activeFilters.has("all") || activeFilters.has(activity.category);
+      const matchesSearch = !searchPattern || searchPattern.test(card.dataset.search);
+      const isVisible = matchesCategory && matchesSearch;
+
+      card.hidden = !isVisible;
+      grid.append(card);
+      if (isVisible) visibleCount += 1;
+    });
+
+    count.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "activity" : "activities"}`;
+    emptyState.hidden = visibleCount > 0;
+  }
+
+  function closeNavigation() {
+    if (!navToggle || !primaryNavigation) return;
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "Open navigation");
+    primaryNavigation.classList.remove("is-open");
+  }
+
+  activities.forEach((activity) => {
+    const card = createActivityCard(activity);
+    cardsById.set(activity.id, card);
+  });
+
+  searchInput.addEventListener("input", updateActivities);
+  sortSelect.addEventListener("change", updateActivities);
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const category = button.dataset.filter;
+
+      if (category === "all") {
+        activeFilters.clear();
+        activeFilters.add("all");
+      } else {
+        activeFilters.delete("all");
+        if (activeFilters.has(category)) {
+          activeFilters.delete(category);
+        } else {
+          activeFilters.add(category);
+        }
+        if (activeFilters.size === 0) activeFilters.add("all");
+      }
+
+      filterButtons.forEach((filter) => {
+        const isActive = activeFilters.has(filter.dataset.filter);
+        filter.classList.toggle("is-active", isActive);
+        filter.setAttribute("aria-pressed", String(isActive));
+      });
+
+      updateActivities();
+    });
+  });
+
+  if (navToggle && primaryNavigation) {
+    navToggle.addEventListener("click", () => {
+      const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!isExpanded));
+      navToggle.setAttribute("aria-label", isExpanded ? "Open navigation" : "Close navigation");
+      primaryNavigation.classList.toggle("is-open", !isExpanded);
+    });
+
+    primaryNavigation.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        closeNavigation();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+        closeNavigation();
+        navToggle.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 850) closeNavigation();
+    });
+  }
+
+  updateActivities();
+})();
