@@ -84,7 +84,7 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Fixed Header + Mobile Hamburger (Gold accents kept here) */
+/* Fixed Header + Mobile Hamburger */
 .site-header {
   position: fixed;
   top: 0;
@@ -207,9 +207,9 @@ textarea:focus-visible {
   box-shadow: inset 0 -2px 0 var(--accent-secondary);
 }
 
-/* Main Layout */
+/* Main Layout — flush under fixed header */
 .page-main {
-  padding-top: calc(var(--header-height) + 1.25rem);
+  padding-top: var(--header-height);
   min-height: 75vh;
 }
 
@@ -228,16 +228,18 @@ textarea:focus-visible {
   color: var(--accent-primary);
 }
 
-/* Full-Bleed Background Hero with Automatic Slideshow (Clean body style) */
+/* Full-Bleed Edge-to-Edge Background Hero (No margin, no border-radius) */
 .hero-bg-banner {
   position: relative;
+  width: 100%;
   overflow: hidden;
-  border-radius: 16px;
-  border: 1px solid var(--border-subtle);
-  min-height: 460px;
+  border-radius: 0;
+  border: none;
+  min-height: 520px;
   display: flex;
   align-items: center;
-  margin-bottom: 2.5rem;
+  margin: 0;
+  padding: 0;
   background-color: #0F1E36;
 }
 
@@ -253,7 +255,7 @@ textarea:focus-visible {
   background-size: cover;
   background-position: center;
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.03);
   transition: opacity 1s ease, transform 4.5s ease;
 }
 
@@ -266,19 +268,34 @@ textarea:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    105deg,
-    rgba(15, 30, 54, 0.88) 0%,
-    rgba(15, 30, 54, 0.72) 55%,
-    rgba(15, 30, 54, 0.45) 100%
-  );
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(15, 30, 54, 0.52) 0%,
+      rgba(15, 30, 54, 0.42) 68%,
+      var(--bg-main) 100%
+    ),
+    linear-gradient(
+      95deg,
+      rgba(15, 30, 54, 0.78) 0%,
+      rgba(15, 30, 54, 0.35) 60%,
+      rgba(15, 30, 54, 0.12) 100%
+    );
 }
 
-.hero-bg-content {
+.hero-bg-inner {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 2.5rem 2rem;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 5.5rem;
+}
+
+.hero-bg-content {
+  width: 100%;
+  margin: 0;
+  padding: 0;
   color: #FFFFFF;
 }
 
@@ -408,8 +425,11 @@ textarea:focus-visible {
   color: #CBD5E1;
 }
 
-/* Search & Filter Bar (Clean rounded card) */
+/* Search & Filter Bar */
 .search-section {
+  position: relative;
+  z-index: 3;
+  margin-top: -3.5rem;
   margin-bottom: 3rem;
 }
 
@@ -418,6 +438,7 @@ textarea:focus-visible {
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 1.5rem;
+  box-shadow: 0 12px 30px rgba(15, 30, 54, 0.08);
 }
 
 .search-header h2 {
@@ -645,7 +666,7 @@ textarea:focus-visible {
   margin-bottom: 0.4rem;
 }
 
-/* 3-Column Footer with Vertical Links (Gold accents kept here) */
+/* 3-Column Footer with Vertical Links */
 .site-footer {
   background-color: var(--bg-surface);
   border-top: 3px solid var(--accent-secondary);
@@ -729,13 +750,11 @@ textarea:focus-visible {
   }
 
   .hero-bg-banner {
-    min-height: 380px;
-    border-radius: 14px;
-    margin-bottom: 1.75rem;
+    min-height: 420px;
   }
 
-  .hero-bg-content {
-    padding: 1.65rem 1.2rem;
+  .hero-bg-inner {
+    padding: 2.25rem 0.9rem 4.5rem;
   }
 
   .hero-bg-content h1 {
@@ -753,6 +772,10 @@ textarea:focus-visible {
 
   .hero-metrics {
     gap: 1.1rem;
+  }
+
+  .search-section {
+    margin-top: -2.5rem;
   }
 
   .search-card {
@@ -792,8 +815,8 @@ textarea:focus-visible {
     font-weight: 500;
   }
 
-  .hero-bg-content {
-    padding: 3rem 3rem;
+  .hero-bg-inner {
+    padding: 4rem 1.25rem 6rem;
   }
 
   .hero-bg-footer {
