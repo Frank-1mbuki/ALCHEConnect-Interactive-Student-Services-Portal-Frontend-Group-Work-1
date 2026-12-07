@@ -102,9 +102,9 @@
               <label for="student-email" class="field-label">Institutional email <span class="req">*</span></label>
               <input id="student-email" name="email" class="input" type="email"
                      autocomplete="email" maxlength="100" required
-                     placeholder="name@alche.edu"
+                     placeholder="name@alustudent.com"
                      aria-describedby="email-hint email-feedback" />
-              <p id="email-hint" class="field-hint">Use your @alche.edu or @student.alche.edu address.</p>
+              <p id="email-hint" class="field-hint">Use your @alueducation.com, @alustudent.com, or @alustaff.com address.</p>
               <p id="email-feedback" class="field-feedback" aria-live="polite"></p>
             </div>
             <div class="field">
@@ -126,34 +126,57 @@
 
           <div class="field-row">
             <div class="field">
-              <label for="year-of-study" class="field-label">Year of study <span class="req">*</span></label>
+              <label for="student-cohort" class="field-label">Cohort <span class="req">*</span></label>
               <div class="select-wrap">
-                <select id="year-of-study" name="yearOfStudy" class="input select" required
-                        aria-describedby="year-feedback">
-                  <option value="">Select your year</option>
-                  <option value="Year 1">Year 1</option>
-                  <option value="Year 2">Year 2</option>
-                  <option value="Year 3">Year 3</option>
-                  <option value="Year 4">Year 4</option>
-                  <option value="Postgraduate">Postgraduate</option>
+                <select id="student-cohort" name="cohort" class="input select" required
+                        aria-describedby="cohort-feedback">
+                  <option value="">Select your cohort</option>
+                  <option value="2025-02">Feb 2025</option>
+                  <option value="2025-10">Oct 2025</option>
+                  <option value="2026-02">Feb 2026</option>
+                  <option value="2026-10">Oct 2026</option>
                 </select>
                 <span class="select-caret" aria-hidden="true">▾</span>
               </div>
-              <p id="year-feedback" class="field-feedback" aria-live="polite"></p>
+              <p id="cohort-feedback" class="field-feedback" aria-live="polite"></p>
             </div>
             <div class="field">
-              <label for="availability" class="field-label">Availability</label>
-              <div class="select-wrap">
-                <select id="availability" name="availability" class="input select">
-                  <option value="">Not specified</option>
-                  <option value="Weekday mornings">Weekday mornings</option>
-                  <option value="Weekday afternoons">Weekday afternoons</option>
-                  <option value="Weekday evenings">Weekday evenings</option>
-                  <option value="Weekends">Weekends</option>
-                  <option value="Flexible">Flexible</option>
-                </select>
-                <span class="select-caret" aria-hidden="true">▾</span>
+              <label for="year-of-study" class="field-label">Year of study (calculated)</label>
+              <input id="year-of-study" name="yearOfStudy" class="input" type="text"
+                     readonly aria-required="true" aria-describedby="year-feedback"
+                     placeholder="Select your programme and cohort" />
+              <p id="year-feedback" class="field-feedback" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field availability-field" role="group" aria-labelledby="availability-label"
+                 aria-describedby="availability-hint availability-feedback">
+              <p id="availability-label" class="field-label">Availability</p>
+              <p id="availability-hint" class="field-hint">Choose up to two options. Flexible is exclusive.</p>
+              <div class="availability-options">
+                <label class="check-row" for="availability-mornings">
+                  <input id="availability-mornings" type="checkbox" name="availability" value="Weekday mornings" />
+                  <span>Weekday mornings</span>
+                </label>
+                <label class="check-row" for="availability-afternoons">
+                  <input id="availability-afternoons" type="checkbox" name="availability" value="Weekday afternoons" />
+                  <span>Weekday afternoons</span>
+                </label>
+                <label class="check-row" for="availability-evenings">
+                  <input id="availability-evenings" type="checkbox" name="availability" value="Weekday evenings" />
+                  <span>Weekday evenings</span>
+                </label>
+                <label class="check-row" for="availability-weekends">
+                  <input id="availability-weekends" type="checkbox" name="availability" value="Weekends" />
+                  <span>Weekends</span>
+                </label>
+                <label class="check-row" for="availability-flexible">
+                  <input id="availability-flexible" type="checkbox" name="availability" value="Flexible" />
+                  <span>Flexible</span>
+                </label>
               </div>
+              <p id="availability-feedback" class="field-feedback" role="status" aria-live="polite"></p>
             </div>
           </div>
 
