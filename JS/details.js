@@ -1,24 +1,28 @@
 (() => {
-  const activities = window.ALCHE_ACTIVITIES;
+  const activities = Array.isArray(window.ALCHE_ACTIVITIES)
+    ? window.ALCHE_ACTIVITIES
+    : [];
   const shortlist = window.ALCHE_SHORTLIST;
   const container = document.querySelector("#activity-details");
   const addButton = document.querySelector("#add-to-activities");
+  const status = document.querySelector("#details-status");
 
   if (!container) return;
 
   const activityId = new URLSearchParams(window.location.search).get("id");
+  const activity = activities.find((item) => item.id === activityId);
 
   if (!activityId) {
-    showError(container, "No activity was selected.", "Browse activities");
+    showError(container, "No activity was selected.");
     if (addButton) addButton.hidden = true;
+    finishLoading();
     return;
   }
 
-  const activity = activities.find((item) => item.id === activityId);
-
   if (!activity) {
-    showError(container, "This activity could not be found.", "Browse activities");
+    showError(container, "This activity could not be found.");
     if (addButton) addButton.hidden = true;
+    finishLoading();
     return;
   }
 
@@ -26,26 +30,48 @@
   document.title = `${activity.title} | ALCHEConnect`;
 
   if (addButton) {
-    updateSaveButton(addButton, activity.id);
-
-    addButton.addEventListener("click", () => {
-      const savedIds = shortlist.getSavedIds();
-      const isSaved = savedIds.includes(activity.id);
-
-      shortlist.setSavedIds(
-        isSaved
-          ? savedIds.filter((id) => id !== activity.id)
-          : [...savedIds, activity.id]
-      );
-
+    if (!shortlist?.getSavedIds || !shortlist?.setSavedIds) {
+      addButton.disabled = true;
+      addButton.setAttribute("aria-label", "Shortlist is unavailable");
+      if (status) status.textContent = "Saving activities is currently unavailable.";
+    } else {
       updateSaveButton(addButton, activity.id);
-    });
+      addButton.addEventListener("click", () => {
+        try {
+          const savedIds = shortlist.getSavedIds();
+          const isSaved = savedIds.includes(activity.id);
+          shortlist.setSavedIds(
+            isSaved
+              ? savedIds.filter((id) => id !== activity.id)
+              : [...savedIds, activity.id]
+          );
+          updateSaveButton(addButton, activity.id);
+          if (status) {
+            status.textContent = isSaved
+              ? `${activity.title} removed from My Activities.`
+              : `${activity.title} added to My Activities.`;
+          }
+        } catch {
+          if (status) status.textContent = "Unable to update My Activities. Please try again.";
+        }
+      });
 
-    window.addEventListener("storage", (event) => {
-      if (event.key === shortlist.storageKey) {
-        updateSaveButton(addButton, activity.id);
-      }
-    });
+      window.addEventListener("storage", (event) => {
+        if (event.key === shortlist.storageKey) {
+          try {
+            updateSaveButton(addButton, activity.id);
+          } catch {
+            if (status) status.textContent = "Unable to refresh your saved activities.";
+          }
+        }
+      });
+    }
+  }
+
+  finishLoading();
+
+  function finishLoading() {
+    container.setAttribute("aria-busy", "false");
   }
 })();
 
@@ -57,14 +83,23 @@ function renderActivity(container, activity) {
 
   const category = document.createElement("p");
   category.className = "activity-category";
-  category.textContent = activity.categoryLabel;
+  category.textContent = activity.categoryLabel || activity.category || "Activity";
 
-  const heading = document.createElement("h1");
-  heading.textContent = activity.title;
+  const heading = document.createElement("h2");
+  heading.textContent = activity.title || "Untitled activity";
 
   const description = document.createElement("p");
   description.className = "activity-description";
-  description.textContent = activity.description;
+  description.textContent = activity.description || "No description is available yet.";
+
+  article.append(category, heading);
+
+  if (activity.isSample) {
+    const sampleNote = document.createElement("p");
+    sampleNote.className = "activity-sample-note";
+    sampleNote.textContent = "Sample listing — details may not represent a confirmed activity.";
+    article.append(sampleNote);
+  }
 
   if (activity.image) {
     const image = document.createElement("img");
@@ -73,63 +108,75 @@ function renderActivity(container, activity) {
     image.alt = activity.imageAlt || "";
     image.loading = "lazy";
     image.decoding = "async";
+    image.addEventListener("error", () => image.remove(), { once: true });
     article.append(image);
   }
 
-  const tags = document.createElement("ul");
-  tags.className = "activity-tags";
+  article.append(description);
 
-  (activity.tags || []).forEach((tag) => {
-    const item = document.createElement("li");
-    item.textContent = tag;
-    tags.append(item);
-  });
+  const details = document.createElement("dl");
+  details.className = "activity-meta";
+  appendDetail(details, "Date and time", activity.dateTime || "Not specified");
+  appendDetail(details, "Location", activity.location || "Not specified");
+  article.append(details);
 
-  article.append(category, heading, description);
+  if (Array.isArray(activity.tags) && activity.tags.length > 0) {
+    const tagsHeading = document.createElement("h3");
+    tagsHeading.className = "activity-tags-heading";
+    tagsHeading.textContent = "Topics";
 
-  if (activity.dateTime) {
-    const date = document.createElement("p");
-    date.textContent = `Date: ${activity.dateTime}`;
-    article.append(date);
+    const tags = document.createElement("ul");
+    tags.className = "activity-tags";
+    activity.tags.forEach((tag) => {
+      const item = document.createElement("li");
+      item.textContent = String(tag);
+      tags.append(item);
+    });
+    article.append(tagsHeading, tags);
   }
-
-  if (activity.location) {
-    const location = document.createElement("p");
-    location.textContent = `Location: ${activity.location}`;
-    article.append(location);
-  }
-
-  if ((activity.tags || []).length) article.append(tags);
 
   if (activity.sourceUrl) {
-    const sourceLink = document.createElement("a");
-    sourceLink.className = "details-link";
-    sourceLink.href = activity.sourceUrl;
-    sourceLink.target = "_blank";
-    sourceLink.rel = "noopener noreferrer";
-    sourceLink.textContent = "Learn more";
-    article.append(sourceLink);
+    try {
+      const sourceUrl = new URL(activity.sourceUrl, window.location.href);
+      if (["https:", "http:"].includes(sourceUrl.protocol)) {
+        const sourceLink = document.createElement("a");
+        sourceLink.className = "details-link";
+        sourceLink.href = sourceUrl.href;
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+        sourceLink.textContent = "Learn more (opens in a new tab)";
+        article.append(sourceLink);
+      }
+    } catch {
+      // Ignore malformed source URLs rather than rendering a broken link.
+    }
   }
 
   container.append(article);
 }
 
-function showError(container, message, actionLabel) {
+function appendDetail(list, label, value) {
+  const term = document.createElement("dt");
+  term.textContent = label;
+  const description = document.createElement("dd");
+  description.textContent = value;
+  list.append(term, description);
+}
+
+function showError(container, message) {
   container.replaceChildren();
 
   const placeholder = document.createElement("div");
   placeholder.className = "details-placeholder";
   placeholder.setAttribute("role", "alert");
 
-  const heading = document.createElement("h1");
+  const heading = document.createElement("h2");
   heading.textContent = "Activity unavailable";
-
   const description = document.createElement("p");
   description.textContent = message;
-
   const link = document.createElement("a");
   link.href = "explore.html";
-  link.textContent = actionLabel;
+  link.textContent = "Browse activities";
 
   placeholder.append(heading, description, link);
   container.append(placeholder);
@@ -137,8 +184,10 @@ function showError(container, message, actionLabel) {
 
 function updateSaveButton(button, activityId) {
   const isSaved = window.ALCHE_SHORTLIST.getSavedIds().includes(activityId);
-  button.textContent = isSaved
-    ? "Remove from My Activities"
-    : "Add to My Activities";
+  button.textContent = isSaved ? "Remove from My Activities" : "Add to My Activities";
   button.setAttribute("aria-pressed", String(isSaved));
+  button.setAttribute(
+    "aria-label",
+    `${isSaved ? "Remove" : "Add"} ${document.querySelector(".activity-detail h2")?.textContent || "activity"} ${isSaved ? "from" : "to"} My Activities`
+  );
 }
