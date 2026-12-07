@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="View detailed information about student activities at ALCHE." />
+  <meta name="theme-color" content="#1D6FE8" />
   <title>Activity Details | ALCHEConnect</title>
   <link rel="stylesheet" href="CSS/styles.css" />
   <link rel="stylesheet" href="CSS/details.css" />
@@ -16,12 +17,12 @@
 
   <header class="site-header">
     <div class="nav-container">
-      <a class="brand-logo" href="index.html">ALCHEConnect</a>
+      <a class="brand-logo" href="index.html" aria-label="ALCHEConnect home">ALCHEConnect</a>
 
-      <nav aria-label="Primary Navigation">
+      <nav id="primary-navigation" aria-label="Primary navigation">
         <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
-          <li><a href="explore.html">Explore</a></li>
+          <li><a href="explore.html" aria-current="page">Explore</a></li>
           <li><a href="register.html">Register Interest</a></li>
           <li><a href="my-activities.html">My Activities</a></li>
           <li><a href="about.html">About &amp; Contact</a></li>
@@ -32,28 +33,40 @@
 
   <main id="main-content" class="page-main">
 
-    <section class="details-section">
+    <section class="details-section" aria-labelledby="page-heading">
       <div class="details-container">
 
         <a href="explore.html" class="back-link">
           &larr; Back to Explore
         </a>
 
-        <div id="activity-details">
-          <!-- Activity details will be populated by JavaScript -->
+        <h1 id="page-heading" class="visually-hidden">Activity details</h1>
 
+        <div
+          id="activity-details"
+          role="region"
+          aria-label="Selected activity"
+          aria-live="polite"
+          aria-busy="true"
+        >
           <div class="details-placeholder">
-            <h1>Activity Details</h1>
+            <h2>Activity Details</h2>
             <p>Select an activity from the Explore page to view its details.</p>
           </div>
         </div>
 
-        <div class="details-actions">
+        <div class="details-actions" aria-label="Activity actions">
           <a href="register.html" class="btn btn-primary">
             Register Interest
           </a>
 
-          <button type="button" id="add-to-activities" class="btn btn-secondary">
+          <button
+            type="button"
+            id="add-to-activities"
+            class="btn btn-secondary"
+            aria-pressed="false"
+            aria-label="Add activity to My Activities"
+          >
             Add to My Activities
           </button>
         </div>
@@ -73,7 +86,7 @@
         </p>
       </div>
 
-      <nav class="footer-col footer-nav" aria-label="Quick Links">
+      <nav class="footer-col footer-nav" aria-label="Quick links">
         <p class="footer-heading">Quick Links</p>
         <ul class="footer-links-vertical">
           <li><a href="index.html">Home</a></li>
