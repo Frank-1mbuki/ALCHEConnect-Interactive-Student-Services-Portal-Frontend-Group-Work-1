@@ -273,6 +273,16 @@ select:focus-visible {
   gap: 0.42rem;
 }
 
+.availability-field {
+  grid-column: 1 / -1;
+}
+
+.availability-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem 1rem;
+}
+
 .field-label {
   color: var(--text-main);
   font-size: 0.88rem;
@@ -626,6 +636,10 @@ select.input.is-invalid {
 
 @media (min-width: 640px) {
   .field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .availability-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
