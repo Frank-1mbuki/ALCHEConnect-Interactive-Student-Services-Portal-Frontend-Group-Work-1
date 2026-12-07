@@ -1,4 +1,55 @@
 document.addEventListener("DOMContentLoaded", () => {
+  /* -----------------------------------------
+     1. Mobile Hamburger Menu Toggle
+     ----------------------------------------- */
+  const menuToggle = document.getElementById("menu-toggle");
+  const primaryNav = document.getElementById("primary-nav");
+
+  function closeMenu() {
+    if (!menuToggle || !primaryNav) return;
+    primaryNav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+  }
+
+  function openMenu() {
+    if (!menuToggle || !primaryNav) return;
+    primaryNav.classList.add("is-open");
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close navigation menu");
+  }
+
+  if (menuToggle && primaryNav) {
+    menuToggle.addEventListener("click", () => {
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      if (isExpanded) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    primaryNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 768) {
+        closeMenu();
+      }
+    });
+  }
+
+  /* -----------------------------------------
+     2. Inquiry & Complaint Form Validation
+     ----------------------------------------- */
   const form = document.getElementById("contact-form");
   if (!form) return;
 
@@ -16,7 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   function updateCounter() {
-    if (!charCounter) return;
+    if (!charCounter || !messageInput) return;
     const maxLen = messageInput.getAttribute("maxlength") || 400;
     charCounter.textContent = `${messageInput.value.length} / ${maxLen}`;
   }
