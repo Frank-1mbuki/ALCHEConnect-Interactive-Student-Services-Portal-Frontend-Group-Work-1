@@ -2,11 +2,14 @@
   --bg-main: #DCEBFA;
   --bg-surface: #FFFFFF;
   --bg-soft-blue: #EBF4FD;
+  --bg-gold-soft: #FEF3C7;
   --text-main: #0F1E36;
   --text-body: #334155;
   --text-muted: #52647A;
   --accent-primary: #1D6FE8;
   --accent-primary-hover: #1557B8;
+  --accent-secondary: #D97706;
+  --accent-gold-dark: #B45309;
   --border-subtle: #C2D8EE;
   --border-frame: #B7D0EA;
   --font-serif: Georgia, "Times New Roman", Times, serif;
@@ -81,7 +84,7 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Fixed Header + Mobile Hamburger */
+/* Fixed Header + Mobile Hamburger (Gold accents kept here) */
 .site-header {
   position: fixed;
   top: 0;
@@ -89,7 +92,7 @@ textarea:focus-visible {
   width: 100%;
   height: var(--header-height);
   background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 3px solid var(--accent-secondary);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -112,6 +115,8 @@ textarea:focus-visible {
   font-size: 1.2rem;
   color: var(--text-main);
   text-decoration: none;
+  border-bottom: 2px solid var(--accent-secondary);
+  padding-bottom: 0.1rem;
   flex-shrink: 0;
 }
 
@@ -126,12 +131,13 @@ textarea:focus-visible {
   padding: 0;
   background-color: var(--bg-soft-blue);
   border: 1px solid var(--border-subtle);
+  border-bottom: 2px solid var(--accent-secondary);
   border-radius: 8px;
   cursor: pointer;
 }
 
 .menu-toggle:hover {
-  background-color: var(--bg-main);
+  background-color: var(--bg-gold-soft);
 }
 
 .hamburger-bar {
@@ -161,8 +167,8 @@ textarea:focus-visible {
   left: 0;
   right: 0;
   background-color: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
-  box-shadow: 0 12px 24px rgba(15, 30, 54, 0.08);
+  border-bottom: 3px solid var(--accent-secondary);
+  box-shadow: 0 12px 24px rgba(15, 30, 54, 0.1);
   padding: 0.85rem 1rem 1.1rem;
   display: none;
 }
@@ -191,13 +197,14 @@ textarea:focus-visible {
 }
 
 .nav-list a:hover {
-  background-color: var(--bg-soft-blue);
+  background-color: var(--bg-gold-soft);
   color: var(--text-main);
 }
 
 .nav-list a[aria-current="page"] {
   background-color: var(--accent-primary);
   color: #FFFFFF;
+  box-shadow: inset 0 -2px 0 var(--accent-secondary);
 }
 
 /* Main Layout */
@@ -221,7 +228,7 @@ textarea:focus-visible {
   color: var(--accent-primary);
 }
 
-/* Full-Bleed Background Hero with Automatic Slideshow */
+/* Full-Bleed Background Hero with Automatic Slideshow (Clean body style) */
 .hero-bg-banner {
   position: relative;
   overflow: hidden;
@@ -401,7 +408,7 @@ textarea:focus-visible {
   color: #CBD5E1;
 }
 
-/* Search & Filter Bar */
+/* Search & Filter Bar (Clean rounded card) */
 .search-section {
   margin-bottom: 3rem;
 }
@@ -638,10 +645,10 @@ textarea:focus-visible {
   margin-bottom: 0.4rem;
 }
 
-/* 3-Column Footer with Vertical Links */
+/* 3-Column Footer with Vertical Links (Gold accents kept here) */
 .site-footer {
   background-color: var(--bg-surface);
-  border-top: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-secondary);
   margin-top: 4rem;
   padding: 2.25rem 1.25rem 1.25rem;
 }
@@ -689,7 +696,7 @@ textarea:focus-visible {
 }
 
 .footer-links-vertical a:hover {
-  color: var(--accent-primary);
+  color: var(--accent-gold-dark);
   text-decoration: underline;
   transform: translateX(3px);
 }
