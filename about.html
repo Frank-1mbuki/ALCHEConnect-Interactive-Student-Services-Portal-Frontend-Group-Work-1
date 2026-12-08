@@ -13,7 +13,21 @@
   <header class="site-header">
     <div class="nav-container">
       <a class="brand-logo" href="index.html">ALCHEConnect</a>
-      <nav aria-label="Primary Navigation">
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary Navigation">
         <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
           <li><a href="explore.html">Explore</a></li>
@@ -23,7 +37,7 @@
         </ul>
       </nav>
     </div>
- </header>
+  </header>
 
   <main id="main-content" class="page-main">
     <div class="page-wrapper">
@@ -45,7 +59,7 @@
             <span class="stat-number">5 Builders</span>
             <span class="stat-label">Frontend &bull; UI/UX &bull; Git</span>
           </div>
-          <div class="summary-divider"></div>
+          <div class="summary-divider" aria-hidden="true"></div>
           <div class="summary-stat">
             <span class="stat-number">Ice &amp; Gold</span>
             <span class="stat-label">Accessible UI System</span>
@@ -69,7 +83,7 @@
           <!-- 1. Ange Emmanuelle -->
           <article class="crew-card">
             <div class="photo-frame">
-              <img src="assets\images\home\ange.jpeg" alt="Portrait of Ange Emmanuelle" class="crew-photo" />
+              <img src="assets/images/home/ange.jpeg" alt="Portrait of Ange Emmanuelle" class="crew-photo" />
               <span class="photo-tag">Lead</span>
             </div>
             <div class="card-body">
@@ -81,6 +95,9 @@
               <p class="role-details">
                 Coordinates team alignment and builds the Home and About/Contact pages alongside the shared header and 3-column vertical footer. Establishes the Ice Blue and Warm Gold visual tokens, editorial serif hierarchy, and accessible layout structure across the portal.
               </p>
+              <p class="member-email">
+                <a href="mailto:a.ntsabineli@alustudent.com">a.ntsabineli@alustudent.com</a>
+              </p>
               <div class="card-meta-footer">
                 <span>Home &bull; About &bull; Layout</span>
                 <span class="track-pill">Lead &amp; Design</span>
@@ -91,7 +108,7 @@
           <!-- 2. Pelumi -->
           <article class="crew-card">
             <div class="photo-frame">
-              <img src="assets\images\home\pelumi.jpeg" alt="Portrait of Pelumi" class="crew-photo" />
+              <img src="assets/images/home/pelumi.jpeg" alt="Portrait of Pelumi" class="crew-photo" />
               <span class="photo-tag">UX/UI</span>
             </div>
             <div class="card-body">
@@ -103,6 +120,9 @@
               <p class="role-details">
                 Shapes the visual user experience and leads the Explore view so students can browse clubs, opportunities, and services intuitively. Brings Software Engineering and creative technology experience across Unity, C#, and interactive systems—taking ideas from early concept and design through testing into practical, user-centered interfaces.
               </p>
+              <p class="member-email">
+                <a href="mailto:o.ademo@alustudent.com">o.ademo@alustudent.com</a>
+              </p>
               <div class="card-meta-footer">
                 <span>Explore &bull; UX Flows</span>
                 <span class="track-pill">Creative Tech</span>
@@ -113,7 +133,7 @@
           <!-- 3. Frank Imbuki -->
           <article class="crew-card">
             <div class="photo-frame">
-              <img src="images/team-frank.jpg" alt="Portrait of Frank Imbuki" class="crew-photo" />
+              <img src="assets/images/home/frank.jpeg" alt="Portrait of Frank Imbuki" class="crew-photo" />
               <span class="photo-tag">Repo &amp; Details</span>
             </div>
             <div class="card-body">
@@ -125,6 +145,9 @@
               <p class="role-details">
                 Owns the Details page—presenting full descriptions, schedules, eligibility/requirements, and action paths for individual activities or services—while acting as GitHub steward. Oversees branches, pull requests, and merges so pushes stay organized and repository conflicts or mistakes are prevented.
               </p>
+              <p class="member-email">
+                <a href="mailto:f.imbuki@alustudents.com">f.imbuki@alustudents.com</a>
+              </p>
               <div class="card-meta-footer">
                 <span>Details &bull; Git &amp; Merges</span>
                 <span class="track-pill">Repo Steward</span>
@@ -135,7 +158,7 @@
           <!-- 4. Sostene -->
           <article class="crew-card">
             <div class="photo-frame">
-              <img src="assets\images\home\sostene.jpeg" alt="Portrait of Sostene" class="crew-photo" />
+              <img src="assets/images/home/sostene.jpeg" alt="Portrait of Sostene" class="crew-photo" />
               <span class="photo-tag">Register</span>
             </div>
             <div class="card-body">
@@ -147,6 +170,9 @@
               <p class="role-details">
                 Builds the Register Interest experience so students can sign up or express interest in selected campus clubs, programs, and student services. Focuses on clear form inputs, structured selection steps, and smooth handoff into student activity tracking.
               </p>
+              <p class="member-email">
+                <a href="mailto:s.uwihangan@alustudent.com">s.uwihangan@alustudent.com</a>
+              </p>
               <div class="card-meta-footer">
                 <span>Interest &bull; Sign-Ups</span>
                 <span class="track-pill">Registration</span>
@@ -154,10 +180,10 @@
             </div>
           </article>
 
-        
+          <!-- 5. Serieux Elias -->
           <article class="crew-card">
             <div class="photo-frame">
-              <img src="assets\images\home\elias.jpeg" alt="Portrait of Serieux Elias" class="crew-photo" />
+              <img src="assets/images/home/elias.jpeg" alt="Portrait of Serieux Elias" class="crew-photo" />
               <span class="photo-tag">Activities</span>
             </div>
             <div class="card-body">
@@ -168,6 +194,9 @@
               <p class="role-subtitle">My Activities Dashboard</p>
               <p class="role-details">
                 Develops the My Activities view where students review, manage, and keep track of the clubs, events, and services they have registered for or saved. Helps turn scattered interest selections into a clear personal activity list in the browser.
+              </p>
+              <p class="member-email member-email-pending">
+                Email: <span>To be updated</span>
               </p>
               <div class="card-meta-footer">
                 <span>Saved Items &bull; Tracking</span>
@@ -208,7 +237,7 @@
           <article class="source-card">
             <h3>Client-Side Execution</h3>
             <p>
-              Built as a front-end web application using HTML5, CSS3, and vanilla JavaScript. Form validation and status feedback run locally in the browser without an external back-end server.
+              Built as a front-end web application using HTML5, CSS3, and vanilla JavaScript. Form validation, text normalisation, and status feedback run locally in the browser without an external back-end server.
             </p>
           </article>
         </div>
@@ -222,12 +251,12 @@
             <p class="eyebrow-line">DIRECT COMMUNICATION</p>
             <h2 id="inquiry-heading">Submit an Inquiry or Complaint</h2>
             <p class="panel-intro">
-              Share feedback, report a bug or UI issue, or log a complaint regarding the portal. Messages are validated in your browser with instant confirmation.
+              Share feedback, report a bug or UI issue, or log a complaint regarding the portal. Names, emails, and sentence capitalisation are automatically normalised and validated in your browser.
             </p>
 
             <form id="contact-form" class="inquiry-form" novalidate>
               <div class="field-group">
-                <label for="contact-name">Full Name <span class="req">*</span></label>
+                <label for="contact-name">Full Name <span class="req" aria-hidden="true">*</span></label>
                 <input
                   type="text"
                   id="contact-name"
@@ -241,12 +270,12 @@
               </div>
 
               <div class="field-group">
-                <label for="contact-email">Email Address <span class="req">*</span></label>
+                <label for="contact-email">Email Address <span class="req" aria-hidden="true">*</span></label>
                 <input
                   type="email"
                   id="contact-email"
                   name="email"
-                  placeholder="student@alcheconnect.edu"
+                  placeholder="a.ntsabineli@alustudent.com"
                   autocomplete="email"
                   aria-describedby="email-error"
                   required
@@ -266,7 +295,7 @@
 
               <div class="field-group">
                 <div class="label-counter-row">
-                  <label for="contact-message">Message / Complaint Details <span class="req">*</span></label>
+                  <label for="contact-message">Message / Complaint Details <span class="req" aria-hidden="true">*</span></label>
                   <span id="char-counter" class="char-counter">0 / 400</span>
                 </div>
                 <textarea
@@ -282,11 +311,11 @@
               </div>
 
               <div class="form-actions">
-                <span class="form-note-inline">Client-side validated &bull; No server upload</span>
+                <span class="form-note-inline">Auto-formatted &amp; validated locally &bull; No server upload</span>
                 <button type="submit" class="submit-btn">Submit Message &rarr;</button>
               </div>
 
-              <div id="contact-status" class="status-banner" role="status" aria-live="polite" hidden></div>
+              <div id="contact-status" class="status-banner" role="status" aria-live="polite" tabindex="-1" hidden></div>
             </form>
           </div>
 
@@ -307,8 +336,13 @@
               <div class="hub-row">
                 <span class="hub-icon" aria-hidden="true">&#9993;</span>
                 <div>
-                  <strong>Team Contact</strong>
-                  <p>alcheconnect-team@example.edu</p>
+                  <strong>Team Contacts</strong>
+                  <ul class="hub-email-list">
+                    <li><a href="mailto:a.ntsabineli@alustudent.com">a.ntsabineli@alustudent.com</a> (Ange)</li>
+                    <li><a href="mailto:o.ademo@alustudent.com">o.ademo@alustudent.com</a> (Pelumi)</li>
+                    <li><a href="mailto:f.imbuki@alustudent.com">f.imbuki@alustudents.com</a> (Frank)</li>
+                    <li><a href="mailto:s.uwihangan@alustudent.com">s.uwihangan@alustudent.com</a> (Sostene)</li>
+                  </ul>
                 </div>
               </div>
 
@@ -329,7 +363,7 @@
             <div class="notice-card">
               <p class="notice-title">Front-End Transparency Note</p>
               <p>
-                Because ALCHEConnect runs purely in the browser without a back-end database or mail server, submitted inquiries and complaints are validated locally and confirmed on screen rather than emailed automatically.
+                Because ALCHEConnect runs purely in the browser without a back-end database or mail server, submitted inquiries and complaints are formatted, validated, and confirmed locally on screen rather than emailed automatically.
               </p>
             </div>
           </aside>
