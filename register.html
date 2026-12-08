@@ -42,16 +42,32 @@
 
     <section class="register-section" aria-label="Register interest">
       <div class="form-shell">
-        <div class="activity-picker">
-          <label for="activity-select" class="field-label">What would you like to take part in?</label>
-          <div class="select-wrap">
-            <select id="activity-select" class="input select" required aria-describedby="activity-feedback">
-              <option value="">Choose an activity</option>
-            </select>
-            <span class="select-caret" aria-hidden="true">▾</span>
-          </div>
+        <fieldset
+          id="activity-picker"
+          class="activity-picker"
+          aria-describedby="activity-picker-help activity-feedback"
+        >
+          <legend id="activity-picker-label" class="field-label">Choose an opportunity</legend>
+          <p id="activity-picker-help" class="activity-picker-help">
+            Search or open a category, then select an opportunity to continue.
+          </p>
+          <label for="activity-search" class="activity-search-label">Search opportunities</label>
+          <input
+            id="activity-search"
+            class="input activity-search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Try global experiences or projects"
+            aria-controls="activity-groups"
+            aria-describedby="activity-picker-help activity-count"
+          />
+          <p id="activity-count" class="activity-count" role="status" aria-live="polite"></p>
+          <div id="activity-groups" class="activity-groups"></div>
+          <p id="activity-empty" class="activity-empty" hidden>
+            No opportunities match your search. Try another word or clear your search.
+          </p>
           <p id="activity-feedback" class="field-feedback" role="status" aria-live="polite"></p>
-        </div>
+        </fieldset>
 
         <article id="activity-card" class="activity-summary hidden" aria-live="polite">
           <div class="activity-summary-image-wrap hidden" id="activity-image-wrap">
