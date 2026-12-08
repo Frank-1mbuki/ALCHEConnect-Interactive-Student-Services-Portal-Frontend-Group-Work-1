@@ -62,9 +62,13 @@ body {
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   border-top: 1px solid #d4d9df;
   border-bottom: 3px solid #efb65a;
   background: var(--white);
+  box-shadow: 0 4px 12px rgba(37, 49, 61, 0.08);
 }
 
 .header-inner {
@@ -315,11 +319,6 @@ h1 {
   box-shadow: 0 8px 20px rgba(37, 49, 61, 0.12);
 }
 
-.card-accent {
-  height: 7px;
-  background: var(--gold);
-}
-
 .card-content {
   padding: 22px;
 }
@@ -360,11 +359,10 @@ h1 {
 .card-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
 }
 
-.details-link,
 .primary-button,
 .secondary-button {
   display: inline-flex;
@@ -377,19 +375,11 @@ h1 {
   text-decoration: none;
 }
 
-.sample-note {
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.details-link,
 .primary-button {
   color: var(--white);
   background: var(--blue);
 }
 
-.details-link:hover,
 .primary-button:hover {
   background: var(--blue-dark);
 }
@@ -553,8 +543,8 @@ h1 {
 
   .primary-nav {
     position: absolute;
-    z-index: 20;
-    top: 72px;
+    z-index: 99;
+    top: 100%;
     left: 0;
     right: 0;
     display: none;
