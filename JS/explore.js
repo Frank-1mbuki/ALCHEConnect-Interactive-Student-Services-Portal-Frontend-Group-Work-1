@@ -3,7 +3,6 @@
   const shortlist = window.ALCHE_SHORTLIST;
   const grid = document.querySelector("#activity-grid");
   const searchInput = document.querySelector("#activity-search");
-  const searchError = document.querySelector("#activity-search-error");
   const count = document.querySelector("#activity-count");
   const emptyState = document.querySelector("#activities-empty");
   const sortSelect = document.querySelector("#activity-sort");
@@ -13,17 +12,48 @@
   const activeFilters = new Set(["all"]);
   const cardsById = new Map();
 
+  function normalizeWhitespace(value) {
+    return value.replace(/\s+/g, " ").trim();
+  }
+
+  function escapeRegex(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function setHighlightedText(element, value, escapedQuery) {
+    element.replaceChildren();
+    if (!escapedQuery) {
+      element.append(document.createTextNode(value));
+      return;
+    }
+
+    const pattern = new RegExp(escapedQuery, "gi");
+    let lastIndex = 0;
+    let match;
+
+    while ((match = pattern.exec(value)) !== null) {
+      element.append(document.createTextNode(value.slice(lastIndex, match.index)));
+      const highlight = document.createElement("mark");
+      highlight.textContent = match[0];
+      element.append(highlight);
+      lastIndex = pattern.lastIndex;
+    }
+
+    element.append(document.createTextNode(value.slice(lastIndex)));
+  }
+
   function createActivityCard(activity) {
+    const descriptionText = normalizeWhitespace(activity.description);
     const card = document.createElement("article");
     card.className = "activity-card";
     card.dataset.activityId = activity.id;
     card.dataset.category = activity.category;
-    card.dataset.search = [
+    card.dataset.search = normalizeWhitespace([
       activity.title,
       activity.categoryLabel,
-      activity.description,
+      descriptionText,
       ...(activity.tags || [])
-    ].join(" ").toLowerCase();
+    ].join(" ")).toLowerCase();
 
     const imageContainer = document.createElement("div");
     imageContainer.className = "activity-card-image";
@@ -40,13 +70,18 @@
 
     const category = document.createElement("p");
     category.className = "activity-card-category";
-    category.textContent = `${activity.categoryLabel}${activity.isSample ? " · Sample" : ""}`;
+    const categoryText = normalizeWhitespace(
+      `${activity.categoryLabel}${activity.isSample ? " · Sample" : ""}`
+    );
+    category.textContent = categoryText;
 
     const title = document.createElement("h3");
     title.textContent = activity.title;
 
     const description = document.createElement("p");
-    description.textContent = activity.description;
+    description.textContent = descriptionText;
+    card._searchableText = { categoryText, title: activity.title, descriptionText };
+    card._searchableElements = { category, title, description };
 
     const detailsLink = document.createElement("a");
     detailsLink.href = `details.html?id=${encodeURIComponent(activity.id)}`;
@@ -102,25 +137,10 @@
     return sortedActivities;
   }
 
-  function getSearchPattern(query) {
-    if (!query) {
-      searchError.textContent = "";
-      return null;
-    }
-
-    try {
-      searchError.textContent = "";
-      return new RegExp(query, "i");
-    } catch {
-      searchError.textContent = "That regular expression is invalid; searching for your text literally.";
-      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      return new RegExp(escapedQuery, "i");
-    }
-  }
-
   function updateActivities() {
-    const query = searchInput.value.trim();
-    const searchPattern = getSearchPattern(query);
+    const query = normalizeWhitespace(searchInput.value);
+    const escapedQuery = escapeRegex(query);
+    const searchPattern = query ? new RegExp(escapedQuery, "i") : null;
     let visibleCount = 0;
 
     getSortedActivities().forEach((activity) => {
@@ -129,6 +149,11 @@
       const matchesSearch = !searchPattern || searchPattern.test(card.dataset.search);
       const isVisible = matchesCategory && matchesSearch;
 
+      const { categoryText, title, descriptionText } = card._searchableText;
+      const { category, title: titleElement, description } = card._searchableElements;
+      setHighlightedText(category, categoryText, escapedQuery);
+      setHighlightedText(titleElement, title, escapedQuery);
+      setHighlightedText(description, descriptionText, escapedQuery);
       card.hidden = !isVisible;
       grid.append(card);
       if (isVisible) visibleCount += 1;
