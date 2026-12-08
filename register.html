@@ -3,28 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Register your interest in an ALCHE club, event, or opportunity." />
   <title>Register Interest | ALCHEConnect</title>
   <link rel="stylesheet" href="CSS/register.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- ============ SHARED HEADER (matches explore.html) ============ -->
   <header class="site-header">
     <div class="nav-container">
       <a class="brand-logo" href="index.html">ALCHEConnect</a>
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-label="Open navigation"
-        aria-controls="primary-navigation"
-        aria-expanded="false"
-      >
+      <button class="nav-toggle" type="button" aria-label="Open navigation"
+              aria-controls="primary-navigation" aria-expanded="false">
         <span class="nav-toggle-bar"></span>
         <span class="nav-toggle-bar"></span>
         <span class="nav-toggle-bar"></span>
       </button>
-      <nav class="primary-navigation" id="primary-navigation" aria-label="Primary Navigation">
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation">
         <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
           <li><a href="explore.html">Explore</a></li>
@@ -36,276 +31,229 @@
     </div>
   </header>
 
-  <!-- ======================== MAIN ======================== -->
   <main id="main-content" class="page-main">
-
-    <section class="register-hero">
-      <p class="register-eyebrow">Cohort Registration</p>
-      <h1>Register your interest.</h1>
+    <section class="register-hero" aria-labelledby="page-title">
+      <p class="register-eyebrow">Take the next step</p>
+      <h1 id="page-title">Register your interest.</h1>
       <p class="register-lede">
-        Reserve your placement in upcoming guild cohorts. Enter your institutional
-        credentials below to verify your campus standing.
+        Tell us what caught your attention. Your form will be matched to the activity you choose.
       </p>
-
-      <!-- Activity selector bar -->
-      <div class="activity-bar">
-        <div class="activity-bar-left">
-          <span class="activity-icon" aria-hidden="true">◆</span>
-          <div>
-            <span class="activity-label">Selected activity</span>
-            <span class="activity-title" id="card-activity-title">AI &amp; Machine Learning Guild</span>
-          </div>
-        </div>
-        <label class="activity-select-wrap">
-          <span class="visually-hidden">Change activity</span>
-          <select id="activity-selector" class="activity-select">
-            <option value="AI &amp; Machine Learning Guild" selected>AI &amp; Machine Learning Guild</option>
-            <option value="Aerospace &amp; Satellite Payload Club">Aerospace &amp; Satellite Payload Club</option>
-            <option value="Solar Racing Engineering Team">Solar Racing Engineering Team</option>
-            <option value="Bio-Robotics &amp; Bionics Lab">Bio-Robotics &amp; Bionics Lab</option>
-            <option value="FinTech &amp; Quant Trading Society">FinTech &amp; Quant Trading Society</option>
-            <option value="Creative Computing &amp; Generative Art">Creative Computing &amp; Generative Art</option>
-          </select>
-          <span class="select-caret" aria-hidden="true">▾</span>
-        </label>
-      </div>
     </section>
 
-    <!-- Form section -->
-    <section class="register-section" aria-labelledby="register-form-title">
-      <h2 id="register-form-title" class="visually-hidden">Registration form</h2>
-
+    <section class="register-section" aria-label="Register interest">
       <div class="form-shell">
-        <form id="registration-form" class="register-form" novalidate>
+        <div class="activity-picker">
+          <label for="activity-select" class="field-label">What would you like to take part in?</label>
+          <div class="select-wrap">
+            <select id="activity-select" class="input select" required aria-describedby="activity-feedback">
+              <option value="">Choose an activity</option>
+            </select>
+            <span class="select-caret" aria-hidden="true">▾</span>
+          </div>
+          <p id="activity-feedback" class="field-feedback" role="status" aria-live="polite"></p>
+        </div>
 
-          <!-- Row 1: Name + Student ID -->
+        <article id="activity-card" class="activity-summary hidden" aria-live="polite">
+          <div class="activity-summary-image-wrap hidden" id="activity-image-wrap">
+            <img id="activity-image" class="activity-summary-image" alt="" />
+          </div>
+          <div class="activity-summary-copy">
+            <p id="activity-category" class="activity-category"></p>
+            <h2 id="activity-title"></h2>
+            <p id="activity-description" class="activity-description"></p>
+            <p id="activity-schedule" class="activity-meta"></p>
+            <p id="activity-location" class="activity-meta"></p>
+            <div id="activity-resources" class="activity-resources"></div>
+          </div>
+        </article>
+
+        <p id="page-message" class="page-message" role="status" aria-live="polite"></p>
+
+        <form id="registration-form" class="register-form hidden" novalidate>
+          <div class="form-section-heading">
+            <span class="group-number" aria-hidden="true">01</span>
+            <div>
+              <h2 id="form-heading">Your details</h2>
+              <p id="form-intro">We’ll use these details to follow up about your interest.</p>
+            </div>
+          </div>
+
           <div class="field-row">
             <div class="field">
-              <label for="student-name" class="field-label">
-                Full name <span class="req" aria-hidden="true">*</span>
-              </label>
-              <div class="input-wrap">
-                <input id="student-name" name="name" type="text" required
-                       placeholder="Alex Rivera"
-                       aria-describedby="name-hint name-feedback" class="input" />
-                <span id="name-status-icon" class="status-icon" aria-hidden="true"></span>
-              </div>
-              <p id="name-hint" class="field-hint">Standard characters (2–50)</p>
+              <label for="student-name" class="field-label">Full name <span class="req">*</span></label>
+              <input id="student-name" name="name" class="input" type="text"
+                     autocomplete="name" minlength="2" maxlength="60" required
+                     placeholder="e.g. Amina Patel"
+                     aria-describedby="name-feedback" />
               <p id="name-feedback" class="field-feedback" aria-live="polite"></p>
             </div>
-
             <div class="field">
-              <div class="label-row">
-                <label for="student-id" class="field-label">
-                  Student ID <span class="req" aria-hidden="true">*</span>
-                </label>
-                <span class="mono-hint">ALC-######</span>
-              </div>
-              <div class="input-wrap">
-                <input id="student-id" name="studentId" type="text" required
-                       maxlength="10" placeholder="ALC-849201"
-                       aria-describedby="id-hint id-feedback"
-                       class="input input-mono" />
-                <span id="id-status-icon" class="status-icon" aria-hidden="true"></span>
-              </div>
-              <p id="id-hint" class="field-hint">Format: ALC- followed by 6 digits</p>
+              <label for="student-id" class="field-label">Student ID <span class="req">*</span></label>
+              <input id="student-id" name="studentId" class="input input-mono" type="text"
+                     minlength="10" maxlength="10" required
+                     placeholder="ALC-849201"
+                     aria-describedby="id-feedback" />
               <p id="id-feedback" class="field-feedback" aria-live="polite"></p>
             </div>
           </div>
 
-          <!-- Row 2: Email -->
-          <div class="field">
-            <div class="label-row">
-              <label for="student-email" class="field-label">
-                Institutional email <span class="req" aria-hidden="true">*</span>
-              </label>
-              <span class="mono-hint">@alche.edu</span>
-            </div>
-            <div class="input-wrap">
-              <input id="student-email" name="email" type="email" required
-                     placeholder="alex.rivera@alche.edu"
-                     aria-describedby="email-hint email-feedback" class="input" />
-              <span id="email-status-icon" class="status-icon" aria-hidden="true"></span>
-            </div>
-            <p id="email-hint" class="field-hint">Use your @alche.edu or @student.alche.edu address</p>
-            <p id="email-feedback" class="field-feedback" aria-live="polite"></p>
-          </div>
-
-          <!-- Row 3: Level + Faculty -->
           <div class="field-row">
             <div class="field">
-              <label for="year-of-study" class="field-label">
-                Academic level <span class="req" aria-hidden="true">*</span>
-              </label>
+              <label for="student-email" class="field-label">Institutional email <span class="req">*</span></label>
+              <input id="student-email" name="email" class="input" type="email"
+                     autocomplete="email" maxlength="100" required
+                     placeholder="name@alustudent.com"
+                     aria-describedby="email-hint email-feedback" />
+              <p id="email-hint" class="field-hint">Use your @alueducation.com, @alustudent.com, or @alustaff.com address.</p>
+              <p id="email-feedback" class="field-feedback" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="academic-programme" class="field-label">Academic programme <span class="req">*</span></label>
               <div class="select-wrap">
-                <select id="year-of-study" name="yearOfStudy" required class="input select">
-                  <option value="" disabled selected>Select level</option>
-                  <option value="Freshman / 1st Year">Freshman / 1st Year</option>
-                  <option value="Sophomore / 2nd Year">Sophomore / 2nd Year</option>
-                  <option value="Junior / 3rd Year">Junior / 3rd Year</option>
-                  <option value="Senior / Finalist">Senior / Finalist</option>
-                  <option value="Postgraduate / Master's">Postgraduate / Master's</option>
-                  <option value="Doctoral Candidate">Doctoral Candidate</option>
+                <select id="academic-programme" name="programme" class="input select" required
+                        aria-describedby="programme-feedback">
+                  <option value="">Select your programme</option>
+                  <option value="Bachelor of Software Engineering">Bachelor of Software Engineering</option>
+                  <option value="BSc. (Hons) Computer Science">BSc. (Hons) Computer Science</option>
+                  <option value="BSc. (Hons) Entrepreneurial Leadership">BSc. (Hons) Entrepreneurial Leadership</option>
+                  <option value="BSc. (Hons) International Business and Trade">BSc. (Hons) International Business and Trade</option>
                 </select>
                 <span class="select-caret" aria-hidden="true">▾</span>
               </div>
+              <p id="programme-feedback" class="field-feedback" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="student-cohort" class="field-label">Cohort <span class="req">*</span></label>
+              <div class="select-wrap">
+                <select id="student-cohort" name="cohort" class="input select" required
+                        aria-describedby="cohort-feedback">
+                  <option value="">Select your cohort</option>
+                  <option value="2025-02">Feb 2025</option>
+                  <option value="2025-10">Oct 2025</option>
+                  <option value="2026-02">Feb 2026</option>
+                  <option value="2026-10">Oct 2026</option>
+                </select>
+                <span class="select-caret" aria-hidden="true">▾</span>
+              </div>
+              <p id="cohort-feedback" class="field-feedback" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="year-of-study" class="field-label">Year of study (calculated)</label>
+              <input id="year-of-study" name="yearOfStudy" class="input" type="text"
+                     readonly aria-required="true" aria-describedby="year-feedback"
+                     placeholder="Select your programme and cohort" />
               <p id="year-feedback" class="field-feedback" aria-live="polite"></p>
             </div>
+          </div>
 
-            <div class="field">
-              <label for="faculty-program" class="field-label">
-                Faculty / Program <span class="req" aria-hidden="true">*</span>
-              </label>
-              <div class="select-wrap">
-                <select id="faculty-program" name="faculty" required class="input select">
-                  <option value="" disabled selected>Select faculty</option>
-                  <option value="School of Computing &amp; Data Science">School of Computing &amp; Data Science</option>
-                  <option value="Faculty of Engineering &amp; Robotics">Faculty of Engineering &amp; Robotics</option>
-                  <option value="College of Business &amp; Management">College of Business &amp; Management</option>
-                  <option value="School of Design &amp; Generative Media">School of Design &amp; Generative Media</option>
-                  <option value="Faculty of Applied Natural Sciences">Faculty of Applied Natural Sciences</option>
-                  <option value="School of Law, Governance &amp; Policy">School of Law, Governance &amp; Policy</option>
-                </select>
-                <span class="select-caret" aria-hidden="true">▾</span>
+          <div class="field-row">
+            <div class="field availability-field" role="group" aria-labelledby="availability-label"
+                 aria-describedby="availability-hint availability-feedback">
+              <p id="availability-label" class="field-label">Availability</p>
+              <p id="availability-hint" class="field-hint">Choose up to two options. Flexible is exclusive.</p>
+              <div class="availability-options">
+                <label class="check-row" for="availability-mornings">
+                  <input id="availability-mornings" type="checkbox" name="availability" value="Weekday mornings" />
+                  <span>Weekday mornings</span>
+                </label>
+                <label class="check-row" for="availability-afternoons">
+                  <input id="availability-afternoons" type="checkbox" name="availability" value="Weekday afternoons" />
+                  <span>Weekday afternoons</span>
+                </label>
+                <label class="check-row" for="availability-evenings">
+                  <input id="availability-evenings" type="checkbox" name="availability" value="Weekday evenings" />
+                  <span>Weekday evenings</span>
+                </label>
+                <label class="check-row" for="availability-weekends">
+                  <input id="availability-weekends" type="checkbox" name="availability" value="Weekends" />
+                  <span>Weekends</span>
+                </label>
+                <label class="check-row" for="availability-flexible">
+                  <input id="availability-flexible" type="checkbox" name="availability" value="Flexible" />
+                  <span>Flexible</span>
+                </label>
               </div>
-              <p id="faculty-feedback" class="field-feedback" aria-live="polite"></p>
+              <p id="availability-feedback" class="field-feedback" role="status" aria-live="polite"></p>
             </div>
           </div>
 
-          <!-- Interests -->
-          <div class="field">
-            <div class="label-row">
-              <span class="field-label">Areas of interest</span>
-              <span class="field-hint">Select at least 1</span>
-            </div>
-            <div id="interest-pill-container" class="pill-group">
-              <label class="pill">
-                <input type="checkbox" name="interests" value="Computer Vision" checked />
-                <span>Computer Vision</span>
-              </label>
-              <label class="pill">
-                <input type="checkbox" name="interests" value="Large Language Models" checked />
-                <span>LLMs &amp; Transformers</span>
-              </label>
-              <label class="pill">
-                <input type="checkbox" name="interests" value="Autonomous Systems" />
-                <span>Autonomous Systems</span>
-              </label>
-              <label class="pill">
-                <input type="checkbox" name="interests" value="Neural Ethics" />
-                <span>AI Safety &amp; Ethics</span>
-              </label>
-              <label class="pill">
-                <input type="checkbox" name="interests" value="Edge Computing" />
-                <span>Edge AI &amp; Hardware</span>
-              </label>
-            </div>
-            <p id="interests-feedback" class="field-feedback" aria-live="polite"></p>
-          </div>
+          <section id="type-specific-fields" class="type-specific-fields" aria-live="polite"></section>
 
-          <!-- Motivation -->
-          <div class="field">
-            <div class="label-row">
-              <label for="motivation-statement" class="field-label">Statement of motivation</label>
-              <span id="char-counter" class="mono-hint">0 / 300</span>
-            </div>
-            <textarea id="motivation-statement" name="motivation" rows="3" maxlength="300"
-                      placeholder="Briefly outline your interests or what you hope to build during the cohort..."
-                      class="input textarea"></textarea>
-          </div>
-
-          <!-- Consent -->
-          <div class="field">
-            <label class="check-row">
-              <input id="conduct-consent" type="checkbox" name="conductConsent" required />
-              <span>I agree to the <strong>ALCHE Student Code of Conduct</strong> and consent to receive cohort coordination emails.</span>
+          <div class="consent-row">
+            <label class="check-row" for="interest-consent">
+              <input id="interest-consent" type="checkbox" name="consent" required />
+              <span>I confirm that the information above is accurate and agree to be contacted about this activity.</span>
             </label>
             <p id="consent-feedback" class="field-feedback" aria-live="polite"></p>
           </div>
 
-          <!-- Actions -->
+          <p id="submission-feedback" class="submission-feedback" role="alert" aria-live="assertive"></p>
+
           <div class="form-actions">
-            <button type="reset" id="btn-reset" class="btn btn-ghost">Reset</button>
-            <button type="submit" id="btn-submit" class="btn btn-primary">
-              Submit registration <span aria-hidden="true">→</span>
+            <button type="reset" class="btn btn-ghost">Clear form</button>
+            <button type="submit" class="btn btn-primary">
+              Send interest <span aria-hidden="true">→</span>
             </button>
           </div>
         </form>
 
-        <!-- Confirmation overlay -->
-        <div id="confirmation-view" class="confirmation hidden" role="status" aria-live="polite">
+        <section id="confirmation-view" class="confirmation hidden" role="status" aria-live="polite">
           <div class="confirm-badge" aria-hidden="true">✓</div>
-          <p class="register-eyebrow">Registration received</p>
-          <h3 class="confirm-title">You're on the roster.</h3>
-          <p class="confirm-lede">
-            Your registration for <strong id="conf-activity">AI &amp; Machine Learning Guild</strong>
-            has been logged to your campus profile.
-          </p>
-
+          <p class="register-eyebrow">Interest saved</p>
+          <h2 class="confirm-title">You’re on your way.</h2>
+          <p class="confirm-lede" id="confirmation-message"></p>
           <div class="confirm-card">
-            <div class="confirm-row">
-              <span>Reference ID</span>
-              <span id="conf-ref-id" class="mono-strong">ALC-REG-000000</span>
-            </div>
-            <div class="confirm-row">
-              <span>Student</span>
-              <span id="conf-applicant">Alex Rivera</span>
-            </div>
-            <div class="confirm-row">
-              <span>Email</span>
-              <span id="conf-email">alex.rivera@alche.edu</span>
-            </div>
+            <div class="confirm-row"><span>Activity</span><span id="confirmation-activity"></span></div>
+            <div class="confirm-row"><span>Student</span><span id="confirmation-student"></span></div>
+            <div class="confirm-row"><span>Student ID</span><span id="confirmation-id"></span></div>
+            <div class="confirm-row"><span>Status</span><span id="confirmation-status"></span></div>
           </div>
-
+          <p class="prototype-note">
+            This prototype saves your interest in this browser only. It does not notify the activity organizer.
+          </p>
           <div class="confirm-actions">
-            <button id="btn-calendar-sync" type="button" class="btn btn-primary">
-              Add to calendar
-            </button>
-            <button id="btn-register-another" type="button" class="btn btn-soft">
-              Register another
-            </button>
+            <a href="my-activities.html" class="btn btn-soft">Go to My Activities</a>
+            <a href="explore.html" class="btn btn-primary">Explore more</a>
           </div>
-        </div>
+        </section>
       </div>
     </section>
   </main>
 
-  <!-- ============ SHARED FOOTER (matches explore.html) ============ -->
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-col">
         <p class="footer-title">ALCHEConnect</p>
-        <p class="footer-note">
-          Your guide to discovering student clubs, campus services, and activities across ALCHE.
-        </p>
+        <p class="footer-note">Your guide to discovering student clubs, campus services, and activities across ALCHE.</p>
       </div>
-
-      <nav class="footer-col footer-nav" aria-label="Quick Links">
+      <nav class="footer-col footer-nav" aria-label="Quick links">
         <p class="footer-heading">Quick Links</p>
         <ul class="footer-links-vertical">
           <li><a href="index.html">Home</a></li>
           <li><a href="explore.html">Explore</a></li>
-          <li><a href="register.html">Register Interest</a></li>
+          <li><a href="register.html" aria-current="page">Register Interest</a></li>
           <li><a href="my-activities.html">My Activities</a></li>
           <li><a href="about.html">About &amp; Contact</a></li>
         </ul>
       </nav>
-
       <div class="footer-col">
         <p class="footer-heading">Quick Facts</p>
         <ul class="footer-facts">
-          <li>Campus: ALCHE, Beau Plan</li>
+          <li>Campus: Beau Plan, Mauritius</li>
           <li>Focus: Clubs, Services &amp; Events</li>
-          <li>Mode: Browser-Based Student Portal</li>
+          <li>Mode: Browser-based student portal</li>
         </ul>
       </div>
     </div>
-
     <div class="footer-bottom">
       <p class="footer-copyright">&copy; 2026 ALCHEConnect. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="SCRIPTS/Register_scripts.js" defer></script>
+  <script src="JS/data.js" defer></script>
+  <script src="JS/register.js" defer></script>
 </body>
 </html>
