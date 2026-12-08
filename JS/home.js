@@ -1,96 +1,160 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("contact-form");
-  if (!form) return;
+  /* -----------------------------------------
+     1. Mobile Hamburger Menu Toggle
+     ----------------------------------------- */
+  const menuToggle = document.getElementById("menu-toggle");
+  const primaryNav = document.getElementById("primary-nav");
 
-  const nameInput = document.getElementById("contact-name");
-  const emailInput = document.getElementById("contact-email");
-  const topicInput = document.getElementById("contact-topic");
-  const messageInput = document.getElementById("contact-message");
-  const charCounter = document.getElementById("char-counter");
-
-  const nameError = document.getElementById("name-error");
-  const emailError = document.getElementById("email-error");
-  const messageError = document.getElementById("message-error");
-  const statusBox = document.getElementById("contact-status");
-
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  function updateCounter() {
-    if (!charCounter) return;
-    const maxLen = messageInput.getAttribute("maxlength") || 400;
-    charCounter.textContent = `${messageInput.value.length} / ${maxLen}`;
+  function closeMenu() {
+    if (!menuToggle || !primaryNav) return;
+    primaryNav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
   }
 
-  function setFieldError(input, errorEl, message) {
-    errorEl.textContent = message;
-    input.setAttribute("aria-invalid", message ? "true" : "false");
+  function openMenu() {
+    if (!menuToggle || !primaryNav) return;
+    primaryNav.classList.add("is-open");
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close navigation menu");
   }
 
-  function validateName() {
-    const value = nameInput.value.trim();
-    if (!value) {
-      setFieldError(nameInput, nameError, "Please enter your full name.");
-      return false;
+  if (menuToggle && primaryNav) {
+    menuToggle.addEventListener("click", () => {
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      if (isExpanded) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    primaryNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 768) {
+        closeMenu();
+      }
+    });
+  }
+
+  /* -----------------------------------------
+     2. Auto-Switching Background Hero (4s)
+     ----------------------------------------- */
+  const bgSlides = Array.from(document.querySelectorAll(".hero-bg-slide"));
+  const slideCaption = document.getElementById("hero-slide-caption");
+
+  const heroCaptions = [
+    "Highlight: Student Societies & Campus Community",
+    "Highlight: Peer Academic Support & Study Circles",
+    "Highlight: Sustainability & Coastal Stewardship",
+    "Highlight: Campus Wellness, Sports & Culture"
+  ];
+
+  let slideIndex = 0;
+  const AUTO_INTERVAL_MS = 4000;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function setHeroSlide(index) {
+    if (!bgSlides.length) return;
+    slideIndex = index % bgSlides.length;
+
+    bgSlides.forEach((slide, i) => {
+      slide.classList.toggle("is-active", i === slideIndex);
+    });
+
+    if (slideCaption && heroCaptions[slideIndex]) {
+      slideCaption.textContent = heroCaptions[slideIndex];
     }
-    setFieldError(nameInput, nameError, "");
-    return true;
   }
 
-  function validateEmail() {
-    const value = emailInput.value.trim();
-    if (!value) {
-      setFieldError(emailInput, emailError, "Please enter an email address.");
-      return false;
-    }
-    if (!emailPattern.test(value)) {
-      setFieldError(emailInput, emailError, "Please enter a valid email address (for example, name@domain.com).");
-      return false;
-    }
-    setFieldError(emailInput, emailError, "");
-    return true;
+  if (bgSlides.length > 1 && !prefersReducedMotion) {
+    window.setInterval(() => {
+      setHeroSlide(slideIndex + 1);
+    }, AUTO_INTERVAL_MS);
   }
 
-  function validateMessage() {
-    const value = messageInput.value.trim();
-    if (value.length < 10) {
-      setFieldError(messageInput, messageError, "Please enter at least 10 characters so the team has clear context.");
-      return false;
+  /* -----------------------------------------
+     3. Live Search Bar & Category Filter Pills
+     ----------------------------------------- */
+  const searchForm = document.getElementById("home-search-form");
+  const searchInput = document.getElementById("home-search-input");
+  const clearBtn = document.getElementById("clear-search-btn");
+  const resetEmptyBtn = document.getElementById("reset-empty-btn");
+  const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
+  const cards = Array.from(document.querySelectorAll(".opportunity-card"));
+  const statusText = document.getElementById("search-result-count");
+  const emptyBox = document.getElementById("no-search-results");
+
+  let activeCategory = "all";
+
+  function filterOpportunities() {
+    if (!cards.length) return;
+    const query = (searchInput?.value || "").trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const category = card.dataset.category || "";
+      const keywords = (card.dataset.keywords || "").toLowerCase();
+      const text = card.textContent.toLowerCase();
+
+      const matchesCategory = activeCategory === "all" || category === activeCategory;
+      const matchesQuery = !query || text.includes(query) || keywords.includes(query);
+
+      const isVisible = matchesCategory && matchesQuery;
+      card.hidden = !isVisible;
+      if (isVisible) visibleCount += 1;
+    });
+
+    if (clearBtn) {
+      clearBtn.hidden = !query && activeCategory === "all";
     }
-    setFieldError(messageInput, messageError, "");
-    return true;
+
+    if (emptyBox) {
+      emptyBox.hidden = visibleCount > 0;
+    }
+
+    if (statusText) {
+      statusText.textContent =
+        visibleCount === cards.length && !query && activeCategory === "all"
+          ? `Showing all ${cards.length} featured opportunities`
+          : `Showing ${visibleCount} of ${cards.length} featured opportunities`;
+    }
   }
 
-  updateCounter();
+  function resetFilters() {
+    if (searchInput) searchInput.value = "";
+    activeCategory = "all";
+    filterPills.forEach((pill) => {
+      pill.classList.toggle("is-active", pill.dataset.category === "all");
+    });
+    filterOpportunities();
+  }
 
-  nameInput.addEventListener("input", validateName);
-  emailInput.addEventListener("input", validateEmail);
-  messageInput.addEventListener("input", () => {
-    updateCounter();
-    validateMessage();
-  });
-
-  form.addEventListener("submit", (event) => {
+  searchForm?.addEventListener("submit", (event) => {
     event.preventDefault();
-
-    const isNameValid = validateName();
-    const isEmailValid = validateEmail();
-    const isMessageValid = validateMessage();
-
-    if (!isNameValid || !isEmailValid || !isMessageValid) {
-      statusBox.hidden = true;
-      const firstInvalid = form.querySelector('[aria-invalid="true"]');
-      if (firstInvalid) firstInvalid.focus();
-      return;
-    }
-
-    const senderName = nameInput.value.trim();
-    const selectedTopic = topicInput.value;
-
-    statusBox.hidden = false;
-    statusBox.textContent = `Confirmed locally: Thank you, ${senderName}. Your "${selectedTopic}" submission passed validation in your browser (this front-end portal does not send to a remote server).`;
-
-    form.reset();
-    updateCounter();
-    [nameInput, emailInput, messageInput].forEach((el) => el.setAttribute("aria-invalid", "false"));
+    filterOpportunities();
   });
+
+  searchInput?.addEventListener("input", filterOpportunities);
+
+  filterPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      activeCategory = pill.dataset.category || "all";
+      filterPills.forEach((btn) => btn.classList.toggle("is-active", btn === pill));
+      filterOpportunities();
+    });
+  });
+
+  clearBtn?.addEventListener("click", resetFilters);
+  resetEmptyBtn?.addEventListener("click", resetFilters);
 });

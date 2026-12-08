@@ -4,8 +4,19 @@
   const REGISTRATIONS_KEY = "alcheconnect-interest-registrations";
   const SHORTLIST_KEY = "alcheconnect-shortlist";
   const activities = Array.isArray(window.ALCHE_ACTIVITIES) ? window.ALCHE_ACTIVITIES : [];
+  const registerCategoryLabels = new Map([
+    ["build", "Build & create"],
+    ["global", "Global experiences"],
+    ["hands-on", "Hands-on learning"],
+    ["events", "Events"],
+    ["outdoors", "Outdoors"]
+  ]);
 
-  const activitySelect = document.querySelector("#activity-select");
+  const activityPicker = document.querySelector("#activity-picker");
+  const activitySearch = document.querySelector("#activity-search");
+  const activityCount = document.querySelector("#activity-count");
+  const activityGroups = document.querySelector("#activity-groups");
+  const activityEmpty = document.querySelector("#activity-empty");
   const activityFeedback = document.querySelector("#activity-feedback");
   const activityCard = document.querySelector("#activity-card");
   const activityImageWrap = document.querySelector("#activity-image-wrap");
@@ -285,8 +296,8 @@
     selectedActivity = activity;
     confirmation.classList.add("hidden");
     activityFeedback.textContent = "";
-    activitySelect.classList.remove("is-invalid");
-    activitySelect.removeAttribute("aria-invalid");
+    activityPicker.classList.remove("is-invalid");
+    activityGroups.removeAttribute("aria-invalid");
     activityResources.replaceChildren();
     setPageMessage("", false);
 
@@ -298,7 +309,7 @@
 
     activityCard.classList.remove("hidden");
     activityCategory.textContent =
-      (activity.categoryLabel || activity.category || "ALCHE activity") +
+      getActivityCategory(activity).label +
       (activity.isSample ? " · Sample listing" : "");
     activityTitle.textContent = activity.title || "Selected activity";
     activityDescription.textContent = activity.description || "";
@@ -362,7 +373,99 @@
     window.history.replaceState({}, "", url);
   }
 
-  function populateActivityOptions() {
+  function getActivityCategory(activity) {
+    const categoryId =
+      typeof activity.category === "string" ? activity.category.trim().toLocaleLowerCase() : "";
+    const categoryLabel =
+      typeof activity.categoryLabel === "string" ? activity.categoryLabel.trim() : "";
+    const fallbackLabel = categoryId
+      ? categoryId.replace(/[-_]+/g, " ").replace(/\b[a-z]/g, (letter) => letter.toLocaleUpperCase())
+      : "Other opportunities";
+
+    return {
+      id: categoryId || "other",
+      label: registerCategoryLabels.get(categoryId) || categoryLabel || fallbackLabel
+    };
+  }
+
+  function getActivitySearchText(activity, categoryLabel) {
+    const searchableValues = [
+      activity.title,
+      activity.categoryLabel,
+      categoryLabel,
+      activity.description,
+      ...(Array.isArray(activity.tags) ? activity.tags : [])
+    ];
+    return searchableValues
+      .filter((value) => typeof value === "string")
+      .join(" ")
+      .toLocaleLowerCase();
+  }
+
+  function updateActivityGroups(groups) {
+    const query = activitySearch.value.trim().toLocaleLowerCase();
+    if (
+      query &&
+      selectedActivity &&
+      !getActivitySearchText(
+        selectedActivity,
+        getActivityCategory(selectedActivity).label
+      ).includes(query)
+    ) {
+      const selectedRadio = [...activityGroups.querySelectorAll('input[name="activity-selection"]')]
+        .find((radio) => radio.value === selectedActivity.id);
+      if (selectedRadio) selectedRadio.checked = false;
+      activityGroups.querySelectorAll(".activity-option.is-selected").forEach((option) => {
+        option.classList.remove("is-selected");
+      });
+      renderActivity(null);
+      updateActivityQuery("");
+    }
+
+    const selectedCategoryId = selectedActivity
+      ? getActivityCategory(selectedActivity).id
+      : "";
+    let visibleActivityCount = 0;
+    let visibleCategoryCount = 0;
+
+    groups.forEach((group) => {
+      let matchingCount = 0;
+      group.options.forEach((option) => {
+        const isVisible = !query || option.searchText.includes(query);
+        option.label.hidden = !isVisible;
+        if (isVisible) matchingCount += 1;
+      });
+
+      group.details.hidden = matchingCount === 0;
+      group.count.textContent = query
+        ? `${matchingCount} of ${group.total}`
+        : String(group.total);
+      group.count.setAttribute(
+        "aria-label",
+        query
+          ? `${matchingCount} matching ${matchingCount === 1 ? "opportunity" : "opportunities"}`
+          : `${group.total} ${group.total === 1 ? "opportunity" : "opportunities"}`
+      );
+
+      if (matchingCount > 0) {
+        visibleActivityCount += matchingCount;
+        visibleCategoryCount += 1;
+      }
+
+      group.details.open = query
+        ? matchingCount > 0
+        : Boolean(selectedCategoryId) && group.categoryId === selectedCategoryId;
+    });
+
+    const activityLabel = visibleActivityCount === 1 ? "opportunity" : "opportunities";
+    const categoryLabel = visibleCategoryCount === 1 ? "category" : "categories";
+    activityCount.textContent = query
+      ? `Showing ${visibleActivityCount} matching ${activityLabel} across ${visibleCategoryCount} ${categoryLabel}.`
+      : `Showing ${visibleActivityCount} ${activityLabel} across ${visibleCategoryCount} ${categoryLabel}.`;
+    activityEmpty.hidden = !query || groups.length === 0 || visibleActivityCount > 0;
+  }
+
+  function populateActivityGroups() {
     const uniqueActivities = new Map();
     activities.forEach((activity) => {
       if (activity && typeof activity.id === "string" && activity.id.trim()) {
@@ -370,16 +473,131 @@
       }
     });
 
-    [...uniqueActivities.values()]
-      .sort((a, b) => String(a.title || "").localeCompare(String(b.title || "")))
-      .forEach((activity) => {
-        const option = document.createElement("option");
-        option.value = activity.id;
-        option.textContent = activity.title || activity.id;
-        activitySelect.append(option);
-      });
+    const categories = new Map();
+    uniqueActivities.forEach((activity) => {
+      const category = getActivityCategory(activity);
+      if (!categories.has(category.id)) {
+        categories.set(category.id, {
+          id: category.id,
+          label: category.label,
+          activities: []
+        });
+      }
+      categories.get(category.id).activities.push(activity);
+    });
 
-    return uniqueActivities;
+    const groups = [];
+    const radiosByActivityId = new Map();
+    let optionIndex = 0;
+    activityGroups.replaceChildren();
+
+    categories.forEach((category) => {
+      const details = document.createElement("details");
+      details.className = "activity-category-group";
+      details.dataset.categoryId = category.id;
+
+      const summary = document.createElement("summary");
+      summary.className = "activity-category-summary";
+
+      const title = document.createElement("span");
+      title.className = "activity-category-title";
+      title.textContent = category.label;
+
+      const count = document.createElement("span");
+      count.className = "activity-category-count";
+
+      const toggleIcon = document.createElement("span");
+      toggleIcon.className = "activity-category-toggle";
+      toggleIcon.setAttribute("aria-hidden", "true");
+      summary.append(title, count, toggleIcon);
+
+      const optionsList = document.createElement("div");
+      optionsList.className = "activity-option-list";
+      const options = [];
+
+      category.activities
+        .sort((a, b) => String(a.title || "").localeCompare(String(b.title || "")))
+        .forEach((activity) => {
+          const optionId = `activity-option-${optionIndex}`;
+          optionIndex += 1;
+
+          const label = document.createElement("label");
+          label.className = "activity-option";
+          label.htmlFor = optionId;
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "activity-selection";
+          radio.id = optionId;
+          radio.value = activity.id;
+
+          const copy = document.createElement("span");
+          copy.className = "activity-option-copy";
+
+          const activityTitle = document.createElement("span");
+          activityTitle.className = "activity-option-title";
+          activityTitle.textContent = activity.title || activity.id;
+          copy.append(activityTitle);
+
+          const description =
+            typeof activity.description === "string" ? activity.description.trim() : "";
+          if (description) {
+            const activityDescription = document.createElement("span");
+            activityDescription.className = "activity-option-description";
+            activityDescription.textContent = description;
+            copy.append(activityDescription);
+          }
+
+          if (activity.isSample) {
+            const sampleBadge = document.createElement("span");
+            sampleBadge.className = "activity-option-badge";
+            sampleBadge.textContent = "Sample listing";
+            copy.append(sampleBadge);
+          }
+
+          label.append(radio, copy);
+          optionsList.append(label);
+          options.push({
+            label,
+            searchText: getActivitySearchText(activity, category.label)
+          });
+          radiosByActivityId.set(activity.id, radio);
+        });
+
+      details.append(summary, optionsList);
+      activityGroups.append(details);
+      groups.push({
+        categoryId: category.id,
+        details,
+        count,
+        options,
+        total: options.length
+      });
+    });
+
+    updateActivityGroups(groups);
+    return { activityMap: uniqueActivities, groups, radiosByActivityId };
+  }
+
+  function selectActivity(activity, radiosByActivityId, updateUrl) {
+    const radio = activity ? radiosByActivityId.get(activity.id) : null;
+    if (activity && radio) {
+      radio.checked = true;
+      const categoryGroup = radio.closest(".activity-category-group");
+      if (categoryGroup) categoryGroup.open = true;
+    }
+
+    activityGroups.querySelectorAll(".activity-option").forEach((option) => {
+      const optionRadio = option.querySelector('input[name="activity-selection"]');
+      option.classList.toggle("is-selected", Boolean(optionRadio && optionRadio.checked));
+    });
+
+    activityPicker.classList.remove("is-invalid");
+    activityGroups.removeAttribute("aria-invalid");
+    setFeedback(activityFeedback, "");
+    renderActivity(activity || null);
+
+    if (updateUrl) updateActivityQuery(activity ? activity.id : "");
   }
 
   function validateField(field) {
@@ -434,9 +652,9 @@
     });
     if (!validateField(fields.year)) isValid = false;
 
-    if (!activitySelect.value || !selectedActivity) {
-      activitySelect.setAttribute("aria-invalid", "true");
-      activitySelect.classList.add("is-invalid");
+    if (!selectedActivity) {
+      activityPicker.classList.add("is-invalid");
+      activityGroups.setAttribute("aria-invalid", "true");
       setFeedback(activityFeedback, "Choose an activity before sending your interest.");
       isValid = false;
     }
@@ -513,27 +731,45 @@
     confirmation.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  const activityMap = populateActivityOptions();
+  const { activityMap, groups, radiosByActivityId } = populateActivityGroups();
   updateStudyYear();
   const requestedId = new URLSearchParams(window.location.search).get("id");
-  if (activities.length === 0) {
+  if (activityMap.size === 0) {
     setPageMessage("Activity information is unavailable right now. Please try again later.", true);
-    activitySelect.disabled = true;
+    activitySearch.disabled = true;
   } else if (requestedId) {
     const activity = activityMap.get(requestedId);
     if (activity) {
-      activitySelect.value = activity.id;
-      renderActivity(activity);
+      selectActivity(activity, radiosByActivityId, false);
     } else {
-      setFeedback(activityFeedback, "That activity could not be found. Choose an activity from the list.");
-      activitySelect.classList.add("is-invalid");
+      setFeedback(
+        activityFeedback,
+        "That opportunity could not be found. Choose one from the available categories."
+      );
+      activityPicker.classList.add("is-invalid");
+      activityGroups.setAttribute("aria-invalid", "true");
     }
   }
 
-  activitySelect.addEventListener("change", () => {
-    const activity = activityMap.get(activitySelect.value);
-    renderActivity(activity || null);
-    updateActivityQuery(activity ? activity.id : "");
+  activitySearch.addEventListener("input", () => {
+    updateActivityGroups(groups);
+  });
+
+  activityGroups.addEventListener("change", (event) => {
+    const radio = event.target;
+    if (!(radio instanceof HTMLInputElement) || radio.name !== "activity-selection") return;
+    const activity = activityMap.get(radio.value);
+    if (activity) selectActivity(activity, radiosByActivityId, true);
+  });
+
+  activityGroups.addEventListener("click", (event) => {
+    const summary =
+      event.target instanceof Element ? event.target.closest("summary") : null;
+    if (!summary || activitySearch.value.trim()) return;
+    const selectedGroup = summary.parentElement;
+    groups.forEach((group) => {
+      if (group.details !== selectedGroup) group.details.open = false;
+    });
   });
 
   form.addEventListener("input", (event) => {
@@ -566,7 +802,9 @@
     setFeedback(submissionFeedback, "");
 
     if (!validateForm()) {
-      const firstInvalid = form.querySelector('[aria-invalid="true"]');
+      const firstInvalid = activityPicker.classList.contains("is-invalid")
+        ? activitySearch
+        : form.querySelector('[aria-invalid="true"]');
       if (firstInvalid) firstInvalid.focus();
       return;
     }
