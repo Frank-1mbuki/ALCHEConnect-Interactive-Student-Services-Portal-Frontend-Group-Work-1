@@ -36,7 +36,7 @@
       <p class="register-eyebrow">Take the next step</p>
       <h1 id="page-title">Register your interest.</h1>
       <p class="register-lede">
-        Tell us what caught your attention. Your form will be matched to the activity you choose.
+        Explore opportunities, find the details that fit, and register when you’re ready.
       </p>
     </section>
 
@@ -49,7 +49,7 @@
         >
           <legend id="activity-picker-label" class="field-label">Choose an opportunity</legend>
           <p id="activity-picker-help" class="activity-picker-help">
-            Search or open a category, then select an opportunity to continue.
+            Search or open a category to browse opportunities. Select one to see its details.
           </p>
           <label for="activity-search" class="activity-search-label">Search opportunities</label>
           <input
@@ -69,150 +69,202 @@
           <p id="activity-feedback" class="field-feedback" role="status" aria-live="polite"></p>
         </fieldset>
 
-        <article id="activity-card" class="activity-summary hidden" aria-live="polite">
-          <div class="activity-summary-image-wrap hidden" id="activity-image-wrap">
-            <img id="activity-image" class="activity-summary-image" alt="" />
-          </div>
-          <div class="activity-summary-copy">
-            <p id="activity-category" class="activity-category"></p>
-            <h2 id="activity-title"></h2>
-            <p id="activity-description" class="activity-description"></p>
-            <p id="activity-schedule" class="activity-meta"></p>
-            <p id="activity-location" class="activity-meta"></p>
-            <div id="activity-resources" class="activity-resources"></div>
-          </div>
-        </article>
+        <div id="activity-experience" class="activity-experience hidden">
+          <article id="activity-card" class="activity-summary" aria-live="polite">
+            <div class="activity-summary-image-wrap hidden" id="activity-image-wrap">
+              <img id="activity-image" class="activity-summary-image" alt="" />
+            </div>
+            <div class="activity-summary-copy">
+              <p id="activity-category" class="activity-category"></p>
+              <h2 id="activity-title"></h2>
+              <p id="activity-description" class="activity-description"></p>
+              <p id="activity-schedule" class="activity-meta"></p>
+              <p id="activity-location" class="activity-meta"></p>
+              <div id="activity-resources" class="activity-resources"></div>
+              <button
+                id="register-interest-button"
+                class="btn btn-primary activity-register-button"
+                type="button"
+                aria-controls="registration-form"
+                aria-expanded="false"
+              >
+                Register interest <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <aside class="related-panel" aria-labelledby="related-heading">
+            <p class="related-eyebrow">Keep exploring</p>
+            <h3 id="related-heading">Related opportunities</h3>
+            <p id="related-category" class="related-category"></p>
+            <div id="related-list" class="related-list"></div>
+            <p id="related-empty" class="related-empty" hidden>
+              There are no other opportunities in this category yet.
+            </p>
+          </aside>
+        </div>
 
         <p id="page-message" class="page-message" role="status" aria-live="polite"></p>
 
-        <form id="registration-form" class="register-form hidden" novalidate>
+        <form id="registration-form" class="register-form hidden" aria-labelledby="form-heading" novalidate>
           <div class="form-section-heading">
-            <span class="group-number" aria-hidden="true">01</span>
+            <span id="form-step-number" class="group-number" aria-hidden="true">01</span>
             <div>
-              <h2 id="form-heading">Your details</h2>
-              <p id="form-intro">We’ll use these details to follow up about your interest.</p>
+              <h2 id="form-heading" tabindex="-1">Your details</h2>
+              <p id="form-intro">First, share your contact details. Then tell us how you’d like to take part.</p>
+            </div>
+            <button id="close-registration-form" class="btn btn-ghost form-close-button" type="button">
+              Close form
+            </button>
+          </div>
+
+          <div id="form-activity-context" class="form-activity-context" aria-live="polite">
+            <div id="form-activity-thumbnail" class="form-activity-thumbnail" aria-hidden="true"></div>
+            <div>
+              <p id="form-activity-category" class="form-activity-category"></p>
+              <p id="form-activity-title" class="form-activity-title"></p>
             </div>
           </div>
 
-          <div class="field-row">
-            <div class="field">
-              <label for="student-name" class="field-label">Full name <span class="req">*</span></label>
-              <input id="student-name" name="name" class="input" type="text"
-                     autocomplete="name" minlength="2" maxlength="60" required
-                     placeholder="e.g. Amina Patel"
-                     aria-describedby="name-feedback" />
-              <p id="name-feedback" class="field-feedback" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="student-id" class="field-label">Student ID <span class="req">*</span></label>
-              <input id="student-id" name="studentId" class="input input-mono" type="text"
-                     minlength="10" maxlength="10" required
-                     placeholder="ALC-849201"
-                     aria-describedby="id-feedback" />
-              <p id="id-feedback" class="field-feedback" aria-live="polite"></p>
-            </div>
+          <div class="form-progress">
+            <p id="form-step-status" role="status" aria-live="polite">Step 1 of 2: Your details</p>
+            <progress id="form-progress" max="2" value="1" aria-label="Registration progress">
+              Step 1 of 2
+            </progress>
           </div>
 
-          <div class="field-row">
-            <div class="field">
-              <label for="student-email" class="field-label">Institutional email <span class="req">*</span></label>
-              <input id="student-email" name="email" class="input" type="email"
-                     autocomplete="email" maxlength="100" required
-                     placeholder="name@alustudent.com"
-                     aria-describedby="email-hint email-feedback" />
-              <p id="email-hint" class="field-hint">Use your @alueducation.com, @alustudent.com, or @alustaff.com address.</p>
-              <p id="email-feedback" class="field-feedback" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="academic-programme" class="field-label">Academic programme <span class="req">*</span></label>
-              <div class="select-wrap">
-                <select id="academic-programme" name="programme" class="input select" required
-                        aria-describedby="programme-feedback">
-                  <option value="">Select your programme</option>
-                  <option value="Bachelor of Software Engineering">Bachelor of Software Engineering</option>
-                  <option value="BSc. (Hons) Computer Science">BSc. (Hons) Computer Science</option>
-                  <option value="BSc. (Hons) Entrepreneurial Leadership">BSc. (Hons) Entrepreneurial Leadership</option>
-                  <option value="BSc. (Hons) International Business and Trade">BSc. (Hons) International Business and Trade</option>
-                </select>
-                <span class="select-caret" aria-hidden="true">▾</span>
+          <section id="details-step" class="form-step" aria-labelledby="details-step-title">
+            <h3 id="details-step-title" class="form-step-title" tabindex="-1">Your details</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="student-name" class="field-label">Full name <span class="req">*</span></label>
+                <input id="student-name" name="name" class="input" type="text"
+                       autocomplete="name" minlength="2" maxlength="60" required
+                       placeholder="e.g. Amina Patel"
+                       aria-describedby="name-feedback" />
+                <p id="name-feedback" class="field-feedback" aria-live="polite"></p>
               </div>
-              <p id="programme-feedback" class="field-feedback" aria-live="polite"></p>
-            </div>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="student-cohort" class="field-label">Cohort <span class="req">*</span></label>
-              <div class="select-wrap">
-                <select id="student-cohort" name="cohort" class="input select" required
-                        aria-describedby="cohort-feedback">
-                  <option value="">Select your cohort</option>
-                  <option value="2025-02">Feb 2025</option>
-                  <option value="2025-10">Oct 2025</option>
-                  <option value="2026-02">Feb 2026</option>
-                  <option value="2026-10">Oct 2026</option>
-                </select>
-                <span class="select-caret" aria-hidden="true">▾</span>
+              <div class="field">
+                <label for="student-id" class="field-label">Student ID <span class="req">*</span></label>
+                <input id="student-id" name="studentId" class="input input-mono" type="text"
+                       minlength="10" maxlength="10" required
+                       placeholder="ALC-849201"
+                       aria-describedby="id-feedback" />
+                <p id="id-feedback" class="field-feedback" aria-live="polite"></p>
               </div>
-              <p id="cohort-feedback" class="field-feedback" aria-live="polite"></p>
             </div>
-            <div class="field">
-              <label for="year-of-study" class="field-label">Year of study (calculated)</label>
-              <input id="year-of-study" name="yearOfStudy" class="input" type="text"
-                     readonly aria-required="true" aria-describedby="year-feedback"
-                     placeholder="Select your programme and cohort" />
-              <p id="year-feedback" class="field-feedback" aria-live="polite"></p>
-            </div>
-          </div>
 
-          <div class="field-row">
-            <div class="field availability-field" role="group" aria-labelledby="availability-label"
-                 aria-describedby="availability-hint availability-feedback">
-              <p id="availability-label" class="field-label">Availability</p>
-              <p id="availability-hint" class="field-hint">Choose up to two options. Flexible is exclusive.</p>
-              <div class="availability-options">
-                <label class="check-row" for="availability-mornings">
-                  <input id="availability-mornings" type="checkbox" name="availability" value="Weekday mornings" />
-                  <span>Weekday mornings</span>
-                </label>
-                <label class="check-row" for="availability-afternoons">
-                  <input id="availability-afternoons" type="checkbox" name="availability" value="Weekday afternoons" />
-                  <span>Weekday afternoons</span>
-                </label>
-                <label class="check-row" for="availability-evenings">
-                  <input id="availability-evenings" type="checkbox" name="availability" value="Weekday evenings" />
-                  <span>Weekday evenings</span>
-                </label>
-                <label class="check-row" for="availability-weekends">
-                  <input id="availability-weekends" type="checkbox" name="availability" value="Weekends" />
-                  <span>Weekends</span>
-                </label>
-                <label class="check-row" for="availability-flexible">
-                  <input id="availability-flexible" type="checkbox" name="availability" value="Flexible" />
-                  <span>Flexible</span>
-                </label>
+            <div class="field-row">
+              <div class="field">
+                <label for="student-email" class="field-label">Institutional email <span class="req">*</span></label>
+                <input id="student-email" name="email" class="input" type="email"
+                       autocomplete="email" maxlength="100" required
+                       placeholder="name@alustudent.com"
+                       aria-describedby="email-hint email-feedback" />
+                <p id="email-hint" class="field-hint">Use your @alueducation.com, @alustudent.com, or @alustaff.com address.</p>
+                <p id="email-feedback" class="field-feedback" aria-live="polite"></p>
               </div>
-              <p id="availability-feedback" class="field-feedback" role="status" aria-live="polite"></p>
+              <div class="field">
+                <label for="academic-programme" class="field-label">Academic programme <span class="req">*</span></label>
+                <div class="select-wrap">
+                  <select id="academic-programme" name="programme" class="input select" required
+                          aria-describedby="programme-feedback">
+                    <option value="">Select your programme</option>
+                    <option value="Bachelor of Software Engineering">Bachelor of Software Engineering</option>
+                    <option value="BSc. (Hons) Computer Science">BSc. (Hons) Computer Science</option>
+                    <option value="BSc. (Hons) Entrepreneurial Leadership">BSc. (Hons) Entrepreneurial Leadership</option>
+                    <option value="BSc. (Hons) International Business and Trade">BSc. (Hons) International Business and Trade</option>
+                  </select>
+                  <span class="select-caret" aria-hidden="true">▾</span>
+                </div>
+                <p id="programme-feedback" class="field-feedback" aria-live="polite"></p>
+              </div>
             </div>
-          </div>
 
-          <section id="type-specific-fields" class="type-specific-fields" aria-live="polite"></section>
+            <div class="field-row">
+              <div class="field">
+                <label for="student-cohort" class="field-label">Cohort <span class="req">*</span></label>
+                <div class="select-wrap">
+                  <select id="student-cohort" name="cohort" class="input select" required
+                          aria-describedby="cohort-feedback">
+                    <option value="">Select your cohort</option>
+                    <option value="2025-02">Feb 2025</option>
+                    <option value="2025-10">Oct 2025</option>
+                    <option value="2026-02">Feb 2026</option>
+                    <option value="2026-10">Oct 2026</option>
+                  </select>
+                  <span class="select-caret" aria-hidden="true">▾</span>
+                </div>
+                <p id="cohort-feedback" class="field-feedback" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="year-of-study" class="field-label">Year of study (calculated)</label>
+                <input id="year-of-study" name="yearOfStudy" class="input" type="text"
+                       readonly aria-required="true" aria-describedby="year-feedback"
+                       placeholder="Select your programme and cohort" />
+                <p id="year-feedback" class="field-feedback" aria-live="polite"></p>
+              </div>
+            </div>
+          </section>
 
-          <div class="consent-row">
-            <label class="check-row" for="interest-consent">
-              <input id="interest-consent" type="checkbox" name="consent" required />
-              <span>I confirm that the information above is accurate and agree to be contacted about this activity.</span>
-            </label>
-            <p id="consent-feedback" class="field-feedback" aria-live="polite"></p>
-          </div>
+          <section id="interest-step" class="form-step" aria-labelledby="interest-step-title" hidden>
+            <h3 id="interest-step-title" class="form-step-title" tabindex="-1">Your interest</h3>
+            <p id="interest-step-intro" class="form-step-intro">
+              Share a little about what interests you and how you would like to take part.
+            </p>
+            <div class="field-row">
+              <div class="field availability-field" role="group" aria-labelledby="availability-label"
+                   aria-describedby="availability-hint availability-feedback">
+                <p id="availability-label" class="field-label">Availability</p>
+                <p id="availability-hint" class="field-hint">Choose up to two options. Flexible is exclusive.</p>
+                <div class="availability-options">
+                  <label class="check-row" for="availability-mornings">
+                    <input id="availability-mornings" type="checkbox" name="availability" value="Weekday mornings" />
+                    <span>Weekday mornings</span>
+                  </label>
+                  <label class="check-row" for="availability-afternoons">
+                    <input id="availability-afternoons" type="checkbox" name="availability" value="Weekday afternoons" />
+                    <span>Weekday afternoons</span>
+                  </label>
+                  <label class="check-row" for="availability-evenings">
+                    <input id="availability-evenings" type="checkbox" name="availability" value="Weekday evenings" />
+                    <span>Weekday evenings</span>
+                  </label>
+                  <label class="check-row" for="availability-weekends">
+                    <input id="availability-weekends" type="checkbox" name="availability" value="Weekends" />
+                    <span>Weekends</span>
+                  </label>
+                  <label class="check-row" for="availability-flexible">
+                    <input id="availability-flexible" type="checkbox" name="availability" value="Flexible" />
+                    <span>Flexible</span>
+                  </label>
+                </div>
+                <p id="availability-feedback" class="field-feedback" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <section id="type-specific-fields" class="type-specific-fields" aria-live="polite"></section>
+
+            <div class="consent-row">
+              <label class="check-row" for="interest-consent">
+                <input id="interest-consent" type="checkbox" name="consent" required />
+                <span>I confirm that the information above is accurate and agree to be contacted about this activity.</span>
+              </label>
+              <p id="consent-feedback" class="field-feedback" aria-live="polite"></p>
+            </div>
+          </section>
 
           <p id="submission-feedback" class="submission-feedback" role="alert" aria-live="assertive"></p>
 
           <div class="form-actions">
             <button type="reset" class="btn btn-ghost">Clear form</button>
-            <button type="submit" class="btn btn-primary">
+            <div class="form-step-actions">
+              <button id="previous-step-button" type="button" class="btn btn-ghost" hidden>Back</button>
+              <button id="continue-step-button" type="button" class="btn btn-primary">Continue <span aria-hidden="true">→</span></button>
+              <button id="submit-interest-button" type="submit" class="btn btn-primary" hidden>
               Send interest <span aria-hidden="true">→</span>
-            </button>
+              </button>
+            </div>
           </div>
         </form>
 

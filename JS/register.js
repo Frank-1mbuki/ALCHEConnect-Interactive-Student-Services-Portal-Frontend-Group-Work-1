@@ -18,6 +18,7 @@
   const activityGroups = document.querySelector("#activity-groups");
   const activityEmpty = document.querySelector("#activity-empty");
   const activityFeedback = document.querySelector("#activity-feedback");
+  const activityExperience = document.querySelector("#activity-experience");
   const activityCard = document.querySelector("#activity-card");
   const activityImageWrap = document.querySelector("#activity-image-wrap");
   const activityImage = document.querySelector("#activity-image");
@@ -27,10 +28,28 @@
   const activitySchedule = document.querySelector("#activity-schedule");
   const activityLocation = document.querySelector("#activity-location");
   const activityResources = document.querySelector("#activity-resources");
+  const registerInterestButton = document.querySelector("#register-interest-button");
+  const relatedCategory = document.querySelector("#related-category");
+  const relatedList = document.querySelector("#related-list");
+  const relatedEmpty = document.querySelector("#related-empty");
   const pageMessage = document.querySelector("#page-message");
   const form = document.querySelector("#registration-form");
+  const closeRegistrationForm = document.querySelector("#close-registration-form");
+  const formActivityThumbnail = document.querySelector("#form-activity-thumbnail");
+  const formActivityCategory = document.querySelector("#form-activity-category");
+  const formActivityTitle = document.querySelector("#form-activity-title");
+  const formStepNumber = document.querySelector("#form-step-number");
+  const formProgress = document.querySelector("#form-progress");
+  const formStepStatus = document.querySelector("#form-step-status");
+  const detailsStep = document.querySelector("#details-step");
+  const interestStep = document.querySelector("#interest-step");
+  const detailsStepTitle = document.querySelector("#details-step-title");
+  const interestStepTitle = document.querySelector("#interest-step-title");
+  const interestStepIntro = document.querySelector("#interest-step-intro");
+  const previousStepButton = document.querySelector("#previous-step-button");
+  const continueStepButton = document.querySelector("#continue-step-button");
+  const submitInterestButton = document.querySelector("#submit-interest-button");
   const formHeading = document.querySelector("#form-heading");
-  const formIntro = document.querySelector("#form-intro");
   const typeSpecificFields = document.querySelector("#type-specific-fields");
   const availabilityFeedback = document.querySelector("#availability-feedback");
   const availabilityInputs = [...document.querySelectorAll('input[name="availability"]')];
@@ -58,6 +77,16 @@
     consent: document.querySelector("#consent-feedback")
   };
 
+  const feedbackByField = new Map([
+    [fields.name, feedback.name],
+    [fields.studentId, feedback.studentId],
+    [fields.email, feedback.email],
+    [fields.programme, feedback.programme],
+    [fields.cohort, feedback.cohort],
+    [fields.year, feedback.year],
+    [fields.consent, feedback.consent]
+  ]);
+
   const patterns = {
     name: /^[\p{L}][\p{L}\p{M}'’ .-]{1,59}$/u,
     studentId: /^ALC-\d{6}$/,
@@ -79,10 +108,73 @@
 
   let selectedActivity = null;
   let selectedKind = "opportunity";
+  let currentFormStep = 1;
   let recoveredBrowserData = false;
 
   function setFeedback(element, message) {
     if (element) element.textContent = message || "";
+  }
+
+  function normalizeWhitespace(value) {
+    return typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
+  }
+
+  function escapeRegExp(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function createSearchPattern(query) {
+    return query ? new RegExp(escapeRegExp(query), "i") : null;
+  }
+
+  function getScrollBehavior() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  }
+
+  function renderHighlightedText(element, text, searchPattern) {
+    if (!searchPattern) {
+      element.textContent = text;
+      return;
+    }
+
+    const matcher = new RegExp(searchPattern.source, `${searchPattern.flags}g`);
+    const fragment = document.createDocumentFragment();
+    let lastIndex = 0;
+    let match;
+
+    while ((match = matcher.exec(text)) !== null) {
+      fragment.append(document.createTextNode(text.slice(lastIndex, match.index)));
+      const highlight = document.createElement("mark");
+      highlight.className = "activity-search-match";
+      highlight.textContent = match[0];
+      fragment.append(highlight);
+      lastIndex = matcher.lastIndex;
+    }
+
+    fragment.append(document.createTextNode(text.slice(lastIndex)));
+    element.replaceChildren(fragment);
+  }
+
+  function setFormStep(step, moveFocus = false) {
+    currentFormStep = step === 2 ? 2 : 1;
+    const isDetailsStep = currentFormStep === 1;
+    detailsStep.hidden = !isDetailsStep;
+    interestStep.hidden = isDetailsStep;
+    formProgress.value = currentFormStep;
+    formStepStatus.textContent = isDetailsStep
+      ? "Step 1 of 2: Your details"
+      : "Step 2 of 2: Your interest";
+    formProgress.textContent = isDetailsStep ? "Step 1 of 2" : "Step 2 of 2";
+    formStepNumber.textContent = isDetailsStep ? "01" : "02";
+    previousStepButton.hidden = isDetailsStep;
+    continueStepButton.hidden = !isDetailsStep;
+    submitInterestButton.hidden = isDetailsStep;
+
+    if (moveFocus) {
+      const heading = isDetailsStep ? detailsStepTitle : interestStepTitle;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+    }
   }
 
   function setInvalid(field, message, feedbackElement) {
@@ -173,6 +265,33 @@
     }
   }
 
+  function createActivityThumbnail(activity, className) {
+    const thumbnail = document.createElement("span");
+    thumbnail.className = className;
+    thumbnail.setAttribute("aria-hidden", "true");
+
+    const categoryInitial = getActivityCategory(activity).label.charAt(0).toLocaleUpperCase();
+    const imageUrl = safeHttpUrl(activity.image);
+    if (!imageUrl) {
+      thumbnail.classList.add("is-placeholder");
+      thumbnail.textContent = categoryInitial;
+      return thumbnail;
+    }
+
+    const image = document.createElement("img");
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.src = imageUrl;
+    image.onerror = () => {
+      image.remove();
+      thumbnail.classList.add("is-placeholder");
+      thumbnail.textContent = categoryInitial;
+    };
+    thumbnail.append(image);
+    return thumbnail;
+  }
+
   function addResourceLink(label, value, className) {
     const url = safeHttpUrl(value);
     if (!url) return false;
@@ -251,7 +370,7 @@
 
     if (selectedKind === "club") {
       formHeading.textContent = "Club membership interest";
-      formIntro.textContent = "Tell the club what draws you to the community. Membership is subject to confirmation by its organizers.";
+      interestStepIntro.textContent = "Tell the club what draws you to the community. Membership is subject to confirmation by its organizers.";
       appendQuestion({
         label: "What interests you about joining this club?",
         id: "club-motivation",
@@ -266,7 +385,7 @@
 
     if (selectedKind === "event") {
       formHeading.textContent = "Event interest";
-      formIntro.textContent = "Let the organizers know whether you plan to attend.";
+      interestStepIntro.textContent = "Let the organizers know whether you plan to attend.";
       appendQuestion({
         label: "Your response",
         id: "event-response",
@@ -280,7 +399,7 @@
     }
 
     formHeading.textContent = "Opportunity interest";
-    formIntro.textContent = "Share a little about what interests you and how you would like to take part.";
+    interestStepIntro.textContent = "Share a little about what interests you and how you would like to take part.";
     appendQuestion({
       label: "Why are you interested in this opportunity?",
       id: "opportunity-motivation",
@@ -302,27 +421,54 @@
     setPageMessage("", false);
 
     if (!activity) {
+      activityExperience.classList.add("hidden");
       activityCard.classList.add("hidden");
       form.classList.add("hidden");
+      setFormStep(1);
+      registerInterestButton.hidden = true;
+      registerInterestButton.setAttribute("aria-expanded", "false");
+      registerInterestButton.innerHTML = 'Register interest <span aria-hidden="true">→</span>';
+      relatedList.replaceChildren();
+      formActivityThumbnail.replaceChildren();
+      formActivityCategory.textContent = "";
+      formActivityTitle.textContent = "";
       return;
     }
 
+    activityExperience.classList.remove("hidden");
     activityCard.classList.remove("hidden");
+    form.classList.add("hidden");
+    setFormStep(1);
+    registerInterestButton.hidden = true;
+    registerInterestButton.setAttribute("aria-expanded", "false");
+    registerInterestButton.innerHTML = 'Register interest <span aria-hidden="true">→</span>';
+    const category = getActivityCategory(activity);
+    const title = normalizeWhitespace(activity.title) || "Selected activity";
     activityCategory.textContent =
-      getActivityCategory(activity).label +
+      category.label +
       (activity.isSample ? " · Sample listing" : "");
-    activityTitle.textContent = activity.title || "Selected activity";
-    activityDescription.textContent = activity.description || "";
+    activityTitle.textContent = title;
+    activityDescription.textContent = normalizeWhitespace(activity.description);
+    formActivityThumbnail.replaceChildren(
+      createActivityThumbnail(activity, "form-activity-thumbnail-image")
+    );
+    formActivityCategory.textContent = category.label;
+    formActivityTitle.textContent = title;
 
     const schedule = activity.dateTime || activity.date;
-    activitySchedule.textContent = schedule ? "When: " + schedule : "Schedule: To be confirmed";
-    activityLocation.textContent = activity.location ? "Where: " + activity.location : "Location: To be confirmed";
+    activitySchedule.textContent = schedule
+      ? "When: " + normalizeWhitespace(schedule)
+      : "Schedule details are not available yet";
+    activityLocation.textContent = activity.location
+      ? "Where: " + normalizeWhitespace(activity.location)
+      : "Location details are not available yet";
 
-    if (activity.image) {
-      activityImage.src = activity.image;
+    const imageUrl = safeHttpUrl(activity.image);
+    if (imageUrl) {
       activityImage.alt = activity.imageAlt || activity.title || "Activity image";
       activityImageWrap.classList.remove("hidden");
       activityImage.onerror = () => activityImageWrap.classList.add("hidden");
+      activityImage.src = imageUrl;
     } else {
       activityImage.removeAttribute("src");
       activityImageWrap.classList.add("hidden");
@@ -346,6 +492,8 @@
       activityResources.append(count);
     }
 
+    renderRelatedActivities(activity);
+
     const kind = getKind(activity);
     const registrationEnabled =
       activity.registrationEnabled === true ||
@@ -362,8 +510,62 @@
     }
 
     renderTypeSpecificFields(activity);
-    form.classList.remove("hidden");
     form.classList.remove("submitted");
+    registerInterestButton.hidden = false;
+  }
+
+  function renderRelatedActivities(activity) {
+    const category = getActivityCategory(activity);
+    const relatedActivities = [...activityMap.values()]
+      .filter((candidate) =>
+        candidate.id !== activity.id &&
+        getActivityCategory(candidate).id === category.id
+      )
+      .sort((a, b) => String(a.title || "").localeCompare(String(b.title || "")));
+
+    relatedCategory.textContent = category.label;
+    relatedList.replaceChildren();
+    relatedActivities.forEach((relatedActivity) => {
+      const button = document.createElement("button");
+      button.className = "related-opportunity";
+      button.type = "button";
+      button.dataset.activityId = relatedActivity.id;
+      button.setAttribute("aria-label", `View ${relatedActivity.title || relatedActivity.id}`);
+
+      const thumbnail = createActivityThumbnail(relatedActivity, "related-opportunity-thumbnail");
+      const copy = document.createElement("span");
+      copy.className = "related-opportunity-copy";
+
+      const title = document.createElement("span");
+      title.className = "related-opportunity-title";
+      title.textContent = relatedActivity.title || relatedActivity.id;
+      copy.append(title);
+
+      if (relatedActivity.description) {
+        const description = document.createElement("span");
+        description.className = "related-opportunity-description";
+        description.textContent = normalizeWhitespace(relatedActivity.description);
+        copy.append(description);
+      }
+
+      button.append(thumbnail, copy);
+      relatedList.append(button);
+    });
+    relatedEmpty.hidden = relatedActivities.length > 0;
+  }
+
+  function setRegistrationFormExpanded(expanded, focusForm = false) {
+    form.classList.toggle("hidden", !expanded);
+    registerInterestButton.setAttribute("aria-expanded", String(expanded));
+    registerInterestButton.innerHTML = expanded
+      ? 'Continue to registration <span aria-hidden="true">↓</span>'
+      : 'Register interest <span aria-hidden="true">→</span>';
+
+    if (expanded && focusForm) {
+      form.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+      const heading = currentFormStep === 1 ? detailsStepTitle : interestStepTitle;
+      heading.focus({ preventScroll: true });
+    }
   }
 
   function updateActivityQuery(id) {
@@ -397,20 +599,21 @@
       ...(Array.isArray(activity.tags) ? activity.tags : [])
     ];
     return searchableValues
-      .filter((value) => typeof value === "string")
-      .join(" ")
-      .toLocaleLowerCase();
+      .map(normalizeWhitespace)
+      .filter(Boolean)
+      .join(" ");
   }
 
   function updateActivityGroups(groups) {
-    const query = activitySearch.value.trim().toLocaleLowerCase();
+    const query = normalizeWhitespace(activitySearch.value);
+    const searchPattern = createSearchPattern(query);
     if (
-      query &&
+      searchPattern &&
       selectedActivity &&
-      !getActivitySearchText(
+      !searchPattern.test(getActivitySearchText(
         selectedActivity,
         getActivityCategory(selectedActivity).label
-      ).includes(query)
+      ))
     ) {
       const selectedRadio = [...activityGroups.querySelectorAll('input[name="activity-selection"]')]
         .find((radio) => radio.value === selectedActivity.id);
@@ -431,8 +634,16 @@
     groups.forEach((group) => {
       let matchingCount = 0;
       group.options.forEach((option) => {
-        const isVisible = !query || option.searchText.includes(query);
+        const isVisible = !searchPattern || searchPattern.test(option.searchText);
         option.label.hidden = !isVisible;
+        renderHighlightedText(option.titleElement, option.titleText, searchPattern);
+        if (option.descriptionElement) {
+          renderHighlightedText(
+            option.descriptionElement,
+            option.descriptionText,
+            searchPattern
+          );
+        }
         if (isVisible) matchingCount += 1;
       });
 
@@ -452,9 +663,10 @@
         visibleCategoryCount += 1;
       }
 
-      group.details.open = query
+      group.details.open = searchPattern
         ? matchingCount > 0
         : Boolean(selectedCategoryId) && group.categoryId === selectedCategoryId;
+
     });
 
     const activityLabel = visibleActivityCount === 1 ? "opportunity" : "opportunities";
@@ -531,21 +743,24 @@
           radio.id = optionId;
           radio.value = activity.id;
 
+          const thumbnail = createActivityThumbnail(activity, "activity-option-thumbnail");
           const copy = document.createElement("span");
           copy.className = "activity-option-copy";
 
           const activityTitle = document.createElement("span");
           activityTitle.className = "activity-option-title";
-          activityTitle.textContent = activity.title || activity.id;
+          const titleText = normalizeWhitespace(activity.title || activity.id);
+          activityTitle.textContent = titleText;
           copy.append(activityTitle);
 
-          const description =
-            typeof activity.description === "string" ? activity.description.trim() : "";
-          if (description) {
+          const descriptionText = normalizeWhitespace(activity.description);
+          let descriptionElement = null;
+          if (descriptionText) {
             const activityDescription = document.createElement("span");
             activityDescription.className = "activity-option-description";
-            activityDescription.textContent = description;
+            activityDescription.textContent = descriptionText;
             copy.append(activityDescription);
+            descriptionElement = activityDescription;
           }
 
           if (activity.isSample) {
@@ -555,10 +770,14 @@
             copy.append(sampleBadge);
           }
 
-          label.append(radio, copy);
+          label.append(radio, thumbnail, copy);
           optionsList.append(label);
           options.push({
             label,
+            titleElement: activityTitle,
+            titleText,
+            descriptionElement,
+            descriptionText,
             searchText: getActivitySearchText(activity, category.label)
           });
           radiosByActivityId.set(activity.id, radio);
@@ -579,7 +798,7 @@
     return { activityMap: uniqueActivities, groups, radiosByActivityId };
   }
 
-  function selectActivity(activity, radiosByActivityId, updateUrl) {
+  function selectActivity(activity, radiosByActivityId, updateUrl, scrollToDetails = false) {
     const radio = activity ? radiosByActivityId.get(activity.id) : null;
     if (activity && radio) {
       radio.checked = true;
@@ -598,18 +817,18 @@
     renderActivity(activity || null);
 
     if (updateUrl) updateActivityQuery(activity ? activity.id : "");
+    if (activity && scrollToDetails) {
+      activityExperience.scrollIntoView({
+        behavior: getScrollBehavior(),
+        block: "start"
+      });
+    }
   }
 
   function validateField(field) {
     const value = field.type === "checkbox" ? field.checked : field.value.trim();
-    const messageElement = document.getElementById(
-      field.id === "student-id" ? "id-feedback" :
-      field.id === "academic-programme" ? "programme-feedback" :
-      field.id === "student-cohort" ? "cohort-feedback" :
-      field.id === "year-of-study" ? "year-feedback" :
-      field.id === "interest-consent" ? "consent-feedback" :
-      field.id + "-feedback"
-    );
+    const messageElement = feedbackByField.get(field) ||
+      document.getElementById(field.id + "-feedback");
     let message = "";
 
     if (field.id === "year-of-study" && !value) {
@@ -643,22 +862,36 @@
     return setInvalid(field, message, messageElement);
   }
 
-  function validateForm() {
+  function validateFormStep(step) {
     let isValid = true;
-    updateStudyYear();
-    const requiredFields = [...form.querySelectorAll("[required]")];
+    if (step === 1) updateStudyYear();
+    const section = step === 1 ? detailsStep : interestStep;
+    const requiredFields = [...section.querySelectorAll("[required]")];
     requiredFields.forEach((field) => {
       if (!validateField(field)) isValid = false;
     });
-    if (!validateField(fields.year)) isValid = false;
+    if (step === 1 && !validateField(fields.year)) isValid = false;
+    return isValid;
+  }
+
+  function validateForm() {
+    if (!validateFormStep(1)) {
+      setFormStep(1);
+      return false;
+    }
+
+    if (!validateFormStep(2)) {
+      setFormStep(2);
+      return false;
+    }
 
     if (!selectedActivity) {
       activityPicker.classList.add("is-invalid");
       activityGroups.setAttribute("aria-invalid", "true");
       setFeedback(activityFeedback, "Choose an activity before sending your interest.");
-      isValid = false;
+      return false;
     }
-    return isValid;
+    return true;
   }
 
   function readStoredArray(key) {
@@ -728,7 +961,7 @@
         " Some previous saved browser data was unreadable and could not be restored.";
     }
 
-    confirmation.scrollIntoView({ behavior: "smooth", block: "start" });
+    confirmation.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
   }
 
   const { activityMap, groups, radiosByActivityId } = populateActivityGroups();
@@ -759,7 +992,39 @@
     const radio = event.target;
     if (!(radio instanceof HTMLInputElement) || radio.name !== "activity-selection") return;
     const activity = activityMap.get(radio.value);
-    if (activity) selectActivity(activity, radiosByActivityId, true);
+    if (activity) selectActivity(activity, radiosByActivityId, true, true);
+  });
+
+  registerInterestButton.addEventListener("click", () => {
+    setRegistrationFormExpanded(true, true);
+  });
+
+  continueStepButton.addEventListener("click", () => {
+    if (validateFormStep(1)) {
+      setFormStep(2, true);
+      return;
+    }
+
+    const firstInvalid = detailsStep.querySelector('[aria-invalid="true"]');
+    if (firstInvalid) firstInvalid.focus();
+  });
+
+  previousStepButton.addEventListener("click", () => {
+    setFormStep(1, true);
+  });
+
+  closeRegistrationForm.addEventListener("click", () => {
+    setRegistrationFormExpanded(false);
+    registerInterestButton.focus();
+  });
+
+  relatedList.addEventListener("click", (event) => {
+    const button = event.target instanceof Element
+      ? event.target.closest("button[data-activity-id]")
+      : null;
+    if (!button) return;
+    const activity = activityMap.get(button.dataset.activityId);
+    if (activity) selectActivity(activity, radiosByActivityId, true, true);
   });
 
   activityGroups.addEventListener("click", (event) => {
@@ -801,10 +1066,21 @@
     event.preventDefault();
     setFeedback(submissionFeedback, "");
 
+    if (currentFormStep === 1) {
+      if (validateFormStep(1)) {
+        setFormStep(2, true);
+      } else {
+        const firstInvalid = detailsStep.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+      }
+      return;
+    }
+
     if (!validateForm()) {
       const firstInvalid = activityPicker.classList.contains("is-invalid")
         ? activitySearch
-        : form.querySelector('[aria-invalid="true"]');
+        : (currentFormStep === 1 ? detailsStep : interestStep)
+          .querySelector('[aria-invalid="true"]');
       if (firstInvalid) firstInvalid.focus();
       return;
     }
@@ -823,6 +1099,8 @@
 
   form.addEventListener("reset", () => {
     window.setTimeout(() => {
+      setFormStep(1);
+      updateStudyYear();
       form.querySelectorAll(".is-invalid, .is-valid").forEach((field) => {
         field.classList.remove("is-invalid", "is-valid");
         field.removeAttribute("aria-invalid");

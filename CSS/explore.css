@@ -443,14 +443,16 @@ textarea:focus-visible {
   opacity: 0.85;
 }
 
-.activity-search-error {
-  color: #B91C1C;
+.activity-search-help {
+  color: var(--text-muted);
   font-size: 0.78rem;
   font-weight: 400;
 }
 
-.activity-search-error:empty {
-  display: none;
+.activity-card mark {
+  border-radius: 0.15em;
+  background: #fff1a8;
+  color: #17233b;
 }
 
 .activity-filters {
