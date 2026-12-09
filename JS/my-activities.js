@@ -18,10 +18,6 @@ function createCard(activity) {
   card.className = "activity-card";
   card.dataset.activityId = activity.id;
 
-  const accent = document.createElement("div");
-  accent.className = "card-accent";
-  accent.setAttribute("aria-hidden", "true");
-
   const imageContainer = document.createElement("div");
   imageContainer.className = "activity-card-image";
   const image = document.createElement("img");
@@ -47,21 +43,6 @@ function createCard(activity) {
   const actions = document.createElement("div");
   actions.className = "card-actions";
 
-  if (activity.sourceUrl) {
-    const sourceLink = document.createElement("a");
-    sourceLink.className = "details-link";
-    sourceLink.href = activity.sourceUrl;
-    sourceLink.target = "_blank";
-    sourceLink.rel = "noopener noreferrer";
-    sourceLink.textContent = "Learn more";
-    actions.append(sourceLink);
-  } else {
-    const sampleNote = document.createElement("span");
-    sampleNote.className = "sample-note";
-    sampleNote.textContent = "Sample listing";
-    actions.append(sampleNote);
-  }
-
   const removeButton = document.createElement("button");
   removeButton.className = "remove-button";
   removeButton.type = "button";
@@ -71,7 +52,7 @@ function createCard(activity) {
   actions.append(removeButton);
 
   content.append(category, title, description, actions);
-  card.append(accent, imageContainer, content);
+  card.append(imageContainer, content);
   return card;
 }
 
