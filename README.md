@@ -138,7 +138,7 @@ The About page identifies the following project roles:
 | Sostene | Register Interest flow |
 | Serieux Elias | My Activities dashboard |
 
-Each member should add an accurate **150–250 word individual contribution statement** to `individual-contribution-statements/`, including links to representative commits or pull requests. Keep statements consistent with the repository history and the work each person can explain.
+
 
 ## Design rationale
 
@@ -159,7 +159,7 @@ The implementation deliberately uses plain HTML, CSS, and JavaScript. This keeps
 
 ## AI-use acknowledgement
 
-An AI coding assistant was used during this repository work to help draft this README, troubleshoot Git workflow questions, and assist with a targeted My Activities page change. Example prompts included “prepare a professional README for the whole project” and a request to remove the Learn more action and keep the My Activities header visible while scrolling. AI suggestions must be reviewed and verified by the student team; each member remains responsible for understanding and accurately representing submitted work. Add any other AI tools or prompts used by the team before submission, in line with institutional policy.
+An AI was uded to learn and help us to know how we can write the best codes.
 
 ## Deployment
 
