@@ -4,8 +4,12 @@
     : [];
   const shortlist = window.ALCHE_SHORTLIST;
   const container = document.querySelector("#activity-details");
+  const actions = document.querySelector(".details-actions");
+  const registerLink = document.querySelector("#register-interest");
   const addButton = document.querySelector("#add-to-activities");
   const status = document.querySelector("#details-status");
+  const navToggle = document.querySelector(".menu-toggle");
+  const primaryNavigation = document.querySelector("#primary-navigation");
 
   if (!container) return;
 
@@ -14,20 +18,25 @@
 
   if (!activityId) {
     showError(container, "No activity was selected.");
-    if (addButton) addButton.hidden = true;
+    hideActions();
     finishLoading();
     return;
   }
 
   if (!activity) {
     showError(container, "This activity could not be found.");
-    if (addButton) addButton.hidden = true;
+    hideActions();
     finishLoading();
     return;
   }
 
   renderActivity(container, activity);
   document.title = `${activity.title} | ALCHEConnect`;
+  if (registerLink) {
+    registerLink.href = `register.html?id=${encodeURIComponent(activity.id)}`;
+    registerLink.setAttribute("aria-label", `Register interest in ${activity.title}`);
+  }
+  if (actions) actions.hidden = false;
 
   if (addButton) {
     if (!shortlist?.getSavedIds || !shortlist?.setSavedIds) {
@@ -68,10 +77,47 @@
     }
   }
 
+  initialiseNavigation();
   finishLoading();
+
+  function hideActions() {
+    if (actions) actions.hidden = true;
+  }
 
   function finishLoading() {
     container.setAttribute("aria-busy", "false");
+  }
+
+  function initialiseNavigation() {
+    if (!navToggle || !primaryNavigation) return;
+
+    function closeNavigation(returnFocus = false) {
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Open navigation");
+      primaryNavigation.classList.remove("is-open");
+      if (returnFocus) navToggle.focus();
+    }
+
+    navToggle.addEventListener("click", () => {
+      const expanded = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!expanded));
+      navToggle.setAttribute("aria-label", expanded ? "Open navigation" : "Close navigation");
+      primaryNavigation.classList.toggle("is-open", !expanded);
+    });
+
+    primaryNavigation.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) closeNavigation();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+        closeNavigation(true);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 768) closeNavigation();
+    });
   }
 })();
 
@@ -118,6 +164,9 @@ function renderActivity(container, activity) {
   details.className = "activity-meta";
   appendDetail(details, "Date and time", activity.dateTime || "Not specified");
   appendDetail(details, "Location", activity.location || "Not specified");
+  appendDetail(details, "Duration", activity.duration || "Not specified");
+  appendDetail(details, "Who can take part", activity.audience || "Not specified");
+  appendDetail(details, "Cost", activity.cost || "Not specified");
   article.append(details);
 
   if (Array.isArray(activity.tags) && activity.tags.length > 0) {
