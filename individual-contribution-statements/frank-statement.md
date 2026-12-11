@@ -1,6 +1,6 @@
 I served as the repository steward and contributed to the ALCHEConnect frontend’s project setup and organization. I created the initial repository structure, established the main folders for HTML, CSS, JavaScript, and assets, and moved files into their appropriate locations to improve maintainability. I also added the initial README and assets directory, providing project documentation and preparing the repository for implementation.
 
-I was assigned responsibility for the Activity Details page. While the implementation of the page is still represented in the repository as an incomplete placeholder, I established the project structure needed for its development and documented my designated role through the project README. I also helped integrate repository changes through pull requests, including changes associated with the Explore page.
+I was assigned responsibility for the Activity Details page. I established the project structure needed for its development. I  helped integrate repository changes through pull requests.
 
 Representative work includes the initial repository setup, project-folder organization, and README contribution. These contributions can be verified through the following commits:
 
