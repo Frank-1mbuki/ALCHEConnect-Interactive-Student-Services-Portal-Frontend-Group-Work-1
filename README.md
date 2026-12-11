@@ -154,12 +154,17 @@ The implementation deliberately uses plain HTML, CSS, and JavaScript. This keeps
 
 - ALCHE's public website is used as a reference for some opportunity information and image links: [alcheducation.com](https://alcheducation.com/), including the [events](https://alcheducation.com/events/) and [ALCHE Advantage](https://alcheducation.com/the-alche-advantage/) pages.
 - The activity catalog and fictional demonstration details are maintained in `JS/data.js`; sample listings are identified in the interface.
-- Local image assets are stored under `assets/`. Confirm and document each asset's original source and usage permission before public or production use.
+- Local campus and feature images in `assets/images/` were selected and supplied for this course project. They are used for visual presentation and are not claimed as original artwork by the project team.
+- Team portrait photographs in `assets/images/home/` are supplied by and used with the consent of the five team members. Names and role assignments are shown on the About & Contact page.
+- The ALCHE favicon set and `assets/icons/SITE-MAP.svg` are project branding assets created for the ALCHEConnect interface.
+- External activity imagery is loaded from publicly accessible pages on [alcheducation.com](https://alcheducation.com/) where referenced in `JS/data.js`. Before public or production use, confirm final usage permission and replace external images with locally licensed copies if required.
+- Icons used by the interface are simple interface graphics or SVG/CSS effects created for this project. No third-party icon-library assets are currently declared in the repository.
+- Because ALCHEConnect is a coursework prototype, local assets and external references should be rechecked before any commercial or production deployment.
 - Additional project and attribution notes are available on the About & Contact page.
 
 ## AI-use acknowledgement
 
-An AI was uded to learn and help us to know how we can write the best codes.
+AI tools were used as a development and learning aid to review code, suggest implementations, identify issues, and improve documentation. The project team reviewed and selected the changes included in the repository. AI assistance was not used to replace team implementation or authorship; all project decisions and final submissions remain attributable to the team.
 
 ## Deployment
 
