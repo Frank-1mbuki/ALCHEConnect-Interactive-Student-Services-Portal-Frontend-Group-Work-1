@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALCHEConnect | Student Services Portal</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>Home | ALCHEConnect</title>
+  <link rel="stylesheet" href="CSS/styles.css" />
+  <script src="JS/home.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -12,7 +13,21 @@
   <header class="site-header">
     <div class="nav-container">
       <a class="brand-logo" href="index.html">ALCHEConnect</a>
-      <nav aria-label="Primary Navigation">
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation menu"
+      >
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary Navigation">
         <ul class="nav-list">
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="explore.html">Explore</a></li>
@@ -25,7 +40,283 @@
   </header>
 
   <main id="main-content" class="page-main">
-    <!-- Homepage sections will be added here next -->
+    <!-- Full-Bleed Edge-to-Edge Background Hero -->
+    <section class="hero-bg-banner" aria-labelledby="home-hero-heading">
+      <div class="hero-bg-layers" aria-hidden="true">
+        <div class="hero-bg-slide is-active" style="background-image: url('assets/images/explore/alche img.jpg');"></div>
+        <div class="hero-bg-slide" style="background-image: url('assets/images/home/knowledge.png');"></div>
+        <div class="hero-bg-slide" style="background-image: url('assets/images/home/reslife-2.png');"></div>
+        <div class="hero-bg-slide" style="background-image: url('assets/images/home/slide4.jpeg');"></div>
+      </div>
+      <div class="hero-bg-overlay" aria-hidden="true"></div>
+
+      <div class="hero-bg-inner">
+        <div class="hero-bg-content">
+          <p class="hero-eyebrow">ALCHE STUDENT SERVICES &amp; CAMPUS LIFE</p>
+          <h1 id="home-hero-heading">
+            Connect With <span>Campus Life</span>, Projects &amp; Experiences.
+          </h1>
+          <p class="hero-bg-lead">
+            Explore campus showcases, sustainability and venture labs, hands-on workshops, global exchanges, and outdoor activities in one portal.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="explore.html" class="btn-primary">Explore Opportunities &rarr;</a>
+            <a href="register.html" class="btn-hero-outline">Register Interest</a>
+          </div>
+
+          <div class="hero-bg-footer">
+            <p id="hero-slide-caption" class="hero-slide-note" aria-live="polite">
+              Highlight: Campus Culture Showcase &amp; Student Community
+            </p>
+            <div class="hero-metrics" aria-label="Portal highlights">
+              <div class="metric-item">
+                <strong>20</strong>
+                <span>Explore Activities</span>
+              </div>
+              <div class="metric-item">
+                <strong>5</strong>
+                <span>Student Builders</span>
+              </div>
+              <div class="metric-item">
+                <strong>100%</strong>
+                <span>Browser-Based</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-wrapper">
+      <!-- Live Search & Category Filter Bar -->
+      <section class="search-section" aria-labelledby="search-heading">
+        <div class="search-card">
+          <div class="search-header">
+            <h2 id="search-heading">Quick Search &amp; Filter</h2>
+            <p>Search featured activities by name, keyword, or Explore category.</p>
+          </div>
+
+          <form id="home-search-form" class="search-bar-row" role="search">
+            <label for="home-search-input" class="visually-hidden">Search activities</label>
+            <input
+              type="search"
+              id="home-search-input"
+              placeholder="Try 'Showcase', 'Sustainability', 'Mauritius', or 'Workshop'..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary">Search</button>
+            <button type="button" id="clear-search-btn" class="btn-ghost" hidden>Clear</button>
+          </form>
+
+          <div class="filter-pills" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-pill is-active" data-category="all">All</button>
+            <button type="button" class="filter-pill" data-category="Events">Events</button>
+            <button type="button" class="filter-pill" data-category="Build &amp; Create">Build &amp; Create</button>
+            <button type="button" class="filter-pill" data-category="Hands-On Learning">Hands-On Learning</button>
+            <button type="button" class="filter-pill" data-category="Global Experiences">Global Experiences</button>
+            <button type="button" class="filter-pill" data-category="Outdoors">Outdoors</button>
+          </div>
+
+          <p id="search-result-count" class="search-status" aria-live="polite">
+            Showing all 6 featured opportunities
+          </p>
+        </div>
+      </section>
+
+      <!-- Featured Opportunities Grid -->
+      <section class="featured-section" aria-labelledby="featured-heading">
+        <div class="section-top-bar">
+          <div>
+            <p class="eyebrow-line">HIGHLIGHTS</p>
+            <h2 id="featured-heading">Campus Opportunities</h2>
+          </div>
+          <a href="my-activities.html" class="text-link">Open My Activities shortlist &rarr;</a>
+        </div>
+
+        <div id="featured-grid" class="featured-grid">
+          <article class="opportunity-card" data-category="Events" data-keywords="campus culture showcase events perspectives creative work campus life">
+            <div class="opportunity-img-box">
+              <img
+                src="assets/images/home/event.jpeg"
+                alt="Campus Culture Showcase preview"
+                class="opportunity-img"
+              />
+            </div>
+            <div class="opportunity-body">
+              <div class="card-badge-row">
+                <span class="cat-badge">Events</span>
+                <span class="schedule-tag">Shortlist Ready</span>
+              </div>
+              <h3>Campus Culture Showcase</h3>
+              <p>
+                Celebrate the many perspectives, creative work, and stories in campus life.
+              </p>
+              <div class="card-actions">
+  <a href="details.html" class="card-link">View Details</a>
+  <a href="register.html" class="card-action-gold">Register Interest &rarr;</a>
+</div>
+            </div>
+          </article>
+
+          <article class="opportunity-card" data-category="Build &amp; Create" data-keywords="campus sustainability lab build create shared campus spaces">
+            <div class="opportunity-img-box">
+              <img
+                src="assets/images/home/service.jpeg"
+                alt="Campus Sustainability Lab preview"
+                class="opportunity-img"
+              />
+            </div>
+            <div class="opportunity-body">
+              <div class="card-badge-row">
+                <span class="cat-badge">Build &amp; Create</span>
+                <span class="schedule-tag">Campus Spaces</span>
+              </div>
+              <h3>Campus Sustainability Lab</h3>
+              <p>
+                Explore practical ideas for making shared campus spaces more sustainable.
+              </p>
+              <div class="card-actions">
+  <a href="details.html" class="card-link">View Details</a>
+  <a href="register.html" class="card-action-gold">Register Interest &rarr;</a>
+</div>
+            </div>
+          </article>
+
+          <article class="opportunity-card" data-category="Outdoors" data-keywords="explore mauritius outdoors forests beaches mountain peaks">
+            <div class="opportunity-img-box">
+              <img
+                src="assets/images/home/sport.jpeg"
+                alt="Explore Mauritius outdoor activity preview"
+                class="opportunity-img"
+              />
+            </div>
+            <div class="opportunity-body">
+              <div class="card-badge-row">
+                <span class="cat-badge">Outdoors</span>
+                <span class="schedule-tag">Across Mauritius</span>
+              </div>
+              <h3>Explore Mauritius</h3>
+              <p>
+                Discover outdoor activities across Mauritius, from forests and beaches to mountain peaks.
+              </p>
+              <div class="card-actions">
+  <a href="details.html" class="card-link">View Details</a>
+  <a href="register.html" class="card-action-gold">Register Interest &rarr;</a>
+</div>
+            </div>
+          </article>
+
+          <article class="opportunity-card" data-category="Hands-On Learning" data-keywords="creative ideas workshop hands-on learning human-centred design">
+            <div class="opportunity-img-box">
+              <img
+                src="assets/images/home/activity.jpeg"
+                alt="Creative Ideas Workshop preview"
+                class="opportunity-img"
+              />
+            </div>
+            <div class="opportunity-body">
+              <div class="card-badge-row">
+                <span class="cat-badge">Hands-On Learning</span>
+                <span class="schedule-tag">Design Workshop</span>
+              </div>
+              <h3>Creative Ideas Workshop</h3>
+              <p>
+                Practice human-centred design and turn observations into fresh ideas.
+              </p>
+              <div class="card-actions">
+                <a href="details.html" class="card-link">View Details</a>
+                <a href="register.html" class="card-action-gold">Register Interest &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="opportunity-card" data-category="Global Experiences" data-keywords="study abroad exchange global experiences worldview immersive">
+            <div class="opportunity-img-box">
+              <img
+                src="assets/images/home/support.jpeg"
+                alt="Study Abroad & Exchange preview"
+                class="opportunity-img"
+              />
+            </div>
+            <div class="opportunity-body">
+              <div class="card-badge-row">
+                <span class="cat-badge">Global Experiences</span>
+                <span class="schedule-tag">Exchange</span>
+              </div>
+              <h3>Study Abroad &amp; Exchange</h3>
+              <p>
+                Broaden your worldview through immersive study abroad and exchange experiences.
+              </p>
+              <div class="card-actions">
+                <a href="details.html" class="card-link">View Details</a>
+                <a href="register.html" class="card-action-gold">Register Interest &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="opportunity-card" data-category="Hands-On Learning" data-keywords="peer learning circle hands-on learning questions ideas resources">
+            <div class="opportunity-img-box">
+              <img
+                src="assets/images/home/societies.png"
+                alt="Peer Learning Circle preview"
+                class="opportunity-img"
+              />
+            </div>
+            <div class="opportunity-body">
+              <div class="card-badge-row">
+                <span class="cat-badge">Hands-On Learning</span>
+                <span class="schedule-tag">Collaborative</span>
+              </div>
+              <h3>Peer Learning Circle</h3>
+              <p>
+                Learn collaboratively by sharing questions, ideas, and useful resources.
+              </p>
+              <div class="card-actions">
+                <a href="details.html" class="card-link">View Details</a>
+                <a href="register.html" class="card-action-gold">Register Interest &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="no-search-results" class="empty-search-box" hidden>
+          <h3>No matching opportunities found</h3>
+          <p>Try a broader keyword or reset your category filter to view all campus highlights.</p>
+          <button type="button" id="reset-empty-btn" class="btn-secondary">Reset Search</button>
+        </div>
+      </section>
+
+      <!-- How ALCHEConnect Works -->
+      <section class="steps-section" aria-labelledby="steps-heading">
+        <div class="section-top-bar">
+          <div>
+            <p class="eyebrow-line">HOW IT WORKS</p>
+            <h2 id="steps-heading">From Discovery to Participation in Three Steps</h2>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Explore &amp; Inspect</h3>
+            <p>Browse activities across Explore and open full schedules and details on <strong>Details</strong>.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Register Interest</h3>
+            <p>Complete a quick sign-up on <strong>Register Interest</strong> to express your availability and goals for the activities you like.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Track in My Activities</h3>
+            <p>Review your saved and joined programs anytime on <strong>My Activities</strong> so nothing slips through the cracks.</p>
+          </article>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -33,7 +324,7 @@
       <div class="footer-col">
         <p class="footer-title">ALCHEConnect</p>
         <p class="footer-note">
-          Your guide to discovering student clubs, campus services, and activities across ALCHE.
+          Discover campus activities, explore opportunities, register interest, and manage your shortlist in one place.
         </p>
       </div>
 
@@ -52,8 +343,8 @@
         <p class="footer-heading">Quick Facts</p>
         <ul class="footer-facts">
           <li>Campus: ALCHE, Beau Plan</li>
-          <li>Focus: Clubs, Services &amp; Events</li>
-          <li>Mode: Browser-Based Student Portal</li>
+          <li>Team: 5 Student Builders</li>
+          <li>Theme: Ice Blue &amp; Warm Gold</li>
         </ul>
       </div>
     </div>
